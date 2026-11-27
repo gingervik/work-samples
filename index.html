@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work samples: app documentation, prioritisation, delivery | Viktoryia Khadzichenka</title>
+<meta name="description" content="App product documentation, prioritisation and delivery work samples by Viktoryia Khadzichenka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF2F4; --surface:#FFFFFF; --sunk:#E3E9ED; --ink:#13202A; --muted:#566573; --line:#CBD5DC;
+  --accent:#0B6670; --accent-soft:#D6ECEE;
+  --green:#1F7A3A; --green-soft:#DCEFE1; --amber:#8A5A0B; --amber-soft:#F6EBD6; --red:#A23B30; --red-soft:#F6DFDC;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:24px;align-self:start;font-size:13.5px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.toc a{display:block;padding:5px 10px;border-radius:6px;color:var(--ink);text-decoration:none;border-left:2px solid transparent}
+nav.toc a:hover{background:var(--surface);border-left-color:var(--accent)}
+nav.toc .sub a{padding-left:22px;color:var(--muted);font-size:13px}
+main{min-width:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.02;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--f-display);font-stretch:85%;font-weight:700;font-size:28px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--f-display);font-stretch:90%;font-weight:700;font-size:19px;margin:28px 0 8px}
+h4{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.lede{font-size:17px;color:var(--ink);max-width:68ch}
+.muted{color:var(--muted)}
+section.block{margin-top:56px;padding-top:8px}
+.sechead{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.secnum{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:14px 0}
+.card.soft{background:var(--accent-soft);border-color:var(--accent)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;font-size:13.5px}
+.meta div b{display:block;font-family:var(--f-mono);font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:none}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:11.5px;border-radius:4px;padding:1px 7px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.pill.h{background:var(--green-soft);color:var(--green)} .pill.m{background:var(--amber-soft);color:var(--amber)} .pill.l{background:var(--red-soft);color:var(--red)}
+.pill.now{background:var(--accent);color:#fff} .pill.next{background:var(--accent-soft);color:var(--accent)} .pill.later{background:var(--sunk);color:var(--muted)}
+ul,ol{margin:0 0 10px;padding-left:20px;max-width:74ch}
+li{margin:3px 0}
+.tbd{font-family:var(--f-mono);font-size:12.5px;background:var(--amber-soft);color:var(--amber);border-radius:4px;padding:0 5px;white-space:nowrap}
+code,.mono{font-family:var(--f-mono);font-size:13px}
+.story{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 18px;margin:12px 0}
+.story .id{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.story .as{font-style:italic;margin:4px 0 8px}
+.ac{margin:0;padding-left:0;list-style:none}
+.ac li{padding:6px 0;border-top:1px dashed var(--line);font-size:14px}
+.ac li:first-child{border-top:none}
+.ac b{font-family:var(--f-mono);font-weight:500;font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+details>summary{cursor:pointer;padding:13px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font-family:var(--f-mono);color:var(--accent)}
+details[open]>summary::after{content:"-"}
+details>.body{padding:0 18px 16px}
+pre{background:var(--sunk);border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:var(--f-mono);font-size:12.8px;line-height:1.55;margin:8px 0;white-space:pre-wrap}
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.flow svg{width:100%;height:auto;display:block}
+.store{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:440px}
+.store .ttl{font-weight:600;margin-bottom:6px}
+.src{font-size:13px}
+.src li{margin:4px 0}
+sup a{text-decoration:none;font-family:var(--f-mono);font-size:11px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static}}
+@media print{nav.toc{display:none}.wrap{grid-template-columns:1fr}details{break-inside:avoid}details>.body{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#top">Overview</a></li>
+    <li><a href="#feature">1. Feature pack</a></li>
+    <li class="sub"><a href="#prd">PRD</a></li>
+    <li class="sub"><a href="#stories">User stories and AC</a></li>
+    <li class="sub"><a href="#flow">User flow</a></li>
+    <li class="sub"><a href="#release">Release notes</a></li>
+    <li class="sub"><a href="#changelog">Changelog</a></li>
+    <li><a href="#templates">2. Templates</a></li>
+    <li><a href="#prioritisation">3. Prioritisation</a></li>
+    <li class="sub"><a href="#iterations">Iteration plan</a></li>
+    <li><a href="#delivery">4. Delivery and release</a></li>
+    <li><a href="#method">How this was made</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<main id="top">
+  <div class="eyebrow">Work samples · Viktoryia Khadzichenka</div>
+  <h1>App documentation, prioritisation and delivery</h1>
+  <p class="lede">Four pieces of work for an app product role: a full documentation pack for one feature, the templates behind it, a prioritised backlog with an iteration plan, and a delivery case with a live board.</p>
+  <div class="card soft">
+    <p style="margin:0"><b>About the feature case.</b> It is an independent exercise about the Mira app, built from public information only (help centre, shop pages, app listing, public reviews). I have no access to Mira's data, users or roadmap. Wherever a decision needs internal data, the page says <span class="tbd">TBD</span> and names the source I would use. No numbers are invented.</p>
+  </div>
+
+  <h4>Where each piece fits</h4>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Part of the job</th><th>Where to look</th></tr></thead>
+    <tbody>
+      <tr><td>Specs, user stories, acceptance criteria, user flows, release notes, change log</td><td><a href="#feature">1. Feature pack</a></td></tr>
+      <tr><td>Documentation standards and templates the whole team can use</td><td><a href="#templates">2. Templates</a></td></tr>
+      <tr><td>Roadmapping, prioritisation, iteration planning</td><td><a href="#prioritisation">3. Prioritisation</a></td></tr>
+      <tr><td>Delivery workflow, rituals, release flow, keeping stakeholders informed</td><td><a href="#delivery">4. Delivery and release</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+<!-- ============ 1. FEATURE PACK ============ -->
+<section class="block" id="feature">
+  <div class="sechead"><span class="secnum">01</span><h2>Feature pack: Wand supply</h2></div>
+  <p>Show testers how many upcoming test days their wands cover, warn them only when supply will run short before the next testing window, and let them reorder from the app.</p>
+
+  <h3 id="prd">PRD</h3>
+  <div class="card">
+    <div class="meta">
+      <div><b>Status</b>Draft for review</div>
+      <div><b>Owner</b>App Product Manager</div>
+      <div><b>Reviewers</b>Design, iOS, Android, Backend, QA, E-commerce, Data, Regulatory, Support</div>
+      <div><b>Links</b>Designs <span class="tbd">TBD</span> · Epic <span class="tbd">TBD</span></div>
+    </div>
+  </div>
+
+  <h4>Context (public facts)</h4>
+  <ul>
+    <li>The app tells each user which days to test. Depending on cycle length, testing is daily after the period or every 2 to 3 days.<sup><a href="#s1">1</a></sup> The algorithm reduces testing days as it learns the user's cycle.<sup><a href="#s2">2</a></sup></li>
+    <li>Wand use varies a lot: typically 10 to 20 wands per cycle,<sup><a href="#s3">3</a></sup> and for Ovum wands 3 to 5 test days in "Only Fertility Status Check" mode versus 15 to 20 in "Cycle Tracking" mode.<sup><a href="#s4">4</a></sup></li>
+    <li>Wand subscriptions deliver monthly or bimonthly.<sup><a href="#s5">5</a></sup> Subscriptions are managed in the user's account on Mira's website.<sup><a href="#s6">6</a></sup></li>
+    <li>A public review says the app has "too many ads to buy more products".<sup><a href="#s7">7</a></sup> One review is not data, but it marks a trust risk for anything that sells inside the app.</li>
+  </ul>
+
+  <h4>Problem</h4>
+  <p>Wand use changes from cycle to cycle with cycle length, testing mode and the algorithm's learning, but supply arrives on a fixed monthly or bimonthly schedule that lives on the website. The app knows the upcoming test days, but not how many wands the user has. So some users run out in the middle of a testing window and miss the tests that matter most, and others build up spare wands and may cancel. Purchase prompts that ignore this context read as ads.</p>
+
+  <h4>Hypothesis</h4>
+  <p>If the app shows how many upcoming test days the user's wands cover, and prompts only when supply will not cover the next testing window, then fewer cycles will have missed tests, and reordering will feel like help rather than promotion.</p>
+
+  <h4>Evidence to collect before build</h4>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Signal</th><th>Source</th><th>Answers</th></tr></thead>
+    <tbody>
+      <tr><td>Cycles with recommended test days skipped, and where in the cycle the gap falls</td><td>App analytics</td><td>How big the problem is <span class="tbd">baseline TBD</span></td></tr>
+      <tr><td>Tickets about running out of wands or urgent shipping</td><td>Support tool</td><td>How painful it is</td></tr>
+      <tr><td>Subscription skips, pauses and cancellations with a "too many wands" reason</td><td>Shop subscription data</td><td>Size of the surplus side</td></tr>
+      <tr><td>Time from last synced test to the next wand order</td><td>App data joined with shop orders</td><td>Reorder lag, and the lead time the prompt needs</td></tr>
+      <tr><td>Short interviews with subscribers and one-off buyers</td><td>User research</td><td>Whether people would keep a wand count up to date</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Goal and metrics</h4>
+  <div class="two">
+    <div class="card" style="margin:6px 0">
+      <p><b>Goal.</b> People who test with Mira have a wand for every recommended test day.</p>
+      <p><b>Primary metric.</b> Share of active testing cycles with no recommended test day missed for lack of wands. <span class="tbd">baseline TBD</span> Definition to agree with Data: before launch the proxy is "missed test days followed by a wand order", after launch it is "missed test days while wand count was zero".</p>
+      <p style="margin:0"><b>Secondary.</b> Reorders started from the app; subscription frequency changes instead of cancellations.</p>
+    </div>
+    <div class="card" style="margin:6px 0">
+      <p><b>Guardrails (must not get worse)</b></p>
+      <ul style="margin:0">
+        <li>Push notification opt-out rate</li>
+        <li>Share of app reviews mentioning ads or selling</li>
+        <li>Testing adherence of users who do not reorder</li>
+        <li>Support tickets about wrong wand counts</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>Users</h4>
+  <ul>
+    <li><b>Subscribers.</b> Pain: the fixed delivery schedule does not match how many wands they actually use.</li>
+    <li><b>One-off buyers.</b> Pain: they notice they are out only when a test day comes.</li>
+    <li><b>App-only users without a monitor.</b> Out of scope: no wands to count.</li>
+  </ul>
+
+  <h4>Scope (MoSCoW)</h4>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:70px">ID</th><th>Requirement</th><th style="width:90px">Priority</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">M1</td><td>User enters how many wands they have, per wand type. The count goes down by one for each synced test result.</td><td><span class="pill h">Must</span></td></tr>
+      <tr><td class="mono">M2</td><td>Supply card shows how many upcoming recommended test days the count covers, and the date of the first day it does not cover.</td><td><span class="pill h">Must</span></td></tr>
+      <tr><td class="mono">M3</td><td>Low-supply prompt (home card, and push for users who opted in) only when supply will not cover the next testing window, allowing for delivery time to the user's market. Frequency cap set with CRM.</td><td><span class="pill h">Must</span></td></tr>
+      <tr><td class="mono">M4</td><td>Reorder button opens the matching wand product in the shop for the user's market. Subscribers go to subscription management instead.</td><td><span class="pill h">Must</span></td></tr>
+      <tr><td class="mono">M5</td><td>User can correct the count or add a new pack at any time.</td><td><span class="pill h">Must</span></td></tr>
+      <tr><td class="mono">S1</td><td>Count is topped up automatically when a shop order is delivered to the same account.</td><td><span class="pill m">Should</span></td></tr>
+      <tr><td class="mono">S2</td><td>Settings switch to turn supply prompts off completely.</td><td><span class="pill m">Should</span></td></tr>
+      <tr><td class="mono">C1</td><td>Suggest a subscription frequency based on observed use.</td><td><span class="pill">Could</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Non-goals for v1</h4>
+  <ul>
+    <li><b>Native in-app checkout.</b> v1 hands off to the existing shop. Native checkout is a separate decision with its own costs.</li>
+    <li><b>Subscription pricing or plan changes.</b> We surface the subscription, we do not redesign it.</li>
+    <li><b>Predicting wand needs with a new model.</b> v1 uses the test days the app already recommends.</li>
+    <li><b>Monitor and accessory reorders.</b></li>
+    <li><b>Markets the shop does not ship to.</b> The reorder button is hidden there.</li>
+  </ul>
+
+  <h4>Non-functional requirements</h4>
+  <ul>
+    <li><b>Privacy.</b> The wand count is derived from testing activity, so it is treated as health data (special category data under GDPR in the EU). No cycle or hormone data goes to the shop, ad tools or URLs: the reorder link carries a product ID only. Analytics events carry no hormone values.</li>
+    <li><b>Claims.</b> Copy is reviewed by Regulatory and says nothing that sounds like medical advice. Mira's own product pages separate hormone tracking from treatment monitoring.<sup><a href="#s8">8</a></sup></li>
+    <li><b>Correctness.</b> Count updates are idempotent per test result, so a retried or late sync never subtracts twice. The count is stored server-side and survives a reinstall or a new phone.</li>
+    <li><b>Accessibility.</b> Card and prompt work with VoiceOver, TalkBack and large text sizes.</li>
+    <li><b>Parity.</b> Same behaviour on iOS and Android at launch.</li>
+  </ul>
+
+  <h4>Edge cases</h4>
+  <ul>
+    <li>User owns more than one wand type. Mira advises against using different wand types in the same cycle,<sup><a href="#s9">9</a></sup> so runway is shown for the wand type of the current cycle.</li>
+    <li>Testing mode changes, or the algorithm drops test days. Runway is recalculated on every sync and every schedule change.</li>
+    <li>A test fails after the wand was used. <span class="tbd">open question</span> Does a failed test sync as a result? If not, the count drifts.</li>
+    <li>No upcoming test days (for example, testing paused). Card shows the count only, no prompt.</li>
+    <li>Count reaches zero and another result syncs. Count stays at zero and the app asks the user to update it.</li>
+    <li>Results sync while offline and arrive later. Each result is counted once.</li>
+  </ul>
+
+  <h4>Dependencies</h4>
+  <ul>
+    <li><b>Algorithm / Data:</b> an API with upcoming recommended test days per user and wand type.</li>
+    <li><b>E-commerce:</b> product IDs per market, subscription management deep link, delivery times per market.</li>
+    <li><b>CRM:</b> push infrastructure and frequency caps.</li>
+    <li><b>Regulatory:</b> copy sign-off.</li>
+  </ul>
+
+  <h4>Risks</h4>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Users never update the count, so it drifts and prompts lose trust</td><td>S1 auto top-up from orders, one-tap edit, interviews before build to check willingness</td></tr>
+      <tr><td>The feature feels like more selling</td><td>Prompt only on real need, off switch, ad-related review guardrail, A/B against a holdout</td></tr>
+      <tr><td>Shop cannot deep link into subscription management</td><td>Fall back to the account page; confirm with E-commerce during discovery</td></tr>
+      <tr><td>Delivery time unknown for some markets</td><td>Hide the prompt there and show the count only</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Open questions</h4>
+  <ol>
+    <li>Do failed tests sync as results?</li>
+    <li>Can the subscription tool open "ship now" or "change frequency" from a link?</li>
+    <li>Which markets share one shop, and what are their delivery times?</li>
+    <li>Who owns supply prompt copy: Product, CRM or Marketing?</li>
+  </ol>
+
+  <h4>Rollout</h4>
+  <ol>
+    <li><b>Discovery.</b> Pull the evidence table, set baselines, run interviews. Go or stop decision with the VP of Product.</li>
+    <li><b>Internal and beta.</b> Feature flag on for staff and beta testers. Check count accuracy against real use.</li>
+    <li><b>Staged release.</b> Phased release on both stores with the flag on for a test group and a holdout without prompts.</li>
+    <li><b>Full launch</b> when: no open bugs on double counting, Regulatory sign-off, guardrails no worse than the holdout over the agreed window <span class="tbd">window TBD with Data</span>.</li>
+    <li><b>Rollback:</b> flag off. The count keeps working without prompts.</li>
+  </ol>
+
+  <h3 id="stories">User stories and acceptance criteria</h3>
+
+  <div class="story">
+    <div class="id">US-1 · M1, M5</div>
+    <div><b>Set my wand count</b></div>
+    <div class="as">As a Mira tester, I want to tell the app how many wands I have, so that it can warn me before I run out.</div>
+    <ul class="ac">
+      <li><b>GIVEN</b> I have a paired monitor and a wand type selected <b>WHEN</b> I open Wand supply <b>THEN</b> I can enter a whole number of wands for that wand type.</li>
+      <li><b>GIVEN</b> I entered a valid number <b>WHEN</b> I tap Save <b>THEN</b> the supply card shows the new count straight away.</li>
+      <li><b>GIVEN</b> I enter a negative number, a decimal or text <b>THEN</b> Save is disabled and a short hint explains why.</li>
+      <li><b>GIVEN</b> I received a new pack <b>WHEN</b> I tap Add a pack <b>THEN</b> I can add the pack size to my current count.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <div class="id">US-2 · M1</div>
+    <div><b>Count goes down as I test</b></div>
+    <div class="as">As a Mira tester, I want the count to update by itself, so that I do not have to track wands by hand.</div>
+    <ul class="ac">
+      <li><b>GIVEN</b> my count is above zero <b>WHEN</b> a test result for that wand type syncs <b>THEN</b> the count goes down by one.</li>
+      <li><b>GIVEN</b> the same result is sent again (retry or late sync) <b>THEN</b> the count does not change a second time.</li>
+      <li><b>GIVEN</b> my count is zero <b>WHEN</b> a result syncs <b>THEN</b> the count stays at zero and I am asked to update it.</li>
+      <li><b>GIVEN</b> I reinstall the app or log in on a new phone <b>THEN</b> I see the same count.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <div class="id">US-3 · M2</div>
+    <div><b>See how far my wands go</b></div>
+    <div class="as">As a Mira tester, I want to see how many of my upcoming test days are covered, so that I know when I need more.</div>
+    <ul class="ac">
+      <li><b>GIVEN</b> I have upcoming recommended test days <b>THEN</b> the card shows how many of them my count covers and the date of the first uncovered day.</li>
+      <li><b>GIVEN</b> the recommended test days change <b>WHEN</b> the schedule updates <b>THEN</b> the card recalculates.</li>
+      <li><b>GIVEN</b> I have no upcoming test days <b>THEN</b> the card shows the count only.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <div class="id">US-4 · M3, S2</div>
+    <div><b>Get a heads-up only when it matters</b></div>
+    <div class="as">As a Mira tester, I want to hear about supply only when I will actually run short, so that the app does not feel like a shop.</div>
+    <ul class="ac">
+      <li><b>GIVEN</b> my count will not cover the next testing window, allowing for delivery time to my market <b>WHEN</b> I open the app <b>THEN</b> I see one supply card on the home screen.</li>
+      <li><b>GIVEN</b> I opted in to push and the same condition is true <b>THEN</b> I get one push, within the frequency cap.</li>
+      <li><b>GIVEN</b> I dismissed the card <b>THEN</b> it does not come back until my supply situation changes.</li>
+      <li><b>GIVEN</b> I turned supply prompts off in Settings <b>THEN</b> I get no card and no push, and the count still works.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <div class="id">US-5 · M4</div>
+    <div><b>Reorder in one tap</b></div>
+    <div class="as">As a Mira tester, I want to reorder the right wands from the card, so that I do not have to search the shop.</div>
+    <ul class="ac">
+      <li><b>GIVEN</b> I am not a subscriber <b>WHEN</b> I tap Reorder <b>THEN</b> the shop opens on the wand type I use, in my market.</li>
+      <li><b>GIVEN</b> I am a subscriber <b>WHEN</b> I tap Reorder <b>THEN</b> subscription management opens (fallback: my account page).</li>
+      <li><b>GIVEN</b> the shop does not ship to my market <b>THEN</b> the Reorder button is not shown.</li>
+      <li><b>GIVEN</b> any reorder link <b>THEN</b> it carries no cycle or hormone data.</li>
+    </ul>
+  </div>
+
+  <h3 id="flow">User flow</h3>
+  <div class="flow">
+  <svg viewBox="0 0 900 430" role="img" aria-labelledby="flowtitle">
+    <title id="flowtitle">Wand supply user flow: a synced test lowers the count, runway is recalculated, and a prompt with a reorder action appears only when supply will not cover the next testing window.</title>
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#566573"/></marker>
+    </defs>
+    <g font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#13202A">
+      <!-- row 1 -->
+      <rect x="20" y="30" width="170" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
+      <text x="105" y="54" text-anchor="middle">Test result syncs</text>
+      <text x="105" y="72" text-anchor="middle" fill="#566573" font-size="12">from the monitor</text>
+
+      <rect x="240" y="30" width="170" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
+      <text x="325" y="54" text-anchor="middle">Count minus one</text>
+      <text x="325" y="72" text-anchor="middle" fill="#566573" font-size="12">once per result ID</text>
+
+      <rect x="460" y="30" width="190" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
+      <text x="555" y="54" text-anchor="middle">Recalculate runway</text>
+      <text x="555" y="72" text-anchor="middle" fill="#566573" font-size="12">count vs upcoming test days</text>
+
+      <polygon points="790,18 880,58 790,98 700,58" fill="#D6ECEE" stroke="#0B6670"/>
+      <text x="790" y="54" text-anchor="middle" font-size="12">Covers next</text>
+      <text x="790" y="70" text-anchor="middle" font-size="12">window + delivery?</text>
+
+      <line x1="190" y1="58" x2="238" y2="58" stroke="#566573" marker-end="url(#ar)"/>
+      <line x1="410" y1="58" x2="458" y2="58" stroke="#566573" marker-end="url(#ar)"/>
+      <line x1="650" y1="58" x2="698" y2="58" stroke="#566573" marker-end="url(#ar)"/>
+
+      <!-- yes branch -->
+      <line x1="790" y1="98" x2="790" y2="148" stroke="#566573" marker-end="url(#ar)"/>
+      <text x="800" y="126" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1F7A3A">YES</text>
+      <rect x="700" y="150" width="180" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
+      <text x="790" y="174" text-anchor="middle">Card shows count</text>
+      <text x="790" y="192" text-anchor="middle" fill="#566573" font-size="12">no prompt</text>
+
+      <!-- no branch -->
+      <path d="M700,58 L680,58" stroke="none"/>
+      <path d="M745,78 Q600,150 560,150" fill="none" stroke="#566573" marker-end="url(#ar)"/>
+      <text x="640" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="#A23B30">NO</text>
+      <rect x="370" y="122" width="190" height="56" rx="8" fill="#fff" stroke="#0B6670"/>
+      <text x="465" y="146" text-anchor="middle">Supply card on home</text>
+      <text x="465" y="164" text-anchor="middle" fill="#566573" font-size="12">+ push if opted in, capped</text>
+
+      <polygon points="465,214 545,248 465,282 385,248" fill="#D6ECEE" stroke="#0B6670"/>
+      <text x="465" y="252" text-anchor="middle" font-size="12">User action</text>
+      <line x1="465" y1="178" x2="465" y2="212" stroke="#566573" marker-end="url(#ar)"/>
+
+      <!-- dismiss -->
+      <line x1="385" y1="248" x2="252" y2="248" stroke="#566573" marker-end="url(#ar)"/>
+      <text x="318" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#566573">DISMISS</text>
+      <rect x="40" y="220" width="210" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
+      <text x="145" y="244" text-anchor="middle">Hidden until supply</text>
+      <text x="145" y="262" text-anchor="middle">situation changes</text>
+
+      <!-- reorder -->
+      <line x1="465" y1="282" x2="465" y2="318" stroke="#566573" marker-end="url(#ar)"/>
+      <text x="475" y="304" font-family="IBM Plex Mono, monospace" font-size="11" fill="#566573">REORDER</text>
+      <polygon points="465,320 545,352 465,384 385,352" fill="#D6ECEE" stroke="#0B6670"/>
+      <text x="465" y="356" text-anchor="middle" font-size="12">Subscriber?</text>
+
+      <line x1="545" y1="352" x2="598" y2="352" stroke="#566573" marker-end="url(#ar)"/>
+      <text x="570" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1F7A3A">YES</text>
+      <rect x="600" y="326" width="200" height="52" rx="8" fill="#fff" stroke="#CBD5DC"/>
+      <text x="700" y="356" text-anchor="middle">Subscription management</text>
+
+      <line x1="385" y1="352" x2="302" y2="352" stroke="#566573" marker-end="url(#ar)"/>
+      <text x="345" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#A23B30">NO</text>
+      <rect x="100" y="326" width="200" height="52" rx="8" fill="#fff" stroke="#CBD5DC"/>
+      <text x="200" y="350" text-anchor="middle">Shop: matching wands</text>
+      <text x="200" y="367" text-anchor="middle" fill="#566573" font-size="12">for the user's market</text>
+
+      <text x="450" y="418" text-anchor="middle" fill="#566573" font-size="12">Order delivered: count topped up automatically (S1) or by "Add a pack" (M5)</text>
+    </g>
+  </svg>
+  </div>
+
+  <h3 id="release">Release notes</h3>
+  <div class="two">
+    <div>
+      <h4>App store "What's new" (user-facing)</h4>
+      <div class="store">
+        <div class="ttl">Never run short on wands</div>
+        <p style="margin:0">Tell Mira how many wands you have and the app keeps count as you test. You'll see how many of your upcoming test days are covered, and you'll get a heads-up only when you'll need more before your next testing window. Reorder in one tap, or turn these reminders off in Settings.</p>
+      </div>
+    </div>
+    <div>
+      <h4>Internal note for Support and Marketing</h4>
+      <div class="card" style="margin:0;font-size:14px">
+        <p><b>What changed.</b> New Wand supply card. Count goes down by one per synced result. Prompt appears only if supply will not cover the next testing window plus delivery time.</p>
+        <p><b>Who sees it.</b> Users with a paired monitor, in the test group of the staged release.</p>
+        <p><b>Known limits.</b> Failed tests may not reduce the count <span class="tbd">confirm</span>. No reorder button in markets the shop does not ship to.</p>
+        <p style="margin:0"><b>Top expected question.</b> "My count is wrong." Answer: edit it on the card; it is never used for test results.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="changelog">Changelog entry</h3>
+<pre>## [<span class="tbd">version</span>] - <span class="tbd">date</span>
+
+### Added
+- Wand supply card: wand count per wand type, minus one per synced
+  result, idempotent by result ID (US-1, US-2)
+- Runway: covered upcoming test days and first uncovered date (US-3)
+- Low-supply prompt on home and push, behind flag `wand_supply`,
+  frequency-capped (US-4)
+- Reorder links to shop product or subscription management (US-5)
+- Settings: switch to turn supply prompts off (US-4)
+
+### Analytics
+- wand_count_set, wand_count_edited, supply_card_shown,
+  supply_prompt_dismissed, reorder_tapped (no hormone values)
+
+### Known issues
+- Failed tests may not reduce the count (open question 1)</pre>
+</section>
+
+<!-- ============ 2. TEMPLATES ============ -->
+<section class="block" id="templates">
+  <div class="sechead"><span class="secnum">02</span><h2>Templates</h2></div>
+  <p>The feature pack above is filled in from these. They are short on purpose: a template people skip is worse than no template. Each section has one line saying what good looks like.</p>
+
+  <details open>
+    <summary>PRD template</summary>
+    <div class="body">
+<pre># [Feature name]
+Status: Draft / In review / Approved / Shipped     Owner:
+Reviewers: Design, Eng (iOS, Android, Backend), QA, Data, Regulatory, Support
+Links: designs, epic, research
+
+## Context        Facts only, each with a source.
+## Problem        Whose pain, in their situation. No solution words.
+## Hypothesis     If we do X, then Y changes, because Z.
+## Evidence       Signal | source | what it answers. Mark baselines TBD.
+## Goal & metrics One goal, one primary metric, guardrails that must not get worse.
+## Users          Segments in scope and out of scope.
+## Scope          MoSCoW table with IDs that stories link to.
+## Non-goals      Things we would like to do but are not doing now, and why.
+## Non-functional Privacy (health data), claims review, accessibility, parity.
+## Edge cases     What breaks the happy path.
+## Dependencies   Team, what we need, by when.
+## Risks          Risk and mitigation.
+## Open questions Numbered, each with an owner.
+## Rollout        Phases, flag, holdout, launch criteria, rollback.
+## Decision log   Date, decision, who decided, why.</pre>
+    </div>
+  </details>
+
+  <details>
+    <summary>User story and acceptance criteria</summary>
+    <div class="body">
+<pre>US-[n] · links to [requirement IDs]
+Title: [short, user's words]
+As a [segment], I want [action], so that [outcome].
+
+Acceptance criteria (Given / When / Then):
+- Happy path
+- Each edge case from the PRD that touches this story
+- What the user sees when it fails
+- Data and privacy rule if the story moves user data
+
+Ready when: designs linked, AC agreed by Eng and QA, dependencies known.</pre>
+    </div>
+  </details>
+
+  <details>
+    <summary>Release notes and changelog</summary>
+    <div class="body">
+<pre>USER-FACING (store "What's new")
+Title: the benefit in a few words
+Body: what the user can do now, in plain words. No internal names.
+      Health copy reviewed by Regulatory.
+
+INTERNAL (Support, Marketing)
+What changed / Who sees it / Known limits / Top expected question
+
+CHANGELOG (per release, newest first)
+## [version] - date
+### Added / Changed / Fixed / Removed / Analytics / Known issues
+- One line per change, with story or ticket ID</pre>
+    </div>
+  </details>
+
+  <details>
+    <summary>Definition of Ready and Definition of Done</summary>
+    <div class="body">
+      <div class="two">
+        <div>
+          <h4>Ready (story can enter an iteration)</h4>
+          <ul>
+            <li>Linked to a PRD requirement</li>
+            <li>Acceptance criteria agreed by Eng and QA</li>
+            <li>Designs final for this story</li>
+            <li>Dependencies named, with owner</li>
+            <li>Analytics events listed</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Done (story can ship)</h4>
+          <ul>
+            <li>All acceptance criteria pass on iOS and Android</li>
+            <li>Behind a flag if user-visible</li>
+            <li>Analytics events verified</li>
+            <li>Changelog line written</li>
+            <li>Help centre or Support note updated if behaviour changed</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 3. PRIORITISATION ============ -->
+<section class="block" id="prioritisation">
+  <div class="sechead"><span class="secnum">03</span><h2>Prioritisation: a backlog for the Mira app</h2></div>
+  <p>Seven candidate initiatives drawn from public signals. Without internal data I do not put numbers on reach or effort, because made-up RICE scores look precise and are not. Instead each item gets a qualitative rating and, most importantly, a confidence level that says how much the evidence is worth. With real data I would turn this into RICE with real reach and engineering estimates.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Initiative</th><th>Signal</th><th>User value</th><th>Business value</th><th>Confidence</th><th>Effort (my guess)</th><th>Call</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>A. Sync reliability</b><br><span class="muted">Results not recorded if the app is not open and synced before testing</span></td>
+        <td>Third-party review describes it<sup><a href="#s10">10</a></sup>; may be outdated</td>
+        <td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill l">Low</span></td><td><span class="pill">Unknown</span></td>
+        <td><span class="pill now">Now</span><br>spike first</td>
+      </tr>
+      <tr>
+        <td><b>B. Wand supply</b><br><span class="muted">This page's feature</span></td>
+        <td>Use varies widely, supply is fixed cadence<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup></td>
+        <td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td>
+        <td><span class="pill now">Now</span></td>
+      </tr>
+      <tr>
+        <td><b>C. Less selling in the app</b><br><span class="muted">One rule: promote only on real need</span></td>
+        <td>Review: "too many ads"<sup><a href="#s7">7</a></sup></td>
+        <td><span class="pill m">Medium</span></td><td><span class="pill m">Mixed</span></td><td><span class="pill l">Low</span></td><td><span class="pill">S</span></td>
+        <td><span class="pill now">Now</span><br>with B</td>
+      </tr>
+      <tr>
+        <td><b>D. Long-term FSH charts</b><br><span class="muted">For the perimenopause segment</span></td>
+        <td>Review asks for FSH charts over time<sup><a href="#s7">7</a></sup>; menopause kit exists<sup><a href="#s11">11</a></sup></td>
+        <td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">M</span></td>
+        <td><span class="pill next">Next</span><br>discovery</td>
+      </tr>
+      <tr>
+        <td><b>E. User control of testing schedule</b></td>
+        <td>Review asks to set schedule and frequency<sup><a href="#s7">7</a></sup></td>
+        <td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">L</span></td>
+        <td><span class="pill next">Next</span><br>research only</td>
+      </tr>
+      <tr>
+        <td><b>F. Accessibility baseline</b></td>
+        <td>App listing does not yet state supported accessibility features<sup><a href="#s12">12</a></sup></td>
+        <td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td>
+        <td><span class="pill next">Next</span><br>audit first</td>
+      </tr>
+      <tr>
+        <td><b>G. Oura insights</b><br><span class="muted">From side-by-side data to patterns</span></td>
+        <td>Integration announced Feb 2026<sup><a href="#s13">13</a></sup></td>
+        <td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">L</span></td>
+        <td><span class="pill later">Later</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>How the calls were made</h4>
+  <ul>
+    <li><b>Lost data beats new features.</b> If A is real, users lose results they paid a wand for, which hits trust in accuracy, the core of the product. But the only signal is a third-party article, so the first step is a short spike on support tickets and sync logs, not a build.</li>
+    <li><b>B goes now</b> because the mismatch between variable use and fixed delivery is documented in Mira's own help centre, it helps users and repeat revenue at the same time, and v1 reuses the test-day schedule the app already has.</li>
+    <li><b>C rides with B.</b> It is cheap as a rule ("promote only on real need") and it is B's main guardrail. The business value is mixed because fewer promotions may cost some short-term sales; the holdout in B's rollout measures that.</li>
+    <li><b>E is research, not build.</b> Letting users change the schedule touches the algorithm that makes the product accurate. High risk to the core for one review's worth of evidence.</li>
+    <li><b>D and F are next</b> because both have a clear segment and a cheap first step: interviews for D, an audit for F.</li>
+    <li><b>G is later.</b> The integration already delivers value; insights on top need data science work and validation before any claim is shown to users.</li>
+  </ul>
+
+  <h4>What would change my mind</h4>
+  <ul>
+    <li>The spike shows sync loss is rare: A drops to Later and B gets the capacity.</li>
+    <li>Support data shows running out is rare and surplus is the bigger issue: B shifts to C1 (suggested subscription frequency).</li>
+    <li>Menopause becomes the growth focus in company OKRs: D moves to Now.</li>
+  </ul>
+
+  <h3 id="iterations">Iteration plan</h3>
+  <p class="muted">Two-week iterations. Capacity is unknown, so this is the order of work, to be re-cut once engineering estimates exist.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:120px">Iteration</th><th>Goal</th><th>Work</th><th>Exit check</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="mono">1</td>
+        <td>Know if A is real; B ready to build</td>
+        <td>A: spike on tickets and sync logs. B: evidence table, interviews, stories to Ready, API needs agreed with Algorithm team. C: rule agreed with Marketing. Regulatory copy draft.</td>
+        <td>A sized or closed. B stories meet Definition of Ready.</td>
+      </tr>
+      <tr>
+        <td class="mono">2</td>
+        <td>B core built behind a flag</td>
+        <td>B: M1, M2, M5 on iOS, Android and backend; analytics events. A: fix scoped if the spike confirmed it. F: accessibility audit starts.</td>
+        <td>Count and runway correct in QA, including offline and retry cases.</td>
+      </tr>
+      <tr>
+        <td class="mono">3</td>
+        <td>B in users' hands</td>
+        <td>B: M3, M4, S2; beta; staged release with holdout. D: discovery interviews. Release notes and changelog.</td>
+        <td>Beta shows no counting bugs; Regulatory sign-off; staged release started.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 4. DELIVERY ============ -->
+<section class="block" id="delivery">
+  <div class="sechead"><span class="secnum">04</span><h2>Delivery and release</h2></div>
+
+  <h3>Case: 12-week launch plan with a live board</h3>
+  <p>A hiring assignment for a technical program role: plan the 12 weeks to launch for a fictional company, with a fixed public date, a slipping core feature, an external audit, three partners and a frozen budget. I built it as a working model rather than slides only:</p>
+  <ul>
+    <li><a href="https://github.com/users/gingervik/projects/3">Program board</a>: one issue per piece of work with owner, workstream, gate, week and basis (given in the brief or my assumption), linked by dependencies, with views by workstream, by gate and a roadmap.</li>
+    <li><a href="https://gingervik.github.io/WeaveLayer/">Contingency map</a>: 22 "what if" scenarios, each with the early signal, first moves, owner, gate and options for leadership.</li>
+    <li>Weekly status updates posted on the board, including a simulated mid-program week to show how status reads after bad news.</li>
+  </ul>
+  <p>What carries over to an app team: decisions gated by readiness criteria instead of dates alone, every assumption labelled as one, and one status format that leadership can read in a minute.</p>
+
+  <h3>How I would run app delivery</h3>
+  <div class="two">
+    <div class="card" style="margin:6px 0">
+      <h4 style="margin-top:0">Workflow</h4>
+      <p style="margin:0" class="mono">Idea → Discovery → Ready → In progress → Review and QA → Ready for release → Released → Measured</p>
+      <p style="margin:10px 0 0">"Measured" is a real column: a feature is closed only after its primary metric and guardrails are checked against the PRD.</p>
+    </div>
+    <div class="card" style="margin:6px 0">
+      <h4 style="margin-top:0">Rituals</h4>
+      <ul style="margin:0">
+        <li>Weekly refinement: Product, Design, Eng, QA on the next stories</li>
+        <li>Iteration planning against Definition of Ready</li>
+        <li>Release readiness check before each store submission</li>
+        <li>Written weekly status: what shipped, what is at risk, decisions needed. Written, because the team spans time zones</li>
+      </ul>
+    </div>
+    <div class="card" style="margin:6px 0">
+      <h4 style="margin-top:0">Release flow</h4>
+      <ol style="margin:0">
+        <li>Release branch cut, scope frozen</li>
+        <li>Regression on iOS and Android</li>
+        <li>Changelog and both release notes written with the build, not after</li>
+        <li>Support briefed before users see it</li>
+        <li>Phased store release, flags for new features</li>
+        <li>Crash and guardrail check, then full rollout or flag off</li>
+      </ol>
+    </div>
+    <div class="card" style="margin:6px 0">
+      <h4 style="margin-top:0">Status format</h4>
+      <ul style="margin:0">
+        <li>Overall: on track / at risk / off track, one line why</li>
+        <li>Shipped since last update</li>
+        <li>Critical path and what blocks it</li>
+        <li>Top risks with owner</li>
+        <li>Decisions needed, from whom, by when</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="sechead"><span class="secnum">05</span><h2>How this was made</h2></div>
+  <p>I drafted this page with Claude. I chose the feature, the structure and the prioritisation calls; Claude helped with research and first drafts. Every statement about Mira links to a public source below, and anything that needs internal data is marked <span class="tbd">TBD</span> instead of estimated.</p>
+  <p>My background: program and delivery management in two blockchain companies (Flare Network, Beam), where I set up delivery and QA from scratch and owned the roadmap, backlog and go/no-go for one product line at Flare; and co-founder of PetNid, a pet health app with an AI triage feature. <a href="https://www.linkedin.com/in/vika-khadzichenka">LinkedIn</a></p>
+</section>
+
+<section class="block" id="sources">
+  <div class="sechead"><span class="secnum">06</span><h2>Sources</h2></div>
+  <ol class="src">
+    <li id="s1"><a href="https://www.miracare.com/?p=47346">Mira blog: How do I know when to test my hormones?</a></li>
+    <li id="s2"><a href="https://help.miracare.com/en-US/how-many-pdg-wands-should-i-expect-to-use-871705">Mira help: How many PdG wands should I expect to use?</a></li>
+    <li id="s3"><a href="https://help.miracare.com/en-US/how-many-wands-do-i-need-per-cycle-845951">Mira help: How many wands do I need per cycle?</a></li>
+    <li id="s4"><a href="https://shop.miracare.com/products/wands-bundle">Mira shop: Wands bundle</a></li>
+    <li id="s5"><a href="https://help.miracare.com/en-US/how-often-will-i-receive-my-subscribed-products-858374">Mira help: How often will I receive my subscribed products?</a></li>
+    <li id="s6"><a href="https://help.miracare.com/en-US/im-already-subscribed-to-a-wand-but-after-subscribing-to-another-type-of-wand-i-noticed-duplicated-shipping-fees-how-do-i-fix-this-858385">Mira help: Duplicated shipping fees on wand subscriptions</a></li>
+    <li id="s7"><a href="https://ca.trustpilot.com/review/miracare.com">Trustpilot: Mira reviews</a></li>
+    <li id="s8"><a href="https://shop.miracare.com/pages/glp-1">Mira shop: Menopause Transitions Kit page (intended use note)</a></li>
+    <li id="s9"><a href="https://partner.gorgias.help/en-US/articles/testing-314381">Mira help (partner centre): Testing</a></li>
+    <li id="s10"><a href="https://www.healthline.com/health/fertility/mira-fertility-tracker">Healthline: Mira fertility tracker review</a></li>
+    <li id="s11"><a href="https://hitconsultant.net/?p=83102">HIT Consultant: Mira launches Menopause Transitions Kit</a></li>
+    <li id="s12"><a href="https://apps.apple.com/app/id1434970941">App Store: Mira Fertility &amp; Cycle Tracker</a></li>
+    <li id="s13"><a href="https://hlth.com/insights/news/mira-integrates-with-ura-to-combine-hormone-data-with-sleep-and-temperature-trends-2026-02-11">HLTH: Mira integrates with ŌURA (11 Feb 2026)</a></li>
+  </ol>
+</section>
+
+<footer>Independent work sample. Not affiliated with or endorsed by Mira. Built from public information, November 2026.</footer>
+</main>
+</div>
+</body>
+</html>

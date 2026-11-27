@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contingency map: Wand supply launch | Viktoryia Khadzichenka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF2F4; --surface:#FFFFFF; --sunk:#E3E9ED; --ink:#13202A; --muted:#566573; --line:#CBD5DC;
+  --accent:#0B6670; --accent-soft:#D6ECEE;
+  --green:#1F7A3A; --green-soft:#DCEFE1; --amber:#8A5A0B; --amber-soft:#F6EBD6; --red:#A23B30; --red-soft:#F6DFDC;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:2px}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 60px}
+.back{font-size:13.5px;text-decoration:none}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+h1{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.04;margin:6px 0 10px;text-wrap:balance}
+.lede{max-width:74ch;margin:0 0 6px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 10px}
+.gate{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;position:relative}
+.gate:hover{border-color:var(--accent)}
+.gate[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.gate[aria-pressed="true"] .gd,.gate[aria-pressed="true"] .gn{color:#DDF0F1}
+.gate .gn{font-family:var(--f-mono);font-size:11.5px;color:var(--accent)}
+.gate b{display:block;font-size:14px;margin:2px 0}
+.gate .gd{font-size:12.5px;color:var(--muted);line-height:1.35}
+.gate .cnt{position:absolute;top:10px;right:12px;font-family:var(--f-mono);font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters .lbl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+
+/* layout */
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.list{display:grid;gap:6px;max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:20px;padding-right:2px}
+.item{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+.item:hover{border-color:var(--accent)}
+.item[aria-current="true"]{border-color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+.item .t{font-weight:600;font-size:14px;line-height:1.3}
+.item .m{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.item .picked{font-family:var(--f-mono);font-size:11.5px;color:var(--green)}
+.tag{font-family:var(--f-mono);font-size:11px;border-radius:4px;padding:1px 6px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.tag.quality{background:var(--red-soft);color:var(--red)}
+.tag.timeline{background:var(--amber-soft);color:var(--amber)}
+.tag.compliance{background:#E6E1F3;color:#4B3C86}
+.tag.trust{background:var(--green-soft);color:var(--green)}
+.tag.scope{background:var(--accent-soft);color:var(--accent)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-width:0}
+.panel h2{font-family:var(--f-display);font-stretch:88%;font-weight:700;font-size:24px;line-height:1.15;margin:6px 0 12px;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;background:var(--sunk);border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:14px}
+.facts b{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h3{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.signal{border-left:3px solid var(--amber);padding:2px 0 2px 12px;margin:0}
+ol.steps{margin:0;padding-left:20px} ol.steps li{margin:4px 0}
+.q{font-weight:600;font-size:16px;margin:0 0 10px}
+.opts{display:grid;gap:10px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;background:var(--surface);cursor:pointer;width:100%}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#F5FBF7}
+.opt .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.opt .k{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.opt .tt{font-weight:600}
+.rec{font-family:var(--f-mono);font-size:11px;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px}
+.opt .det{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 16px;margin-top:8px;font-size:13.5px}
+.opt .det b{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.opt ul{margin:0;padding-left:16px}
+.why{margin-top:14px;font-size:14px;background:var(--accent-soft);border-radius:8px;padding:10px 14px}
+.links{font-size:13px;margin-top:14px;color:var(--muted)}
+.empty{color:var(--muted);padding:20px}
+footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.list{position:static;max-height:none}.gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./#delivery">← Back to work samples</a>
+  <div class="eyebrow">Contingency map · Wand supply launch</div>
+  <h1>What could go wrong, and what we do then</h1>
+  <p class="lede">Scenarios for launching the Wand supply feature from the <a href="./#feature">feature pack</a>. Each one has the early signal, who acts, the first moves and the decision leadership would face, with my recommended option. Pick an option to rehearse a call.</p>
+  <p class="muted" style="font-size:13px;margin:0">Built on the same pattern as my <a href="https://gingervik.github.io/WeaveLayer/">launch contingency map</a> for a 12-week launch case. Scenarios come from the PRD's risks, open questions and rollout plan.</p>
+
+  <div class="gates" id="gates"></div>
+  <div class="filters" id="filters"></div>
+
+  <div class="grid">
+    <div class="list" id="list" aria-label="Scenarios"></div>
+    <article class="panel" id="panel" aria-live="polite"></article>
+  </div>
+
+  <footer>Independent work sample built from public information. Not affiliated with or endorsed by Mira. Gates, owners and options are my proposal for how the launch would be run.</footer>
+</div>
+
+<script>
+const GATES=[
+ {id:"G0",name:"Discovery go / stop",desc:"Evidence and baselines in; VP Product decides whether to build."},
+ {id:"G1",name:"Ready to build",desc:"Stories meet Definition of Ready; dependencies have owners."},
+ {id:"G2",name:"Beta exit",desc:"Count accuracy proven with staff and beta testers."},
+ {id:"G3",name:"Full launch",desc:"Staged release with holdout; guardrails checked, then 100%."}
+];
+const IMPACT={quality:"Quality",timeline:"Timeline",compliance:"Compliance",trust:"User trust",scope:"Scope"};
+
+const S=[
+{id:"sync-loss",title:"Sync spike confirms test results get lost",impact:"scope",gate:"G0",
+ trigger:"The sync reliability spike (initiative A) finds results that never reach the app, in support tickets or sync logs.",
+ owner:"App PM; Eng lead sizes the fix",decider:"VP Product",by:"Before G0",
+ steps:["Size it: how often, which app versions, which wand types.","Get a fix estimate from Engineering.","Lay out what each option does to the Wand supply date."],
+ q:"Lost results and a new feature compete for the same team. What goes first?",
+ opts:[
+  {k:"A",t:"Fix sync first, Wand supply starts after",rec:true,then:["Wand supply moves back by the fix duration.","Discovery for Wand supply continues in parallel (no engineering time)."],cost:"Later launch of a revenue-linked feature.",tell:"E-commerce, Marketing, Support."},
+  {k:"B",t:"Both in parallel, Wand supply cut to count only (M1, M5)",then:["Runway, prompt and reorder move to a second release."],cost:"Smaller first release; two releases to coordinate.",tell:"E-commerce, Design."},
+  {k:"C",t:"Wand supply as planned, sync fix next",then:["Known data loss stays in production longer."],cost:"Every lost result also breaks the wand count. Risk to trust in accuracy.",tell:"Support, with a known-issue note."}],
+ why:"Wand supply counts synced results. If results get lost, the count is wrong too, so fixing sync first also protects the new feature."},
+
+{id:"algo-api-late",title:"Algorithm team cannot deliver the upcoming test days API in time",impact:"timeline",gate:"G1",
+ trigger:"At refinement the Algorithm team says the API with upcoming test days per user and wand type will not be ready for iteration 2.",
+ owner:"App PM with the Algorithm lead",decider:"App PM within scope; VP Product if the date moves",by:"Iteration 1 planning",
+ steps:["Ask what part is late: data, endpoint or validation.","Check whether count-only (M1, M5) can ship without it.","Agree a new date for the API in writing."],
+ q:"Wait for the API, or ship what does not need it?",
+ opts:[
+  {k:"A",t:"Ship count-only first, runway and prompt when the API lands",rec:true,then:["Users can start keeping a count, which also tests adoption early.","Second release adds runway, prompt, reorder."],cost:"Two releases; the full value comes later.",tell:"Design (card states), Support."},
+  {k:"B",t:"Wait and ship everything together",then:["Whole feature moves with the API date."],cost:"Lose early learning on whether people keep a count.",tell:"E-commerce, Marketing."},
+  {k:"C",t:"Rebuild the test-day logic in the app as a stopgap",then:["App calculates test days itself until the API exists."],cost:"Two sources of truth for test days. Risk the app shows different days from the algorithm.",tell:"Algorithm team, QA."}],
+ why:"Count-only is useful on its own and answers the biggest unknown early: will people keep their count up to date. Option C risks the core of the product for a small feature."},
+
+{id:"failed-tests",title:"Failed tests do not sync, so the count drifts",impact:"quality",gate:"G1",
+ trigger:"Answer to PRD open question 1: a wand used in a failed test is not reported to the app.",
+ owner:"App PM; Firmware or Eng confirms options",decider:"App PM",by:"Before stories are Ready",
+ steps:["Ask Engineering whether the monitor can report a failed attempt, and at what cost.","Check support data for how often tests fail.","Update the PRD edge cases and US-2 acceptance criteria."],
+ q:"How do we keep the count honest when some used wands are invisible?",
+ opts:[
+  {k:"A",t:"Add \"Test failed, wand used\" as a one-tap correction",rec:true,then:["New acceptance criterion on US-1.","Card copy says the count is kept from synced tests."],cost:"Relies on users doing it.",tell:"Design, Support (help article)."},
+  {k:"B",t:"Monitor reports failed attempts",then:["Firmware and app work, longer timeline."],cost:"Biggest effort; touches hardware release cycle.",tell:"Hardware team, QA."},
+  {k:"C",t:"Accept drift, rely on easy edits",then:["No scope change."],cost:"Prompts may fire late; trust in the count drops.",tell:"Support."}],
+ why:"A small manual correction fixes most of the gap without touching hardware. If support data shows failures are common, B goes on the roadmap."},
+
+{id:"sub-deeplink",title:"Shop cannot open subscription management from a link",impact:"scope",gate:"G1",
+ trigger:"E-commerce confirms the subscription tool has no deep link to \"ship now\" or \"change frequency\" (PRD open question 2).",
+ owner:"App PM with E-commerce",decider:"App PM",by:"Before US-5 is Ready",
+ steps:["Confirm what the account page offers today.","Ask whether the subscription tool supports such links on another plan or through an extension.","Update US-5 acceptance criteria."],
+ q:"What does Reorder do for subscribers?",
+ opts:[
+  {k:"A",t:"Open the account page (PRD fallback)",rec:true,then:["Subscribers take one or two more taps."],cost:"Less smooth for subscribers.",tell:"Design, Support."},
+  {k:"B",t:"Wait for E-commerce to add the link",then:["US-5 for subscribers moves to a later release."],cost:"Dependency on another team's roadmap.",tell:"E-commerce."},
+  {k:"C",t:"Hide Reorder for subscribers, show the count only",then:["Subscribers see runway, no button."],cost:"The users with the cadence problem get no action.",tell:"Design."}],
+ why:"The fallback was planned in the PRD for this case. It keeps the release whole and the better link can follow."},
+
+{id:"regulatory-copy",title:"Regulatory does not approve the prompt copy",impact:"compliance",gate:"G2",
+ trigger:"Regulatory flags wording that links reordering to better results or fertility outcomes.",
+ owner:"App PM with Regulatory and Design",decider:"Regulatory (copy); App PM (scope)",by:"Before beta exit",
+ steps:["Ask which phrases are the problem and why.","Rewrite as a plain supply message: wands left, test days covered.","Re-submit with the claims and intended use doc open side by side."],
+ q:"How do we ship without the risky wording?",
+ opts:[
+  {k:"A",t:"Neutral supply-only copy, no health benefit claimed",rec:true,then:["Card says what is true: count and covered test days."],cost:"Possibly a weaker prompt.",tell:"Marketing, Support."},
+  {k:"B",t:"Hold launch until a stronger message is approved",then:["Date moves with the review cycle."],cost:"Delay with no clear end.",tell:"VP Product, E-commerce."},
+  {k:"C",t:"Ship the card, drop the push for now",then:["Only in-app card until push copy is approved."],cost:"Less reach.",tell:"CRM."}],
+ why:"The feature's value is information about supply, not a health claim. Neutral copy is also the copy least likely to read as an ad."},
+
+{id:"double-count",title:"Beta testers report the count dropping by two",impact:"quality",gate:"G2",
+ trigger:"Beta feedback or monitoring shows more decrements than synced results.",
+ owner:"QA lead and Eng lead",decider:"App PM (hold or proceed)",by:"Same day",
+ steps:["Flag off for affected app versions.","Reproduce: retries, offline sync, reinstall, two devices.","Fix, add the case to the regression suite, re-test with beta."],
+ q:"Does the release wait for the fix?",
+ opts:[
+  {k:"A",t:"Hold beta exit until fixed and re-verified",rec:true,then:["Staged release starts only after a clean beta round."],cost:"Some delay.",tell:"VP Product, Support, beta testers."},
+  {k:"B",t:"Proceed with prompts off, count visible",then:["Users may see wrong counts."],cost:"Wrong numbers in a health-adjacent app damage trust.",tell:"Support, with a known issue."}],
+ why:"Not double counting is a full launch criterion in the PRD. A wrong count in a product sold on accuracy is not worth the time saved."},
+
+{id:"store-review",title:"Store review questions the shop link or delays the build",impact:"timeline",gate:"G3",
+ trigger:"App Store or Google Play review rejects or holds the build, citing the Reorder link.",
+ owner:"App PM with Mobile lead",decider:"App PM",by:"Within the review window",
+ steps:["Read the exact reason and guideline cited.","Reply with what is sold (physical products) and how payment works.","Prepare a build with the Reorder button behind the flag set off."],
+ q:"Fight the review, or ship without the button?",
+ opts:[
+  {k:"A",t:"Reply and resubmit, flag ready as a fallback",rec:true,then:["If rejected again, release with Reorder off and the count on."],cost:"Some days of uncertainty.",tell:"E-commerce, Marketing (launch timing)."},
+  {k:"B",t:"Release now with Reorder off",then:["Count and prompt ship; reorder follows."],cost:"Prompt without an action is weaker.",tell:"Support, E-commerce."}],
+ why:"The flag makes this a small decision: the rest of the feature does not depend on the button."},
+
+{id:"guardrail",title:"Guardrails get worse against the holdout",impact:"trust",gate:"G3",
+ trigger:"During staged release, push opt-outs or reviews mentioning ads rise in the test group compared with the holdout.",
+ owner:"App PM with Data",decider:"VP Product",by:"At the planned read-out",
+ steps:["Check if the change is real or noise with Data.","Split by channel: card vs push.","Read the reviews and support tickets behind it."],
+ q:"Keep, change or stop the prompts?",
+ opts:[
+  {k:"A",t:"Turn push off, keep the in-app card",rec:true,then:["Re-read guardrails after the next window."],cost:"Lower reach for prompts.",tell:"CRM, Marketing."},
+  {k:"B",t:"Tighten the trigger (prompt later, less often)",then:["Change frequency cap and lead time, re-test."],cost:"Another test cycle.",tell:"CRM, Data."},
+  {k:"C",t:"Roll back prompts entirely, keep the count",then:["Flag off for prompts."],cost:"Lose the main lever on the primary metric.",tell:"E-commerce, Marketing."}],
+ why:"Push is the most intrusive part. Removing it first keeps most of the value and tests whether the card alone is acceptable."},
+
+{id:"delivery-times",title:"Delivery times are missing for some markets",impact:"scope",gate:"G1",
+ trigger:"E-commerce or Ops cannot provide delivery times for every market (PRD open question 3).",
+ owner:"App PM with Ops",decider:"App PM",by:"Before US-4 is Ready",
+ steps:["List markets with and without data.","Ask Ops who owns the missing numbers and by when.","Confirm the PRD rule: no prompt where delivery time is unknown."],
+ q:"What do users in those markets get?",
+ opts:[
+  {k:"A",t:"Count and runway only, no prompt (PRD rule)",rec:true,then:["Prompts turn on per market as data arrives."],cost:"Uneven experience across markets.",tell:"Support, regional teams."},
+  {k:"B",t:"Delay launch in those markets",then:["Feature launches only where data exists."],cost:"Some users wait for everything.",tell:"Regional teams."}],
+ why:"A prompt with a guessed delivery time fires at the wrong moment. Showing the count is still useful and honest."},
+
+{id:"marketing-ask",title:"Marketing asks to show the card to everyone, with offers",impact:"trust",gate:"G2",
+ trigger:"Marketing proposes showing the supply card to all users or adding promotions to it.",
+ owner:"App PM",decider:"VP Product",by:"Before beta exit",
+ steps:["Ask what goal they want to hit and how it is measured.","Show the \"promote only on real need\" rule and the guardrails.","Offer a separate, measured test."],
+ q:"Does the card become a promotion slot?",
+ opts:[
+  {k:"A",t:"No: keep the card for real need, test offers separately",rec:true,then:["Offers get their own experiment with the same guardrails."],cost:"Marketing waits for its own test.",tell:"Marketing, with the test plan."},
+  {k:"B",t:"Yes, with a frequency cap",then:["Card appears more often, includes offers."],cost:"Card stops meaning \"you are running out\"; ad complaints likely.",tell:"Support, CRM."}],
+ why:"The card works only if it means something. Mixing it with offers breaks the trust the feature is built on, but the business ask deserves its own fair test."},
+
+{id:"low-adoption",title:"Few beta users set a wand count",impact:"scope",gate:"G2",
+ trigger:"Beta data shows most users never enter a count, so runway and prompts never start.",
+ owner:"App PM with Design",decider:"App PM; VP Product if pivoting",by:"Beta exit",
+ steps:["Interview a few beta users who skipped it.","Check where the entry point is and how many see it.","Look at S1 (auto top-up from orders) as a way to start the count without typing."],
+ q:"Fix the entry, change the approach, or stop?",
+ opts:[
+  {k:"A",t:"Pull S1 forward: start the count from shop orders",rec:true,then:["Count starts automatically for buyers in the shop."],cost:"More E-commerce integration work in this release.",tell:"E-commerce, Data."},
+  {k:"B",t:"Better entry point: ask once after a test syncs",then:["Design change, re-run beta."],cost:"Another beta round.",tell:"Design."},
+  {k:"C",t:"Stop at G2 and return to discovery",then:["Feature paused; learnings written up."],cost:"Sunk work, but no misleading feature in production.",tell:"VP Product, team."}],
+ why:"The risk table in the PRD named this as the main risk. Removing typing removes the main reason people would skip it."}
+];
+
+const state={gate:null,impact:null,cur:S[0].id,pick:{}};
+const $=s=>document.querySelector(s);
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function renderGates(){
+  $("#gates").innerHTML=GATES.map(g=>{const n=S.filter(s=>s.gate===g.id).length;
+    return `<button class="gate" aria-pressed="${state.gate===g.id}" data-g="${g.id}"><span class="gn">${g.id}</span><span class="cnt">${n}</span><b>${esc(g.name)}</b><span class="gd">${esc(g.desc)}</span></button>`;}).join("");
+  document.querySelectorAll(".gate").forEach(b=>b.onclick=()=>{state.gate=state.gate===b.dataset.g?null:b.dataset.g;draw();});
+}
+function renderFilters(){
+  const ks=Object.keys(IMPACT).filter(k=>S.some(s=>s.impact===k));
+  $("#filters").innerHTML=`<span class="lbl">Impact</span><button class="chip" aria-pressed="${!state.impact}" data-i="">All</button>`+
+    ks.map(k=>`<button class="chip" aria-pressed="${state.impact===k}" data-i="${k}">${IMPACT[k]}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{state.impact=b.dataset.i||null;draw();});
+}
+function visible(){return S.filter(s=>(!state.gate||s.gate===state.gate)&&(!state.impact||s.impact===state.impact));}
+function renderList(){
+  const v=visible();
+  if(!v.length){$("#list").innerHTML='<div class="empty">No scenarios for this filter.</div>';return;}
+  if(!v.some(s=>s.id===state.cur))state.cur=v[0].id;
+  $("#list").innerHTML=v.map(s=>`<button class="item" aria-current="${s.id===state.cur}" data-id="${s.id}">
+    <div class="t">${esc(s.title)}</div>
+    <div class="m"><span class="tag">${s.gate}</span><span class="tag ${s.impact}">${IMPACT[s.impact]}</span>${state.pick[s.id]?`<span class="picked">✓ picked ${state.pick[s.id]}</span>`:""}</div></button>`).join("");
+  document.querySelectorAll(".item").forEach(b=>b.onclick=()=>{state.cur=b.dataset.id;draw();if(innerWidth<900)$("#panel").scrollIntoView({behavior:"smooth"});});
+}
+function renderPanel(){
+  const s=S.find(x=>x.id===state.cur);
+  if(!s||!visible().includes(s)){$("#panel").innerHTML='<div class="empty">Pick a scenario.</div>';return;}
+  const g=GATES.find(x=>x.id===s.gate);
+  const picked=state.pick[s.id];
+  $("#panel").innerHTML=`
+    <div class="m" style="display:flex;gap:6px"><span class="tag">${s.gate} · ${esc(g.name)}</span><span class="tag ${s.impact}">${IMPACT[s.impact]}</span></div>
+    <h2>${esc(s.title)}</h2>
+    <h3>Early signal</h3><p class="signal">${esc(s.trigger)}</p>
+    <h3>Who and when</h3>
+    <div class="facts"><div><b>Acts</b>${esc(s.owner)}</div><div><b>Decides</b>${esc(s.decider)}</div><div><b>By</b>${esc(s.by)}</div></div>
+    <h3>First moves</h3><ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <h3>Decision</h3><p class="q">${esc(s.q)}</p>
+    <div class="opts">${s.opts.map(o=>`<button class="opt" aria-pressed="${picked===o.k}" data-k="${o.k}">
+      <div class="hd"><span class="k">${o.k}</span><span class="tt">${esc(o.t)}</span>${o.rec?'<span class="rec">Recommended</span>':""}</div>
+      <div class="det"><div><b>Then</b><ul>${o.then.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><b>Cost</b>${esc(o.cost)}</div><div><b>Tell</b>${esc(o.tell)}</div></div></button>`).join("")}</div>
+    ${picked?`<div class="why"><b>${picked===s.opts.find(o=>o.rec).k?"Same call as mine.":"Different call from mine."}</b> ${esc(s.why)}</div>`:""}
+    <div class="links">Linked to: <a href="./#prd">PRD</a> · <a href="./#iterations">iteration plan</a></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{state.pick[s.id]=b.dataset.k;draw();});
+}
+function draw(){renderGates();renderFilters();renderList();renderPanel();}
+draw();
+</script>
+</body>
+</html>

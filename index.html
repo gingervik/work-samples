@@ -147,6 +147,11 @@ section.block{margin-top:72px}
 .ph-danger{text-align:center;color:var(--red);font-weight:600;padding:6px}
 .phone-wrap figcaption{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.4}
 .phone-wrap figcaption b{display:block;color:var(--ink)}
+.maplink{display:flex;flex-direction:column;gap:4px;margin:18px 0 6px;padding:16px 20px;border-radius:12px;background:var(--surface);border:1px solid var(--accent);text-decoration:none;color:var(--ink)}
+.maplink:hover{background:var(--accent-soft)}
+.maplink .n{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.maplink b{font-family:var(--f-display);font-size:18px}
+.maplink span:last-child{color:var(--muted);font-size:14px}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static}}
 @media print{nav.toc{display:none}.wrap{grid-template-columns:1fr}details{break-inside:avoid}details>.body{display:block}}
 </style>
@@ -162,6 +167,7 @@ section.block{margin-top:72px}
     <li><a href="#docs"><span class="n">02</span>Documentation system</a></li>
     <li><a href="#prioritisation"><span class="n">03</span>Prioritisation</a></li>
     <li><a href="#delivery"><span class="n">04</span>Delivery and release</a></li>
+    <li><a href="map.html"><span class="n">↗</span>Contingency map</a></li>
     <li><a href="#method"><span class="n">05</span>About this page</a></li>
   </ol>
 </nav>
@@ -343,6 +349,8 @@ section.block{margin-top:72px}
     </ol>
     <p><b>Rollback.</b> The flag hides Apple and Google buttons for new sign-ins only. Accounts already created that way keep working and are asked to add a password or email code as a backup method. Sign-in cannot simply be switched off: people would lose access.</p>
   </div></details>
+
+  <a class="maplink" href="map.html"><span class="n">Contingency map</span><b>What could go wrong at launch, and what we do then</b><span>Ten scenarios across the rollout gates, each with the early signal, owner, first moves and a recommended decision. Open the map →</span></a>
 
   <h3 id="stories">User stories and acceptance criteria</h3>
   <p class="muted">Six stories, each linked to scope IDs. Open one to see its Given / When / Then criteria.</p>
@@ -932,7 +940,7 @@ CHANGELOG (per release, newest first)
   function openTo(id){var el=document.getElementById(id);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}}
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href').slice(1));});
   if(location.hash)openTo(location.hash.slice(1));
-  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var links=[].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
   function spy(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('active',i===cur);});}
   window.addEventListener('scroll',spy,{passive:true});spy();

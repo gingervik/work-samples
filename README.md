@@ -4,9 +4,9 @@ App product documentation, prioritisation and delivery samples by Viktoryia Khad
 
 **Page:** [gingervik.github.io/work-samples](https://gingervik.github.io/work-samples/)
 
-- Feature pack for a Mira app feature (PRD, user stories with acceptance criteria, user flow, release notes, changelog)
+- Feature pack: Sign in with Apple or Google for the Mira app (PRD, user stories, user flow, screen designs, release notes, changelog)
 - Documentation templates and Definition of Ready / Done
 - Prioritised backlog with an iteration plan
-- Delivery case: [WeaveLayer launch board](https://github.com/users/gingervik/projects/3) and [contingency map](https://gingervik.github.io/WeaveLayer/)
+- Delivery: [contingency map for the sign-in launch](https://gingervik.github.io/work-samples/map.html), workflow, release flow, sample status
 
 The feature case is an independent exercise based on public information only. Not affiliated with or endorsed by Mira.

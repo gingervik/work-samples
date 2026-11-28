@@ -181,7 +181,7 @@ section.block{margin-top:72px}
     <a class="jump" href="#feature"><span class="n">01</span><b>Feature pack</b><span>PRD, user stories, user flow, screen designs, release notes, changelog</span></a>
     <a class="jump" href="#docs"><span class="n">02</span><b>Documentation system</b><span>Which documents exist, who owns them, what forces an update</span></a>
     <a class="jump" href="#prioritisation"><span class="n">03</span><b>Prioritisation</b><span>Nine initiatives, Flo comparison, the calls and an iteration plan</span></a>
-    <a class="jump" href="#delivery"><span class="n">04</span><b>Delivery and release</b><span>Live launch board, contingency map, workflow, release flow</span></a>
+    <a class="jump" href="#delivery"><span class="n">04</span><b>Delivery and release</b><span>Contingency map, workflow, release flow, sample status</span></a>
   </div>
 
   <p class="note">Independent exercise built from public information only. No access to Mira's data, so anything that needs it is marked <span class="tbd">TBD</span> with the source I would use. No invented numbers.</p>
@@ -848,18 +848,11 @@ CHANGELOG (per release, newest first)
   <div class="sechead"><span class="secnum">04</span><h2>Delivery and release</h2></div>
 
   <div class="tldr"><b>In short</b><ul>
-    <li>A live launch board and contingency map from a real hiring case, and a contingency map for the sign-in launch.</li>
-    <li>Proposed workflow with a "Measured" column, rituals, release flow and a one-minute status format.</li>
+    <li>A contingency map for the sign-in launch, tied to the rollout gates in the PRD.</li>
+    <li>Proposed workflow with a "Measured" column, rituals, release flow, and a sample weekly status for the sign-in launch.</li>
   </ul></div>
-  <h3>Separate case: a blockchain mainnet launch plan with a live board</h3>
-  <p>Not related to the sign-in feature: a hiring assignment for a technical program role, planning a 12-week mainnet launch for a fictional blockchain company, with a fixed public date, a slipping core feature, an external audit, three partners and a frozen budget. I built it as a working model rather than slides only:</p>
-  <ul>
-    <li><a href="https://github.com/users/gingervik/projects/3">Program board</a>: one issue per piece of work with owner, workstream, gate, week and basis (given in the brief or my assumption), linked by dependencies, with views by workstream, by gate and a roadmap.</li>
-    <li><a href="https://gingervik.github.io/WeaveLayer/">Contingency map</a>: 22 "what if" scenarios, each with the early signal, first moves, owner, gate and options for leadership.</li>
-    <li>Weekly status updates posted on the board, including a simulated mid-program week to show how status reads after bad news.</li>
-  </ul>
-  <div class="card soft"><p style="margin:0"><b>Applied to this page's feature:</b> <a href="map.html">Sign-in launch contingency map</a>. Launch scenarios mapped to the four rollout gates, from an auth provider without linking to wrong-account reports in beta. Each has the early signal, owner, first moves and a decision with my recommended option.</p></div>
-  <p>What carries over to an app team: decisions gated by readiness criteria instead of dates alone, every assumption labelled as one, and one status format that leadership can read in a minute.</p>
+
+  <a class="maplink" href="map.html"><span class="n">Contingency map</span><b>Sign-in launch: what could go wrong, and what we do then</b><span>Ten scenarios mapped to the four rollout gates, from an auth provider without linking to wrong-account reports in beta. Each has the early signal, owner, first moves and a recommended decision. Open the map →</span></a>
 
   <h3>How I would run app delivery</h3>
   <div class="two">
@@ -899,12 +892,43 @@ CHANGELOG (per release, newest first)
       </ul>
     </div>
   </div>
+
+  <h3>Sample weekly status: sign-in launch</h3>
+  <p class="muted">Illustrative, written for the scenario on this page: what the update would look like in the middle of iteration 2.</p>
+  <div class="card">
+    <p><span class="pill m">At risk</span> <b>Beta may start later:</b> the shop's email tool is not yet registered with Apple's private email relay, so codes and alerts to hidden Apple emails would bounce.</p>
+    <div class="two">
+      <div>
+        <h4 style="margin-top:4px">Shipped since last update</h4>
+        <ul style="margin:0">
+          <li>Apple, Google and email sign-up behind the flag in the internal build (M1 to M3)</li>
+          <li>Funnel events verified with Data</li>
+          <li>Email uniqueness check done; legacy duplicates scheduled for migration</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-top:4px">Critical path</h4>
+        <p style="margin:0">Relay registration (E-commerce) → linking QA on real devices → beta → phased release.</p>
+      </div>
+      <div>
+        <h4>Top risks</h4>
+        <ul style="margin:0">
+          <li>Hidden-email bounces. Owner: CRM and E-commerce</li>
+          <li>Partner invitations fail when the Apple email differs. Owner: Mobile</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Decision needed</h4>
+        <p style="margin:0"><b>VP Product, before beta exit:</b> if the partner fix is not ready, ship without M8 and follow in the next release? Recommended: yes, M8 is a Should.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="block" id="method">
   <div class="sechead"><span class="secnum">05</span><h2>About this page</h2></div>
   <p>I drafted this page with Claude. I chose the feature, the structure and the prioritisation calls; Claude helped with research and first drafts. Every statement about Mira links to a public source below, and anything that needs internal data is marked <span class="tbd">TBD</span> instead of estimated.</p>
-  <p>My background: program and delivery management in two blockchain companies (Flare Network, Beam), where I set up delivery and QA from scratch and owned the roadmap, backlog and go/no-go for one product line at Flare; and co-founder of PetNid, a pet health app with an AI triage feature. <a href="https://www.linkedin.com/in/vika-khadzichenka">LinkedIn</a></p>
+  <p>My background: program and delivery management, where I set up delivery and QA processes from scratch and owned a product roadmap, backlog and go/no-go decisions; and co-founder of PetNid, a pet health app with an AI triage feature. <a href="https://www.linkedin.com/in/vika-khadzichenka">LinkedIn</a></p>
   <details class="fold"><summary><span>Sources</span></summary><div class="body">
   <ol class="src">
     <li id="s1"><a href="https://help.flo.health/hc/en-us/articles/4406826484500">Flo help: registration options</a></li>

@@ -152,6 +152,10 @@ section.block{margin-top:72px}
 .maplink .n{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .maplink b{font-family:var(--f-display);font-size:18px}
 .maplink span:last-child{color:var(--muted);font-size:14px}
+.ph-mailhead{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.ph-mailhead span{color:var(--muted);font-size:11.5px}
+.ph-danger-btn{background:#fff;color:var(--red);border:1px solid var(--red)}
+.phone::before{content:"DRAFT";position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;color:#A5B0B1}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static}}
 @media print{nav.toc{display:none}.wrap{grid-template-columns:1fr}details{break-inside:avoid}details>.body{display:block}}
 </style>
@@ -178,7 +182,7 @@ section.block{margin-top:72px}
   <p class="lede">How I write, maintain and ship product documentation, shown on one real-world feature idea for the Mira app.</p>
 
   <div class="cards">
-    <a class="jump" href="#feature"><span class="n">01</span><b>Feature pack</b><span>PRD, user stories, user flow, screen designs, release notes, changelog</span></a>
+    <a class="jump" href="#feature"><span class="n">01</span><b>Feature pack</b><span>PRD, user stories, user flow, design brief with draft screens, release notes, changelog</span></a>
     <a class="jump" href="#docs"><span class="n">02</span><b>Documentation system</b><span>Which documents exist, who owns them, what forces an update</span></a>
     <a class="jump" href="#prioritisation"><span class="n">03</span><b>Prioritisation</b><span>Nine initiatives, Flo comparison, the calls and an iteration plan</span></a>
     <a class="jump" href="#delivery"><span class="n">04</span><b>Delivery and release</b><span>Contingency map, workflow, release flow, sample status</span></a>
@@ -285,7 +289,13 @@ section.block{margin-top:72px}
       <li><b>Privacy.</b> Mira asks Apple and Google for name and email only. No health data goes to them. Health data stays special category data under GDPR in the EU; the sign-in method changes nothing about how it is stored or shared.</li>
       <li><b>Security.</b> Linking needs proof of control: the existing password or a code sent to the account email, so linking is never weaker than password reset. Only emails the provider marks as verified are used for matching.</li>
       <li><b>Hidden Apple emails.</b> Users can hide their email from the app.<sup><a href="#s7">7</a></sup> A relay address never matches an existing account, so Mira asks "Already have a Mira account?" before creating one.</li>
-      <li><b>Transparency.</b> After any new link: an email and an in-app notice with "This wasn't me", which unlinks the method and suggests a password change. After sign-in, the user sees which account they are signed in with.</li>
+      <li><b>Alerts reach the owner, not the new session.</b> After any new link, an email goes to the account email and a push to devices that were signed in before the link. The session that just linked never sees the alert. After sign-in, the user sees which account they are signed in with.</li>
+      <li><b>"This wasn't me" needs the original method.</b> The button in the email asks for the password or an email code first. Then the new method is unlinked, all other sessions are signed out, and a password change is offered.</li>
+      <li><b>A new method cannot take over the account.</b> Until the owner confirms the link from the email, the new method cannot remove other sign-in methods, change the account or contact email, or delete the account.</li>
+      <li><b>Sensitive changes need recent re-authentication.</b> Removing a method, changing the contact email and deleting the account ask for the password or an email code, and the account email is told about the change.</li>
+      <li><b>Password change closes every door.</b> It offers to sign out all devices and remove other sign-in methods, otherwise a linked method would outlive the new password.</li>
+      <li><b>Partner access needs the owner's approval.</b> Invitation links are single-use and expire. If the accepting account's email differs from the invited one, the owner approves before the partner sees any data.</li>
+      <li><b>No account enumeration.</b> Sign-in errors never say whether an email has a Mira account; using a fertility app is sensitive in itself.</li>
       <li><b>Platform rules.</b> On iOS, Apple sign-in ships with Google sign-in, since an app offering third-party login is expected to offer an equivalent private option.<sup><a href="#s9">9</a></sup> Account deletion and token revocation follow each platform's current rules.</li>
       <li><b>Email delivery.</b> Every system that emails users (app, CRM, shop, support tool) registers its sending domains with Apple's relay; unregistered senders bounce.<sup><a href="#s8">8</a></sup></li>
       <li><b>Accessibility and parity.</b> Standard platform sign-in buttons, VoiceOver and TalkBack support, same behaviour on iOS and Android.</li>
@@ -300,7 +310,8 @@ section.block{margin-top:72px}
       <li>Email matches but confirmation fails: nothing linked, no second account with that email, offer reset or Support.</li>
       <li>Identity already linked to another Mira account (including a partner account): refuse and explain (M9).</li>
       <li>Shared device with someone else's Apple ID: the system sheet shows the account, and Mira shows it again after sign-in.</li>
-      <li>Someone who knows the user's password links their own Apple ID: cannot be prevented, so it is made visible and reversible with "This wasn't me".</li>
+      <li>Someone who knows the user's password links their own Apple ID: the link itself cannot be prevented, but the owner is alerted on her own email and devices, the new method cannot lock her out, and "This wasn't me" plus a password change removes it everywhere.</li>
+      <li>An invitation link is forwarded to someone else: single-use and expiring; a different email needs the owner's approval.</li>
       <li>An email address passed to a new owner: linking still needs the password or an email code, the same exposure as password reset today.</li>
       <li>User revokes Mira in Apple or Google settings: signed out, can use any other linked method.</li>
       <li>User turns off Apple email forwarding: emails bounce, key notices still appear in the app.</li>
@@ -325,7 +336,8 @@ section.block{margin-top:72px}
       <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
       <tbody>
         <tr><td>Second empty account after a new sign-in method</td><td>Verified-email matching, explicit question for hidden emails, M9</td></tr>
-        <tr><td>Someone else links their Apple or Google to a user's account</td><td>Proof of control, "This wasn't me", visible linked methods</td></tr>
+        <tr><td>Someone else links their Apple or Google to a user's account</td><td>Proof of control; alert only to the owner's email and earlier devices; new method cannot change the account; "This wasn't me" with re-authentication</td></tr>
+        <tr><td>A partner invitation reaches the wrong person</td><td>Single-use, expiring links; owner approval when emails differ</td></tr>
         <tr><td>Emails to hidden addresses bounce</td><td>Domain registration as a launch blocker, in-app copies of key notices</td></tr>
         <tr><td>Users distrust linking fertility data to big-tech accounts</td><td>Email and password stay; copy says no health data goes to Apple or Google</td></tr>
         <tr><td>Store review rejects the build</td><td>Apple and Google ship together on iOS, current platform rules followed</td></tr>
@@ -384,7 +396,9 @@ section.block{margin-top:72px}
       <li><b>GIVEN</b> I confirm <b>THEN</b> the method is linked and I see my data.</li>
       <li><b>GIVEN</b> I fail to confirm <b>THEN</b> nothing is linked, no new account is created, and I am offered password reset.</li>
       <li><b>GIVEN</b> the identity is already linked to another Mira account <b>THEN</b> linking is refused with an explanation.</li>
-      <li><b>GIVEN</b> a method was linked <b>THEN</b> I get an email and an in-app notice with "This wasn't me", which unlinks it and suggests a password change.</li>
+      <li><b>GIVEN</b> a method was linked <b>THEN</b> an alert goes to my account email and to devices signed in before the link, never to the session that just linked.</li>
+      <li><b>GIVEN</b> I tap "This wasn't me" in the alert <b>WHEN</b> I confirm with my password or an email code <b>THEN</b> the new method is unlinked, all other sessions are signed out, and I am offered a password change.</li>
+      <li><b>GIVEN</b> a method was linked and I have not confirmed it from the email <b>THEN</b> that method cannot remove other methods, change the email or delete the account.</li>
     </ul>
   </div></details>
 
@@ -392,9 +406,10 @@ section.block{margin-top:72px}
     <div class="as">As a user, I want to see and change how I sign in, so that I stay in control of access to my health data.</div>
     <ul class="ac">
       <li><b>GIVEN</b> I open Settings &gt; Account <b>THEN</b> I see which methods are linked.</li>
-      <li><b>GIVEN</b> I have more than one method <b>WHEN</b> I remove one <b>THEN</b> it is unlinked after I confirm.</li>
+      <li><b>GIVEN</b> I have more than one method <b>WHEN</b> I remove one <b>THEN</b> I confirm with my password or an email code, the method is unlinked, and my account email is told.</li>
+      <li><b>GIVEN</b> I change my password <b>THEN</b> I am offered to sign out all devices and remove other sign-in methods.</li>
       <li><b>GIVEN</b> I have only one method <b>THEN</b> Remove is not available, with a short explanation.</li>
-      <li><b>GIVEN</b> I delete my account <b>THEN</b> Apple and Google connections are revoked per platform rules.</li>
+      <li><b>GIVEN</b> I delete my account <b>WHEN</b> I confirm with my password or an email code <b>THEN</b> Apple and Google connections are revoked per platform rules.</li>
     </ul>
   </div></details>
 
@@ -403,7 +418,7 @@ section.block{margin-top:72px}
     <ul class="ac">
       <li><b>GIVEN</b> I chose Hide My Email <b>THEN</b> everything in the app works the same as for other users.</li>
       <li><b>GIVEN</b> my account has a relay address <b>THEN</b> I can add a contact email for orders and subscriptions, or skip it.</li>
-      <li><b>GIVEN</b> I add a contact email <b>THEN</b> it is verified before use and is not used for sign-in.</li>
+      <li><b>GIVEN</b> I add or change a contact email <b>THEN</b> I confirm with my sign-in method first, the new address is verified before use, and it is not used for sign-in.</li>
     </ul>
   </div></details>
 
@@ -411,7 +426,8 @@ section.block{margin-top:72px}
     <div class="as">As an invited partner, I want to accept the invitation with Apple or Google, so that joining takes one tap.</div>
     <ul class="ac">
       <li><b>GIVEN</b> I open the invitation <b>WHEN</b> I continue with Apple or Google <b>THEN</b> a partner account is created and linked to the invitation.</li>
-      <li><b>GIVEN</b> my Apple or Google email differs from the invited one <b>THEN</b> the invitation still works from the invitation link, and the inviter sees which account accepted it.</li>
+      <li><b>GIVEN</b> my Apple or Google email differs from the invited one <b>THEN</b> the inviter is asked to approve my account before I see any data.</li>
+      <li><b>GIVEN</b> the invitation was already used or has expired <b>THEN</b> it does not work and the inviter can send a new one.</li>
       <li><b>GIVEN</b> my identity is already linked to the inviter's own account <b>THEN</b> the partner account is refused (M9).</li>
     </ul>
   </div></details>
@@ -455,8 +471,28 @@ section.block{margin-top:72px}
   </div>
   <p class="muted">Failures are kept out of the drawing and covered in the stories: if confirmation fails, nothing is linked and password reset is offered (US-3).</p>
 
-  <h3 id="designs">Designs</h3>
-  <p class="muted">Concept screens built on the current Mira sign-in screen, same colours and components. In the build, Apple and Google buttons would be the platforms' official components with their logos.</p>
+  <h3 id="designs">Design brief and draft screens</h3>
+  <p>The screens below are drafts for the Design team, not final designs. They fix the flow, states and copy intent; Design owns layout, visual polish and final wording.</p>
+  <div class="two">
+    <div class="card" style="margin:6px 0">
+      <h4 style="margin-top:0">What Design needs to solve</h4>
+      <ul style="margin:0">
+        <li>Sign-up with three equal options without making email look second-class</li>
+        <li>The "Already have a Mira account?" question so people answer it correctly</li>
+        <li>The link alert email and the owner's approval screen for partners</li>
+        <li>Re-authentication prompts that feel safe, not annoying</li>
+      </ul>
+    </div>
+    <div class="card" style="margin:6px 0">
+      <h4 style="margin-top:0">Constraints</h4>
+      <ul style="margin:0">
+        <li>Apple and Google buttons use the platforms' official components and logos</li>
+        <li>Current Mira sign-in screen is the base: colours, fields, disclaimer</li>
+        <li>VoiceOver, TalkBack and large text sizes</li>
+        <li>Health and privacy copy reviewed by Legal</li>
+      </ul>
+    </div>
+  </div>
   <div class="phones">
 
     <figure class="phone-wrap">
@@ -533,27 +569,44 @@ section.block{margin-top:72px}
           <div class="ph-li"><div><b>Apple</b><span>Hidden email</span></div><em class="ph-remove">Remove</em></div>
           <div class="ph-li"><div><b>Google</b><span>Not linked</span></div><em class="ph-add">Add</em></div>
         </div>
-        <div class="ph-hint">You need at least one way to sign in. The last method can't be removed.</div>
+        <div class="ph-hint">You need at least one way to sign in. Changes here ask for your password or an email code first.</div>
         <div class="ph-subh">Contact email</div>
         <div class="ph-hint" style="margin-top:2px">For orders and subscriptions when your Apple email is hidden. Optional.</div>
         <div class="ph-field ph-ph">Add contact email</div>
         <div class="ph-grow"></div>
       </div>
-      <figcaption><b>5. Settings</b> See, add and remove methods; optional contact email for hidden Apple accounts (US-4, US-5).</figcaption>
+      <figcaption><b>5. Settings</b> See, add and remove methods; optional contact email. Every change asks to re-authenticate and is reported to the account email (US-4, US-5).</figcaption>
     </figure>
 
     <figure class="phone-wrap">
-      <div class="phone ph-dim">
-        <div class="ph-top"><span class="ph-title" style="margin:0 auto">Today</span></div>
-        <div class="ph-ghost"></div><div class="ph-ghost" style="height:70px"></div><div class="ph-ghost" style="height:110px"></div>
-        <div class="ph-sheet">
-          <b>New sign-in method added</b>
-          <span>Google was linked to your Mira account. If this wasn't you, unlink it now and change your password.</span>
-          <div class="ph-btn ph-primary">OK, it was me</div>
-          <div class="ph-danger">This wasn't me</div>
-        </div>
+      <div class="phone">
+        <div class="ph-top"><span class="ph-back">←</span><span class="ph-title">Mail</span><span></span></div>
+        <div class="ph-mailhead"><b>Mira</b><span>to a•••@gmail.com</span></div>
+        <div class="ph-h" style="font-size:19px">New sign-in method added</div>
+        <div class="ph-sub">Google was linked to your Mira account from a new device.</div>
+        <div class="ph-sub">If this was you, you don't need to do anything.</div>
+        <div class="ph-btn ph-danger-btn">This wasn't me</div>
+        <div class="ph-hint">You'll be asked for your password or a code. Then we remove Google, sign out other devices and help you change your password.</div>
+        <div class="ph-grow"></div>
       </div>
-      <figcaption><b>6. Linking alert</b> Also sent by email. One tap unlinks the method (US-3).</figcaption>
+      <figcaption><b>6. Link alert</b> Sent to the account email and devices signed in before the link, never to the new session. "This wasn't me" asks the original password or code (US-3).</figcaption>
+    </figure>
+
+    <figure class="phone-wrap">
+      <div class="phone">
+        <div class="ph-top"><span class="ph-back">←</span><span class="ph-title">Partner access</span><span></span></div>
+        <div class="ph-h" style="font-size:20px">Approve your partner?</div>
+        <div class="ph-sub">Your invitation was accepted with a different email than the one you invited.</div>
+        <div class="ph-list">
+          <div class="ph-li"><div><b>Invited</b><span>m•••@gmail.com</span></div></div>
+          <div class="ph-li"><div><b>Accepted with</b><span>Apple, hidden email</span></div></div>
+        </div>
+        <div class="ph-hint">Once approved, this person can see your cycle and hormone data, but can't change it.</div>
+        <div class="ph-grow"></div>
+        <div class="ph-btn ph-primary">Approve</div>
+        <div class="ph-danger">Decline</div>
+      </div>
+      <figcaption><b>7. Partner approval</b> Shown to the owner when emails differ. Nothing is shared before she approves (US-6).</figcaption>
     </figure>
 
   </div>
@@ -571,7 +624,7 @@ section.block{margin-top:72px}
       <h4>Internal note for Support and Marketing</h4>
       <div class="card" style="margin:0;font-size:14px">
         <p><b>What changed.</b> Apple (iOS) and Google sign-up and sign-in. Email and password stay.</p>
-        <p><b>How linking works.</b> A matching email needs password or email code. Hidden Apple emails get "Already have a Mira account?" first.</p>
+        <p><b>How linking works.</b> A matching email needs password or email code. Hidden Apple emails get "Already have a Mira account?" first. Link alerts go to the account email and earlier devices; "This wasn't me" asks the original password or code.</p>
         <p><b>Known limits.</b> Two existing accounts with data are not merged automatically: use the Support process. Emails to hidden addresses stop if the user turns off forwarding.</p>
         <p style="margin:0"><b>Top expected question.</b> "I signed in and my data is gone." Most likely a different method or another Apple ID on the device: ask how they signed up first, then check linked methods.</p>
       </div>
@@ -587,8 +640,12 @@ section.block{margin-top:72px}
 - Account linking by verified email with proof of control (M4, US-3)
 - "Already have a Mira account?" step for hidden Apple emails (US-3)
 - Settings &gt; Account: view, add, remove sign-in methods (M5, US-4)
-- "New sign-in method added" email and in-app notice
-  with "This wasn't me" (US-3)
+- "New sign-in method added" alert to account email and earlier
+  devices; "This wasn't me" with re-authentication (US-3)
+- Re-authentication for removing methods, contact email changes
+  and account deletion (US-4, US-5)
+- Partner invitations: single-use, expiring, owner approval
+  when emails differ (US-6)
 - Optional contact email for hidden Apple accounts (M6, US-5)
 - Partner invitation accepts Apple and Google (M8, US-6)
 

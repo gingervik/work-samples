@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contingency map: Wand supply launch | Viktoryia Khadzichenka</title>
+<title>Contingency map: Apple and Google sign-in launch | Viktoryia Khadzichenka</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#EEF2F4; --surface:#FFFFFF; --sunk:#E3E9ED; --ink:#13202A; --muted:#566573; --line:#CBD5DC;
-  --accent:#0B6670; --accent-soft:#D6ECEE;
-  --green:#1F7A3A; --green-soft:#DCEFE1; --amber:#8A5A0B; --amber-soft:#F6EBD6; --red:#A23B30; --red-soft:#F6DFDC;
-  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F7F8F8; --surface:#FFFFFF; --sunk:#F3F3F4; --ink:#213A3E; --muted:#4C6164; --line:#DDE3E4;
+  --accent:#3E8F45; --accent-soft:#E6F4E7; --mira:#67BE6A; --mira-soft:#BCE4C2;
+  --green:#2F7D3A; --green-soft:#E6F4E7; --amber:#8A5A0B; --amber-soft:#F6EBD6; --red:#A23B30; --red-soft:#F6DFDC;
+  --f-display:"Figtree",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
@@ -24,7 +24,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .wrap{max-width:1240px;margin:0 auto;padding:28px 24px 60px}
 .back{font-size:13.5px;text-decoration:none}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:18px}
-h1{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.04;margin:6px 0 10px;text-wrap:balance}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.04;margin:6px 0 10px;text-wrap:balance}
 .lede{max-width:74ch;margin:0 0 6px}
 .muted{color:var(--muted)}
 .mono{font-family:var(--f-mono)}
@@ -34,7 +34,7 @@ h1{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp
 .gate{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;position:relative}
 .gate:hover{border-color:var(--accent)}
 .gate[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.gate[aria-pressed="true"] .gd,.gate[aria-pressed="true"] .gn{color:#DDF0F1}
+.gate[aria-pressed="true"] .gd,.gate[aria-pressed="true"] .gn{color:#E6F4E7}
 .gate .gn{font-family:var(--f-mono);font-size:11.5px;color:var(--accent)}
 .gate b{display:block;font-size:14px;margin:2px 0}
 .gate .gd{font-size:12.5px;color:var(--muted);line-height:1.35}
@@ -61,7 +61,7 @@ h1{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp
 .tag.scope{background:var(--accent-soft);color:var(--accent)}
 
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;min-width:0}
-.panel h2{font-family:var(--f-display);font-stretch:88%;font-weight:700;font-size:24px;line-height:1.15;margin:6px 0 12px;text-wrap:balance}
+.panel h2{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.15;margin:6px 0 12px;text-wrap:balance}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 18px;background:var(--sunk);border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:14px}
 .facts b{display:block;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 h3{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
@@ -89,9 +89,9 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid va
 <body>
 <div class="wrap">
   <a class="back" href="./#delivery">← Back to work samples</a>
-  <div class="eyebrow">Contingency map · Wand supply launch</div>
+  <div class="eyebrow">Contingency map · Apple and Google sign-in launch</div>
   <h1>What could go wrong, and what we do then</h1>
-  <p class="lede">Scenarios for launching the Wand supply feature from the <a href="./#feature">feature pack</a>. Each one has the early signal, who acts, the first moves and the decision leadership would face, with my recommended option. Pick an option to rehearse a call.</p>
+  <p class="lede">Scenarios for launching Apple and Google sign-in from the <a href="./#feature">feature pack</a>. Each one has the early signal, who acts, the first moves and the decision leadership would face, with my recommended option. Pick an option to rehearse a call.</p>
   <p class="muted" style="font-size:13px;margin:0">Built on the same pattern as my <a href="https://gingervik.github.io/WeaveLayer/">launch contingency map</a> for a 12-week launch case. Scenarios come from the PRD's risks, open questions and rollout plan.</p>
 
   <div class="gates" id="gates"></div>
@@ -107,130 +107,114 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid va
 
 <script>
 const GATES=[
- {id:"G0",name:"Discovery go / stop",desc:"Evidence and baselines in; VP Product decides whether to build."},
- {id:"G1",name:"Ready to build",desc:"Stories meet Definition of Ready; dependencies have owners."},
- {id:"G2",name:"Beta exit",desc:"Count accuracy proven with staff and beta testers."},
- {id:"G3",name:"Full launch",desc:"Staged release with holdout; guardrails checked, then 100%."}
+ {id:"G0",name:"Discovery go / stop",desc:"Linking support, email uniqueness and funnel baseline checked; VP Product decides."},
+ {id:"G1",name:"Ready to build",desc:"Stories meet Definition of Ready; prerequisites have owners and dates."},
+ {id:"G2",name:"Beta exit",desc:"Linking proven correct on real devices, including hidden email and shared devices."},
+ {id:"G3",name:"Full launch",desc:"Phased release; cohorts compared with baseline, guardrails stable, then everyone."}
 ];
 const IMPACT={quality:"Quality",timeline:"Timeline",compliance:"Compliance",trust:"User trust",scope:"Scope"};
 
 const S=[
-{id:"sync-loss",title:"Sync spike confirms test results get lost",impact:"scope",gate:"G0",
- trigger:"The sync reliability spike (initiative A) finds results that never reach the app, in support tickets or sync logs.",
- owner:"App PM; Eng lead sizes the fix",decider:"VP Product",by:"Before G0",
- steps:["Size it: how often, which app versions, which wand types.","Get a fix estimate from Engineering.","Lay out what each option does to the Wand supply date."],
- q:"Lost results and a new feature compete for the same team. What goes first?",
+{id:"no-linking",title:"Backend auth provider cannot link several methods to one account",impact:"scope",gate:"G0",
+ trigger:"Discovery shows the current auth setup treats each sign-in method as a separate user (PRD open question 2).",
+ owner:"Backend lead with App PM",decider:"VP Product",by:"G0",
+ steps:["Confirm exactly what is missing: linking, unlinking, or the one-identity rule.","Get options and effort from Backend: extend the current setup or move to a provider that supports linking.","Show what each option does to the date."],
+ q:"Ship sign-in without linking, or fix the foundation first?",
  opts:[
-  {k:"A",t:"Fix sync first, Wand supply starts after",rec:true,then:["Wand supply moves back by the fix duration.","Discovery for Wand supply continues in parallel (no engineering time)."],cost:"Later launch of a revenue-linked feature.",tell:"E-commerce, Marketing, Support."},
-  {k:"B",t:"Both in parallel, Wand supply cut to count only (M1, M5)",then:["Runway, prompt and reorder move to a second release."],cost:"Smaller first release; two releases to coordinate.",tell:"E-commerce, Design."},
-  {k:"C",t:"Wand supply as planned, sync fix next",then:["Known data loss stays in production longer."],cost:"Every lost result also breaks the wand count. Risk to trust in accuracy.",tell:"Support, with a known-issue note."}],
- why:"Wand supply counts synced results. If results get lost, the count is wrong too, so fixing sync first also protects the new feature."},
+  {k:"A",t:"Build linking support first, then the feature",rec:true,then:["Feature date moves by the backend work.","Discovery and design continue in parallel."],cost:"Later launch.",tell:"Marketing, Support."},
+  {k:"B",t:"Ship Apple and Google for new users only, no linking",then:["Existing users keep email only until linking exists."],cost:"An existing user who taps Apple gets a second, empty account. The exact problem the PRD exists to prevent.",tell:"Support, with a known issue."},
+  {k:"C",t:"Stop at G0",then:["Write up findings; revisit with the auth migration."],cost:"No progress on sign-up drop-off.",tell:"VP Product."}],
+ why:"Option B recreates the duplicate-account trap. Without linking, the feature does more harm than good for existing users."},
 
-{id:"algo-api-late",title:"Algorithm team cannot deliver the upcoming test days API in time",impact:"timeline",gate:"G1",
- trigger:"At refinement the Algorithm team says the API with upcoming test days per user and wand type will not be ready for iteration 2.",
- owner:"App PM with the Algorithm lead",decider:"App PM within scope; VP Product if the date moves",by:"Iteration 1 planning",
- steps:["Ask what part is late: data, endpoint or validation.","Check whether count-only (M1, M5) can ship without it.","Agree a new date for the API in writing."],
- q:"Wait for the API, or ship what does not need it?",
+{id:"duplicates",title:"Email uniqueness check finds duplicate accounts",impact:"quality",gate:"G0",
+ trigger:"Data finds emails shared by more than one account, for example the same address in different letter case.",
+ owner:"Data and Backend lead",decider:"App PM",by:"Before G1",
+ steps:["Size it and check whether the duplicates hold data.","Agree merge rules with Support: which account survives, what happens to the other.","Plan the migration and tell affected users."],
+ q:"How do we handle legacy duplicates before launch?",
  opts:[
-  {k:"A",t:"Ship count-only first, runway and prompt when the API lands",rec:true,then:["Users can start keeping a count, which also tests adoption early.","Second release adds runway, prompt, reorder."],cost:"Two releases; the full value comes later.",tell:"Design (card states), Support."},
-  {k:"B",t:"Wait and ship everything together",then:["Whole feature moves with the API date."],cost:"Lose early learning on whether people keep a count.",tell:"E-commerce, Marketing."},
-  {k:"C",t:"Rebuild the test-day logic in the app as a stopgap",then:["App calculates test days itself until the API exists."],cost:"Two sources of truth for test days. Risk the app shows different days from the algorithm.",tell:"Algorithm team, QA."}],
- why:"Count-only is useful on its own and answers the biggest unknown early: will people keep their count up to date. Option C risks the core of the product for a small feature."},
+  {k:"A",t:"Migrate duplicates into one account before launch",rec:true,then:["Migration becomes a launch blocker with its own test plan."],cost:"Extra backend and QA work before beta.",tell:"Affected users, Support."},
+  {k:"B",t:"Exclude duplicate emails from automatic matching",then:["Those users are sent to Support when they try to link."],cost:"Manual work and a worse experience for that group.",tell:"Support."}],
+ why:"Matching by email only works if each email points to one account. Cleaning the data once is cheaper than handling every case by hand."},
 
-{id:"failed-tests",title:"Failed tests do not sync, so the count drifts",impact:"quality",gate:"G1",
- trigger:"Answer to PRD open question 1: a wand used in a failed test is not reported to the app.",
- owner:"App PM; Firmware or Eng confirms options",decider:"App PM",by:"Before stories are Ready",
- steps:["Ask Engineering whether the monitor can report a failed attempt, and at what cost.","Check support data for how often tests fail.","Update the PRD edge cases and US-2 acceptance criteria."],
- q:"How do we keep the count honest when some used wands are invisible?",
+{id:"relay-bounce",title:"Emails to hidden Apple addresses bounce in beta",impact:"quality",gate:"G2",
+ trigger:"Beta testers with Hide My Email do not receive the linking alert or a code; one sending system is not registered with Apple's relay.",
+ owner:"CRM and Backend",decider:"App PM",by:"Before beta exit",
+ steps:["List every system that emails users and check its registration.","Register the missing sending domains and addresses.","Re-test with hidden-email accounts."],
+ q:"Exit beta now or wait for delivery to work?",
  opts:[
-  {k:"A",t:"Add \"Test failed, wand used\" as a one-tap correction",rec:true,then:["New acceptance criterion on US-1.","Card copy says the count is kept from synced tests."],cost:"Relies on users doing it.",tell:"Design, Support (help article)."},
-  {k:"B",t:"Monitor reports failed attempts",then:["Firmware and app work, longer timeline."],cost:"Biggest effort; touches hardware release cycle.",tell:"Hardware team, QA."},
-  {k:"C",t:"Accept drift, rely on easy edits",then:["No scope change."],cost:"Prompts may fire late; trust in the count drops.",tell:"Support."}],
- why:"A small manual correction fixes most of the gap without touching hardware. If support data shows failures are common, B goes on the roadmap."},
+  {k:"A",t:"Hold beta exit until all senders are registered and tested",rec:true,then:["Phased release starts after a clean re-test."],cost:"Some delay.",tell:"VP Product, CRM."},
+  {k:"B",t:"Proceed; rely on in-app notices",then:["Hidden-email users miss codes and alerts by email."],cost:"Linking by email code fails for them; security alerts reach them only in the app.",tell:"Support, with a known issue."}],
+ why:"The PRD made relay registration a launch blocker. Codes and security alerts are part of how linking stays safe."},
 
-{id:"sub-deeplink",title:"Shop cannot open subscription management from a link",impact:"scope",gate:"G1",
- trigger:"E-commerce confirms the subscription tool has no deep link to \"ship now\" or \"change frequency\" (PRD open question 2).",
- owner:"App PM with E-commerce",decider:"App PM",by:"Before US-5 is Ready",
- steps:["Confirm what the account page offers today.","Ask whether the subscription tool supports such links on another plan or through an extension.","Update US-5 acceptance criteria."],
- q:"What does Reorder do for subscribers?",
+{id:"wrong-link",title:"Beta tester reports another person's sign-in linked to her account",impact:"trust",gate:"G2",
+ trigger:"A report through \"This wasn't me\" or Support: a partner's Apple ID ended up linked to her account on a shared device.",
+ owner:"App PM with Backend and Support",decider:"App PM; security lead if data was exposed",by:"Same day",
+ steps:["Unlink the method and check what the other person could see.","Reproduce: shared device, known password, partner account.","Decide whether the flow or the copy failed."],
+ q:"Is this a bug, or a gap in the design?",
  opts:[
-  {k:"A",t:"Open the account page (PRD fallback)",rec:true,then:["Subscribers take one or two more taps."],cost:"Less smooth for subscribers.",tell:"Design, Support."},
-  {k:"B",t:"Wait for E-commerce to add the link",then:["US-5 for subscribers moves to a later release."],cost:"Dependency on another team's roadmap.",tell:"E-commerce."},
-  {k:"C",t:"Hide Reorder for subscribers, show the count only",then:["Subscribers see runway, no button."],cost:"The users with the cadence problem get no action.",tell:"Design."}],
- why:"The fallback was planned in the PRD for this case. It keeps the release whole and the better link can follow."},
+  {k:"A",t:"Hold beta exit, fix the flow or copy, re-test",rec:true,then:["Clearer \"You're signing in as ...\" on the system sheet step; re-test shared-device cases."],cost:"Delay.",tell:"VP Product, affected tester."},
+  {k:"B",t:"Continue, treat it as an edge case",then:["No change."],cost:"Fertility data is among the most sensitive data people have. Repeats would destroy trust.",tell:"Support."}],
+ why:"Wrong linking is a full-launch blocker in the rollout plan. One real case in beta is enough to stop."},
 
-{id:"regulatory-copy",title:"Regulatory does not approve the prompt copy",impact:"compliance",gate:"G2",
- trigger:"Regulatory flags wording that links reordering to better results or fertility outcomes.",
- owner:"App PM with Regulatory and Design",decider:"Regulatory (copy); App PM (scope)",by:"Before beta exit",
- steps:["Ask which phrases are the problem and why.","Rewrite as a plain supply message: wands left, test days covered.","Re-submit with the claims and intended use doc open side by side."],
- q:"How do we ship without the risky wording?",
+{id:"policy-late",title:"Privacy policy update is not ready for beta",impact:"compliance",gate:"G1",
+ trigger:"Legal needs more time to describe Apple and Google as sign-in providers.",
+ owner:"App PM with Legal",decider:"Legal",by:"Before beta",
+ steps:["Share exactly what Mira receives from Apple and Google: name and email only.","Agree whether staff-only internal testing can start before the update.","Fix a date with Legal."],
+ q:"Wait, or narrow the beta?",
  opts:[
-  {k:"A",t:"Neutral supply-only copy, no health benefit claimed",rec:true,then:["Card says what is true: count and covered test days."],cost:"Possibly a weaker prompt.",tell:"Marketing, Support."},
-  {k:"B",t:"Hold launch until a stronger message is approved",then:["Date moves with the review cycle."],cost:"Delay with no clear end.",tell:"VP Product, E-commerce."},
-  {k:"C",t:"Ship the card, drop the push for now",then:["Only in-app card until push copy is approved."],cost:"Less reach.",tell:"CRM."}],
- why:"The feature's value is information about supply, not a health claim. Neutral copy is also the copy least likely to read as an ad."},
+  {k:"A",t:"Internal testing with staff now, external beta after the update",rec:true,then:["Engineering keeps moving; users see nothing until Legal signs off."],cost:"External beta starts later.",tell:"Beta testers."},
+  {k:"B",t:"Pause all testing",then:["Whole plan moves with Legal's date."],cost:"Idle team.",tell:"VP Product."}],
+ why:"Staff testing needs no change to the public policy and keeps the work moving safely."},
 
-{id:"double-count",title:"Beta testers report the count dropping by two",impact:"quality",gate:"G2",
- trigger:"Beta feedback or monitoring shows more decrements than synced results.",
- owner:"QA lead and Eng lead",decider:"App PM (hold or proceed)",by:"Same day",
- steps:["Flag off for affected app versions.","Reproduce: retries, offline sync, reinstall, two devices.","Fix, add the case to the regression suite, re-test with beta."],
- q:"Does the release wait for the fix?",
+{id:"partner-flow",title:"Partner invitation fails when the Apple email differs from the invited one",impact:"quality",gate:"G2",
+ trigger:"Beta: partners who sign up with Apple or Google cannot accept the invitation because the email does not match.",
+ owner:"Mobile and Backend",decider:"App PM",by:"Beta exit",
+ steps:["Check whether the invitation is matched by email or by the invitation link.","Estimate the fix to match by link.","Check how many partners use Apple or Google in beta."],
+ q:"Fix now or ship partners later?",
  opts:[
-  {k:"A",t:"Hold beta exit until fixed and re-verified",rec:true,then:["Staged release starts only after a clean beta round."],cost:"Some delay.",tell:"VP Product, Support, beta testers."},
-  {k:"B",t:"Proceed with prompts off, count visible",then:["Users may see wrong counts."],cost:"Wrong numbers in a health-adjacent app damage trust.",tell:"Support, with a known issue."}],
- why:"Not double counting is a full launch criterion in the PRD. A wrong count in a product sold on accuracy is not worth the time saved."},
+  {k:"A",t:"Ship without M8; partners use email until fixed",rec:true,then:["M8 moves to the next release; invitation copy says to use email."],cost:"Partners lose the one-tap option for a while.",tell:"Support, Design."},
+  {k:"B",t:"Hold the whole launch for M8",then:["Everyone waits for a Should requirement."],cost:"Delay for the main audience.",tell:"VP Product."}],
+ why:"M8 is a Should. The main value is for the account owner, so it should not hold the launch."},
 
-{id:"store-review",title:"Store review questions the shop link or delays the build",impact:"timeline",gate:"G3",
- trigger:"App Store or Google Play review rejects or holds the build, citing the Reorder link.",
+{id:"store-reject",title:"App Store review rejects the build over sign-in rules",impact:"timeline",gate:"G3",
+ trigger:"Review cites the login services guideline, for example Google offered on iOS without an equivalent private option.",
  owner:"App PM with Mobile lead",decider:"App PM",by:"Within the review window",
- steps:["Read the exact reason and guideline cited.","Reply with what is sold (physical products) and how payment works.","Prepare a build with the Reorder button behind the flag set off."],
- q:"Fight the review, or ship without the button?",
+ steps:["Read the exact guideline and screen cited.","Check that Apple sign-in is shown alongside Google on iOS.","Prepare a build with Google on iOS turned off by flag if needed."],
+ q:"Appeal or adjust?",
  opts:[
-  {k:"A",t:"Reply and resubmit, flag ready as a fallback",rec:true,then:["If rejected again, release with Reorder off and the count on."],cost:"Some days of uncertainty.",tell:"E-commerce, Marketing (launch timing)."},
-  {k:"B",t:"Release now with Reorder off",then:["Count and prompt ship; reorder follows."],cost:"Prompt without an action is weaker.",tell:"Support, E-commerce."}],
- why:"The flag makes this a small decision: the rest of the feature does not depend on the button."},
+  {k:"A",t:"Fix the screen and resubmit",rec:true,then:["Usually a layout or copy fix if Apple sign-in is already there."],cost:"Some days.",tell:"Marketing (launch timing)."},
+  {k:"B",t:"Ship iOS with Apple only (S1 off)",then:["Google on iOS follows in a later release."],cost:"iOS users with Google accounts wait.",tell:"Support."}],
+ why:"The PRD already pairs Apple with Google on iOS for this reason, so a rejection is most likely a fixable detail."},
 
-{id:"guardrail",title:"Guardrails get worse against the holdout",impact:"trust",gate:"G3",
- trigger:"During staged release, push opt-outs or reviews mentioning ads rise in the test group compared with the holdout.",
- owner:"App PM with Data",decider:"VP Product",by:"At the planned read-out",
- steps:["Check if the change is real or noise with Data.","Split by channel: card vs push.","Read the reviews and support tickets behind it."],
- q:"Keep, change or stop the prompts?",
+{id:"funnel-flat",title:"Sign-up completion does not improve against the baseline",impact:"scope",gate:"G3",
+ trigger:"Phased release: new cohorts finish sign-up at the same rate as before release.",
+ owner:"App PM with Data",decider:"VP Product",by:"Planned read-out",
+ steps:["Check where people drop off now: before, during or after the Apple and Google sheet.","Look at the share choosing Apple or Google.","Watch a few sessions or interview recent sign-ups."],
+ q:"Keep, change, or roll back?",
  opts:[
-  {k:"A",t:"Turn push off, keep the in-app card",rec:true,then:["Re-read guardrails after the next window."],cost:"Lower reach for prompts.",tell:"CRM, Marketing."},
-  {k:"B",t:"Tighten the trigger (prompt later, less often)",then:["Change frequency cap and lead time, re-test."],cost:"Another test cycle.",tell:"CRM, Data."},
-  {k:"C",t:"Roll back prompts entirely, keep the count",then:["Flag off for prompts."],cost:"Lose the main lever on the primary metric.",tell:"E-commerce, Marketing."}],
- why:"Push is the most intrusive part. Removing it first keeps most of the value and tests whether the card alone is acceptable."},
+  {k:"A",t:"Keep the feature, fix the next drop-off point",rec:true,then:["Sign-in stays; the team targets the step where people now leave."],cost:"Another iteration.",tell:"Design, Data."},
+  {k:"B",t:"Roll back for new users",then:["Flag hides buttons for new sign-ins; existing accounts keep working."],cost:"Lose the reliability and lock-out benefits too.",tell:"Support, Marketing."}],
+ why:"Sign-in also reduces lock-outs and password resets. A flat funnel means the drop-off is elsewhere, not that the feature is useless."},
 
-{id:"delivery-times",title:"Delivery times are missing for some markets",impact:"scope",gate:"G1",
- trigger:"E-commerce or Ops cannot provide delivery times for every market (PRD open question 3).",
- owner:"App PM with Ops",decider:"App PM",by:"Before US-4 is Ready",
- steps:["List markets with and without data.","Ask Ops who owns the missing numbers and by when.","Confirm the PRD rule: no prompt where delivery time is unknown."],
- q:"What do users in those markets get?",
+{id:"dup-tickets",title:"\"My data is gone\" tickets rise after launch",impact:"trust",gate:"G3",
+ trigger:"Duplicate-account guardrail: more tickets from users who signed in with a new method and saw an empty account.",
+ owner:"Support lead and App PM",decider:"App PM",by:"Same week",
+ steps:["Find the path: hidden email answered \"No\", different Apple ID, or a matching bug.","Merge affected accounts through the Support process.","Fix the flow or the question copy."],
+ q:"Slow the release while fixing?",
  opts:[
-  {k:"A",t:"Count and runway only, no prompt (PRD rule)",rec:true,then:["Prompts turn on per market as data arrives."],cost:"Uneven experience across markets.",tell:"Support, regional teams."},
-  {k:"B",t:"Delay launch in those markets",then:["Feature launches only where data exists."],cost:"Some users wait for everything.",tell:"Regional teams."}],
- why:"A prompt with a guessed delivery time fires at the wrong moment. Showing the count is still useful and honest."},
+  {k:"A",t:"Pause the phased release, fix, then continue",rec:true,then:["Current group keeps the feature; no new users until fixed."],cost:"Slower rollout.",tell:"Support, VP Product."},
+  {k:"B",t:"Continue and fix in parallel",then:["More users hit the same issue meanwhile."],cost:"More merges for Support, more lost trust.",tell:"Support."}],
+ why:"Duplicate accounts are the main risk the PRD was built around. A rising guardrail is a stop signal, not a backlog item."},
 
-{id:"marketing-ask",title:"Marketing asks to show the card to everyone, with offers",impact:"trust",gate:"G2",
- trigger:"Marketing proposes showing the supply card to all users or adding promotions to it.",
- owner:"App PM",decider:"VP Product",by:"Before beta exit",
- steps:["Ask what goal they want to hit and how it is measured.","Show the \"promote only on real need\" rule and the guardrails.","Offer a separate, measured test."],
- q:"Does the card become a promotion slot?",
+{id:"drop-email",title:"Someone proposes removing email and password",impact:"trust",gate:"G3",
+ trigger:"After launch, a stakeholder suggests dropping email sign-up to simplify the screen.",
+ owner:"App PM",decider:"VP Product",by:"Before any change",
+ steps:["Show the non-goal and the reason: some users will not link fertility data to big-tech accounts.","Check what share still signs up with email.","Offer a design test of the screen layout instead."],
+ q:"Remove email sign-up?",
  opts:[
-  {k:"A",t:"No: keep the card for real need, test offers separately",rec:true,then:["Offers get their own experiment with the same guardrails."],cost:"Marketing waits for its own test.",tell:"Marketing, with the test plan."},
-  {k:"B",t:"Yes, with a frequency cap",then:["Card appears more often, includes offers."],cost:"Card stops meaning \"you are running out\"; ad complaints likely.",tell:"Support, CRM."}],
- why:"The card works only if it means something. Mixing it with offers breaks the trust the feature is built on, but the business ask deserves its own fair test."},
-
-{id:"low-adoption",title:"Few beta users set a wand count",impact:"scope",gate:"G2",
- trigger:"Beta data shows most users never enter a count, so runway and prompts never start.",
- owner:"App PM with Design",decider:"App PM; VP Product if pivoting",by:"Beta exit",
- steps:["Interview a few beta users who skipped it.","Check where the entry point is and how many see it.","Look at S1 (auto top-up from orders) as a way to start the count without typing."],
- q:"Fix the entry, change the approach, or stop?",
- opts:[
-  {k:"A",t:"Pull S1 forward: start the count from shop orders",rec:true,then:["Count starts automatically for buyers in the shop."],cost:"More E-commerce integration work in this release.",tell:"E-commerce, Data."},
-  {k:"B",t:"Better entry point: ask once after a test syncs",then:["Design change, re-run beta."],cost:"Another beta round.",tell:"Design."},
-  {k:"C",t:"Stop at G2 and return to discovery",then:["Feature paused; learnings written up."],cost:"Sunk work, but no misleading feature in production.",tell:"VP Product, team."}],
- why:"The risk table in the PRD named this as the main risk. Removing typing removes the main reason people would skip it."}
+  {k:"A",t:"Keep email; test a cleaner layout",rec:true,then:["Email stays as a visible but secondary option."],cost:"Slightly busier screen.",tell:"Design."},
+  {k:"B",t:"Remove email for new users",then:["Only Apple and Google for new sign-ups."],cost:"Excludes people who will not link fertility data to Apple or Google.",tell:"Support, Legal."}],
+ why:"Keeping a private option is part of the trust promise of a health app."}
 ];
 
 const state={gate:null,impact:null,cur:S[0].id,pick:{}};

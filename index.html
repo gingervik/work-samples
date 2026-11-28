@@ -7,14 +7,14 @@
 <meta name="description" content="App product documentation, prioritisation and delivery work samples by Viktoryia Khadzichenka.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#EEF2F4; --surface:#FFFFFF; --sunk:#E3E9ED; --ink:#13202A; --muted:#566573; --line:#CBD5DC;
-  --accent:#0B6670; --accent-soft:#D6ECEE;
-  --green:#1F7A3A; --green-soft:#DCEFE1; --amber:#8A5A0B; --amber-soft:#F6EBD6; --red:#A23B30; --red-soft:#F6DFDC;
-  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F7F8F8; --surface:#FFFFFF; --sunk:#F3F3F4; --ink:#213A3E; --muted:#4C6164; --line:#DDE3E4;
+  --accent:#3E8F45; --accent-soft:#E6F4E7; --mira:#67BE6A; --mira-soft:#BCE4C2;
+  --green:#2F7D3A; --green-soft:#E6F4E7; --amber:#8A5A0B; --amber-soft:#F6EBD6; --red:#A23B30; --red-soft:#F6DFDC;
+  --f-display:"Figtree",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
@@ -30,9 +30,9 @@ nav.toc a:hover{background:var(--surface);border-left-color:var(--accent)}
 nav.toc .sub a{padding-left:22px;color:var(--muted);font-size:13px}
 main{min-width:0}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.02;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}
-h2{font-family:var(--f-display);font-stretch:85%;font-weight:700;font-size:28px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
-h3{font-family:var(--f-display);font-stretch:90%;font-weight:700;font-size:19px;margin:28px 0 8px}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.02;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:700;font-size:19px;margin:28px 0 8px}
 h4{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}
 p{margin:0 0 10px;max-width:72ch}
 .lede{font-size:17px;color:var(--ink);max-width:68ch}
@@ -85,7 +85,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-si
 .jump{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
 .jump:hover{border-color:var(--accent);transform:translateY(-2px)}
 .jump .n{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
-.jump b{font-family:var(--f-display);font-stretch:90%;font-size:18px}
+.jump b{font-family:var(--f-display);font-size:18px}
 .jump span:last-child{font-size:13.5px;color:var(--muted);line-height:1.4}
 .note{font-size:13px;color:var(--muted);max-width:80ch}
 .tldr{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:8px;padding:12px 18px;margin:0 0 22px}
@@ -100,6 +100,53 @@ nav.toc a.active{background:var(--surface);border-left-color:var(--accent);font-
 section.block{margin-top:72px}
 .totop{position:fixed;right:20px;bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 @media print{details{display:block}details>.body{display:block!important}.totop{display:none}}
+
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin:14px 0 6px}
+.phone-wrap{margin:0}
+.phone{position:relative;background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:0 0 0 7px #fff,0 0 0 8px var(--line);padding:22px 18px 18px;height:500px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--ink);overflow:hidden}
+.ph-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;min-height:18px}
+.ph-back{font-size:18px;line-height:1}
+.ph-link-dark{font-size:12px}
+.ph-title{font-weight:600;font-size:13.5px}
+.ph-h{font-family:var(--f-display);font-weight:600;font-size:23px;line-height:1.12;letter-spacing:-.01em}
+.ph-sub{color:var(--muted);font-size:13px;line-height:1.35;margin-bottom:8px}
+.ph-btn{border-radius:12px;padding:11px 12px;text-align:center;font-weight:600;font-size:13px}
+.ph-apple{background:#000;color:#fff}
+.ph-google{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ph-email{background:var(--sunk);color:var(--ink)}
+.ph-primary{background:var(--mira);color:#fff}
+.ph-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph-or{display:flex;align-items:center;gap:8px;color:#A5B0B1;font-size:11.5px;margin:2px 0}
+.ph-or::before,.ph-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.ph-field{background:var(--sunk);border-radius:12px;padding:12px;font-size:13px}
+.ph-ph{color:#A5B0B1}
+.ph-forgot{color:var(--mira);font-weight:500;text-align:right;font-size:12.5px;margin:2px 0 6px}
+.ph-grow{flex:1}
+.ph-info{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:11.5px;line-height:1.35}
+.ph-foot{text-align:center;font-size:12px;color:var(--muted)}
+.ph-foot b{color:var(--mira)}
+.ph-card{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.ph-card:first-of-type{border-color:var(--mira);box-shadow:inset 0 0 0 1px var(--mira)}
+.ph-card span{color:var(--muted);font-size:12px;line-height:1.35}
+.ph-note{text-align:center;font-size:12px;color:var(--muted)}
+.ph-note b{color:var(--ink)}
+.ph-list{border:1px solid var(--line);border-radius:14px}
+.ph-li{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-top:1px solid var(--line)}
+.ph-li:first-child{border-top:none}
+.ph-li div{display:flex;flex-direction:column}
+.ph-li span{color:var(--muted);font-size:11.5px}
+.ph-li em{font-style:normal;font-size:12px;color:var(--muted)}
+.ph-li em.ph-remove{color:var(--red)} .ph-li em.ph-add{color:var(--mira);font-weight:600}
+.ph-hint{color:#8A989A;font-size:11.5px;line-height:1.35}
+.ph-subh{font-weight:600;margin-top:10px}
+.ph-dim .ph-ghost{background:var(--sunk);border-radius:14px;height:46px;opacity:.6}
+.ph-dim::after{content:"";position:absolute;inset:0;background:rgba(33,58,62,.35)}
+.ph-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.ph-sheet span{color:var(--muted);line-height:1.4}
+.ph-danger{text-align:center;color:var(--red);font-weight:600;padding:6px}
+.phone-wrap figcaption{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.4}
+.phone-wrap figcaption b{display:block;color:var(--ink)}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static}}
 @media print{nav.toc{display:none}.wrap{grid-template-columns:1fr}details{break-inside:avoid}details>.body{display:block}}
 </style>
@@ -125,9 +172,9 @@ section.block{margin-top:72px}
   <p class="lede">How I write, maintain and ship product documentation, shown on one real-world feature idea for the Mira app.</p>
 
   <div class="cards">
-    <a class="jump" href="#feature"><span class="n">01</span><b>Feature pack</b><span>PRD, user stories with acceptance criteria, user flow, release notes, changelog</span></a>
+    <a class="jump" href="#feature"><span class="n">01</span><b>Feature pack</b><span>PRD, user stories, user flow, screen designs, release notes, changelog</span></a>
     <a class="jump" href="#docs"><span class="n">02</span><b>Documentation system</b><span>Which documents exist, who owns them, what forces an update</span></a>
-    <a class="jump" href="#prioritisation"><span class="n">03</span><b>Prioritisation</b><span>Seven initiatives, the calls and an iteration plan</span></a>
+    <a class="jump" href="#prioritisation"><span class="n">03</span><b>Prioritisation</b><span>Nine initiatives, Flo comparison, the calls and an iteration plan</span></a>
     <a class="jump" href="#delivery"><span class="n">04</span><b>Delivery and release</b><span>Live launch board, contingency map, workflow, release flow</span></a>
   </div>
 
@@ -135,11 +182,11 @@ section.block{margin-top:72px}
 
 <!-- ============ 1. FEATURE PACK ============ -->
 <section class="block" id="feature">
-  <div class="sechead"><span class="secnum">01</span><h2>Feature pack: Wand supply</h2></div>
+  <div class="sechead"><span class="secnum">01</span><h2>Feature pack: Sign in with Apple or Google</h2></div>
   <div class="tldr"><b>In short</b><ul>
-    <li><b>Problem:</b> wand use changes cycle to cycle, but subscription delivery is fixed and lives on the website.</li>
-    <li><b>Idea:</b> show how many upcoming test days the wands cover, prompt only when they will run short, reorder in one tap.</li>
-    <li><b>Guardrail:</b> it must not feel like more selling.</li>
+    <li><b>Problem:</b> the first screen asks for a new email and password before the app has shown any value, and a forgotten password locks people out of their history.</li>
+    <li><b>Idea:</b> add Apple and Google sign-in, keep email, and link methods to one account so nobody ends up with a second, empty profile.</li>
+    <li><b>The hard part:</b> matching accounts safely, including hidden Apple emails and shared devices.</li>
   </ul></div>
 
   <h3 id="prd">PRD</h3>
@@ -147,288 +194,360 @@ section.block{margin-top:72px}
     <div class="meta">
       <div><b>Status</b>Draft for review</div>
       <div><b>Owner</b>App Product Manager</div>
-      <div><b>Reviewers</b>Design, iOS, Android, Backend, QA, E-commerce, Data, Regulatory, Support</div>
+      <div><b>Reviewers</b>Design, iOS, Android, Backend, QA, Data, CRM, E-commerce, Legal, Support</div>
       <div><b>Links</b>Designs <span class="tbd">TBD</span> · Epic <span class="tbd">TBD</span></div>
     </div>
   </div>
 
+  <h4>Feature</h4>
+  <p>Let people create a Mira account and sign in with their Apple or Google account, in addition to email and password, and link these methods to one account so nobody ends up with two profiles.</p>
 
   <h4>Problem</h4>
-  <p>Wand use changes from cycle to cycle with cycle length, testing mode and the algorithm's learning, but supply arrives on a fixed monthly or bimonthly schedule that lives on the website. The app knows the upcoming test days, but not how many wands the user has. So some users run out in the middle of a testing window and miss the tests that matter most, and others build up spare wands and may cancel. Purchase prompts that ignore this context read as ads.</p>
-
-  <h4>Hypothesis</h4>
-  <p>If the app shows how many upcoming test days the user's wands cover, and prompts only when supply will not cover the next testing window, then fewer cycles will have missed tests, and reordering will feel like help rather than promotion.</p>
+  <p>To start using Mira, a new user has to create an account with an email and a password. This is the first screen of the app, before the user has seen any value. People who already sign in to most apps with Apple or Google have to invent and remember one more password, and when they forget it later, they lose access to their cycle and hormone history until they reset it.</p>
+  <p>The same friction repeats elsewhere: an invited partner has to create their own account,<sup><a href="#s6">6</a></sup> and a user who changes phones has to remember which email and password they used.</p>
+  <p><b>Why it matters to the user:</b> a slower, more fragile entry into an app that holds very personal data, and a risk of being locked out of years of history.</p>
+  <p><b>Why it matters to Mira:</b> the app is free and is the entry point to the product, so every person who drops off at sign-up never gets to the monitor. Login problems also land in Support.</p>
 
   <h4>Goal and metrics</h4>
   <div class="two">
     <div class="card" style="margin:6px 0">
-      <p><b>Goal.</b> People who test with Mira have a wand for every recommended test day.</p>
-      <p><b>Primary metric.</b> Share of active testing cycles with no recommended test day missed for lack of wands. <span class="tbd">baseline TBD</span> Definition to agree with Data: before launch the proxy is "missed test days followed by a wand order", after launch it is "missed test days while wand count was zero".</p>
-      <p style="margin:0"><b>Secondary.</b> Reorders started from the app; subscription frequency changes instead of cancellations.</p>
+      <p><b>Goal.</b> New users get into Mira faster, and nobody loses access to their history because of a forgotten password or a second account.</p>
+      <p><b>Primary metric.</b> Sign-up completion: share of people who open the sign-up screen and finish creating an account. <span class="tbd">baseline TBD</span></p>
+      <p style="margin:0"><b>Secondary.</b> Share of new accounts created with Apple or Google; password reset requests per active user; login and access tickets; time from install to first logged data.</p>
     </div>
     <div class="card" style="margin:6px 0">
       <p><b>Guardrails (must not get worse)</b></p>
       <ul style="margin:0">
-        <li>Push notification opt-out rate</li>
-        <li>Share of app reviews mentioning ads or selling</li>
-        <li>Testing adherence of users who do not reorder</li>
-        <li>Support tickets about wrong wand counts</li>
+        <li>Duplicate accounts ("my data is gone" after a new sign-in method)</li>
+        <li>No data lost when linking methods (launch blocker, not a trend)</li>
+        <li>Email reachability for hidden Apple addresses</li>
+        <li>Crash and error rate on sign-in screens</li>
       </ul>
     </div>
   </div>
-
+  <p class="muted"><b>How we measure.</b> Funnel events on every sign-up step are agreed with Data before build. Sign-in is hard to A/B test fairly (a reinstall can switch groups), so new cohorts are compared with the pre-release baseline during a phased release.</p>
 
   <h4>Full PRD</h4>
-  <details class="fold"><summary><span>Context and evidence <span class="hint">facts with sources, data to collect</span></span></summary><div class="body">
-  <h4>Context (public facts)</h4>
-  <ul>
-    <li>The app tells each user which days to test. Depending on cycle length, testing is daily after the period or every 2 to 3 days.<sup><a href="#s1">1</a></sup> The algorithm reduces testing days as it learns the user's cycle.<sup><a href="#s2">2</a></sup></li>
-    <li>Wand use varies a lot: typically 10 to 20 wands per cycle,<sup><a href="#s3">3</a></sup> and for Ovum wands 3 to 5 test days in "Only Fertility Status Check" mode versus 15 to 20 in "Cycle Tracking" mode.<sup><a href="#s4">4</a></sup></li>
-    <li>Wand subscriptions deliver monthly or bimonthly.<sup><a href="#s5">5</a></sup> Subscriptions are managed in the user's account on Mira's website.<sup><a href="#s6">6</a></sup></li>
-    <li>A public review says the app has "too many ads to buy more products".<sup><a href="#s7">7</a></sup> One review is not data, but it marks a trust risk for anything that sells inside the app.</li>
-  </ul>
-
-  <h4>Evidence to collect before build</h4>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th>Signal</th><th>Source</th><th>Answers</th></tr></thead>
-    <tbody>
-      <tr><td>Cycles with recommended test days skipped, and where in the cycle the gap falls</td><td>App analytics</td><td>How big the problem is <span class="tbd">baseline TBD</span></td></tr>
-      <tr><td>Tickets about running out of wands or urgent shipping</td><td>Support tool</td><td>How painful it is</td></tr>
-      <tr><td>Subscription skips, pauses and cancellations with a "too many wands" reason</td><td>Shop subscription data</td><td>Size of the surplus side</td></tr>
-      <tr><td>Time from last synced test to the next wand order</td><td>App data joined with shop orders</td><td>Reorder lag, and the lead time the prompt needs</td></tr>
-      <tr><td>Short interviews with subscribers and one-off buyers</td><td>User research</td><td>Whether people would keep a wand count up to date</td></tr>
-    </tbody>
-  </table>
-  </div>
-
+  <details class="fold"><summary><span>Evidence <span class="hint">public facts with sources, data to collect</span></span></summary><div class="body">
+    <ul>
+      <li>Flo offers three ways to register: email, Google, and Apple on iOS.<sup><a href="#s1">1</a></sup> Flo describes Apple or Google sign-in as more secure and faster to set up.<sup><a href="#s2">2</a></sup></li>
+      <li>Auth0's case study says Flo added social logins in under a month and gained new users from it.<sup><a href="#s4">4</a></sup> Vendor marketing, used as a direction, not proof.</li>
+      <li>A public review of Mira describes repeated failures to log in.<sup><a href="#s5">5</a></sup> Old and single, so to be checked against Support data.</li>
+      <li>In Flo, each sign-in method creates a separate profile even with the same email.<sup><a href="#s3">3</a></sup> This is the trap this PRD is designed around.</li>
+    </ul>
+    <h4>To collect before build</h4>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Signal</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Drop-off on each sign-up step <span class="tbd">baseline TBD</span></td><td>App analytics</td></tr>
+        <tr><td>Password reset and login tickets</td><td>Support tool</td></tr>
+        <tr><td>iOS and Android split of new users, to order Apple and Google work</td><td>App analytics</td></tr>
+      </tbody>
+    </table></div>
   </div></details>
-  <details class="fold"><summary><span>Users, scope and non-goals <span class="hint">MoSCoW table</span></span></summary><div class="body">
-  <h4>Users</h4>
-  <ul>
-    <li><b>Subscribers.</b> Pain: the fixed delivery schedule does not match how many wands they actually use.</li>
-    <li><b>One-off buyers.</b> Pain: they notice they are out only when a test day comes.</li>
-    <li><b>App-only users without a monitor.</b> Out of scope: no wands to count.</li>
-  </ul>
 
-  <h4>Scope (MoSCoW)</h4>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th style="width:70px">ID</th><th>Requirement</th><th style="width:90px">Priority</th></tr></thead>
-    <tbody>
-      <tr><td class="mono">M1</td><td>User enters how many wands they have, per wand type. The count goes down by one for each synced test result.</td><td><span class="pill h">Must</span></td></tr>
-      <tr><td class="mono">M2</td><td>Supply card shows how many upcoming recommended test days the count covers, and the date of the first day it does not cover.</td><td><span class="pill h">Must</span></td></tr>
-      <tr><td class="mono">M3</td><td>Low-supply prompt (home card, and push for users who opted in) only when supply will not cover the next testing window, allowing for delivery time to the user's market. Frequency cap set with CRM.</td><td><span class="pill h">Must</span></td></tr>
-      <tr><td class="mono">M4</td><td>Reorder button opens the matching wand product in the shop for the user's market. Subscribers go to subscription management instead.</td><td><span class="pill h">Must</span></td></tr>
-      <tr><td class="mono">M5</td><td>User can correct the count or add a new pack at any time.</td><td><span class="pill h">Must</span></td></tr>
-      <tr><td class="mono">S1</td><td>Count is topped up automatically when a shop order is delivered to the same account.</td><td><span class="pill m">Should</span></td></tr>
-      <tr><td class="mono">S2</td><td>Settings switch to turn supply prompts off completely.</td><td><span class="pill m">Should</span></td></tr>
-      <tr><td class="mono">C1</td><td>Suggest a subscription frequency based on observed use.</td><td><span class="pill">Could</span></td></tr>
-    </tbody>
-  </table>
-  </div>
-
-  <h4>Non-goals for v1</h4>
-  <ul>
-    <li><b>Native in-app checkout.</b> v1 hands off to the existing shop. Native checkout is a separate decision with its own costs.</li>
-    <li><b>Subscription pricing or plan changes.</b> We surface the subscription, we do not redesign it.</li>
-    <li><b>Predicting wand needs with a new model.</b> v1 uses the test days the app already recommends.</li>
-    <li><b>Monitor and accessory reorders.</b></li>
-    <li><b>Markets the shop does not ship to.</b> The reorder button is hidden there.</li>
-  </ul>
-
+  <details class="fold"><summary><span>Scope and non-goals <span class="hint">MoSCoW table</span></span></summary><div class="body">
+    <div class="tablewrap"><table>
+      <thead><tr><th style="width:60px">ID</th><th>Requirement</th><th style="width:90px">Priority</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">M1</td><td>Sign up and sign in with Apple on iOS</td><td><span class="pill h">Must</span></td></tr>
+        <tr><td class="mono">M2</td><td>Sign up and sign in with Google on Android</td><td><span class="pill h">Must</span></td></tr>
+        <tr><td class="mono">M3</td><td>Email and password stay available for everyone</td><td><span class="pill h">Must</span></td></tr>
+        <tr><td class="mono">M4</td><td>One account, several methods: a matching email links only after the user proves it is theirs. No silent merge, no second empty account</td><td><span class="pill h">Must</span></td></tr>
+        <tr><td class="mono">M5</td><td>Add or remove Apple and Google in Settings; the last method cannot be removed</td><td><span class="pill h">Must</span></td></tr>
+        <tr><td class="mono">M6</td><td>Hidden Apple emails work fully; optional verified contact email for orders</td><td><span class="pill h">Must</span></td></tr>
+        <tr><td class="mono">M7</td><td>Account deletion also disconnects Apple and Google, following platform rules</td><td><span class="pill h">Must</span></td></tr>
+        <tr><td class="mono">M9</td><td>One Apple or Google identity can be linked to only one Mira account, partner accounts included</td><td><span class="pill h">Must</span></td></tr>
+        <tr><td class="mono">M8</td><td>An invited partner can accept with Apple or Google</td><td><span class="pill m">Should</span></td></tr>
+        <tr><td class="mono">S1</td><td>Google sign-in on iOS too</td><td><span class="pill m">Should</span></td></tr>
+        <tr><td class="mono">S2</td><td>One-time suggestion to existing email users to add Apple or Google</td><td><span class="pill m">Should</span></td></tr>
+        <tr><td class="mono">C1</td><td>The same sign-in for the web shop account</td><td><span class="pill">Could</span></td></tr>
+      </tbody>
+    </table></div>
+    <h4>Non-goals for v1</h4>
+    <ul>
+      <li><b>Other providers</b> (Facebook, phone number). Apple and Google cover both mobile platforms.</li>
+      <li><b>Merging two existing accounts that both have data.</b> Rare and risky; handled by Support with a documented process.</li>
+      <li><b>One account for app and web shop.</b> Owned by E-commerce, needs its own decision; C1 is the first step.</li>
+      <li><b>Removing email and password.</b> Some people will not link fertility data to a big-tech account.</li>
+      <li><b>Redesigning onboarding.</b> Only the sign-in step changes.</li>
+    </ul>
   </div></details>
-  <details class="fold"><summary><span>Privacy, edge cases and other requirements</span></summary><div class="body">
-  <h4>Non-functional requirements</h4>
-  <ul>
-    <li><b>Privacy.</b> The wand count is derived from testing activity, so it is treated as health data (special category data under GDPR in the EU). No cycle or hormone data goes to the shop, ad tools or URLs: the reorder link carries a product ID only. Analytics events carry no hormone values.</li>
-    <li><b>Claims.</b> Copy is reviewed by Regulatory and says nothing that sounds like medical advice. Mira's own product pages separate hormone tracking from treatment monitoring.<sup><a href="#s8">8</a></sup></li>
-    <li><b>Correctness.</b> Count updates are idempotent per test result, so a retried or late sync never subtracts twice. The count is stored server-side and survives a reinstall or a new phone.</li>
-    <li><b>Accessibility.</b> Card and prompt work with VoiceOver, TalkBack and large text sizes.</li>
-    <li><b>Parity.</b> Same behaviour on iOS and Android at launch.</li>
-  </ul>
 
-  <h4>Edge cases</h4>
-  <ul>
-    <li>User owns more than one wand type. Mira advises against using different wand types in the same cycle,<sup><a href="#s9">9</a></sup> so runway is shown for the wand type of the current cycle.</li>
-    <li>Testing mode changes, or the algorithm drops test days. Runway is recalculated on every sync and every schedule change.</li>
-    <li>A test fails after the wand was used. <span class="tbd">open question</span> Does a failed test sync as a result? If not, the count drifts.</li>
-    <li>No upcoming test days (for example, testing paused). Card shows the count only, no prompt.</li>
-    <li>Count reaches zero and another result syncs. Count stays at zero and the app asks the user to update it.</li>
-    <li>Results sync while offline and arrive later. Each result is counted once.</li>
-  </ul>
-
+  <details class="fold"><summary><span>Privacy, security and other requirements</span></summary><div class="body">
+    <ul>
+      <li><b>Privacy.</b> Mira asks Apple and Google for name and email only. No health data goes to them. Health data stays special category data under GDPR in the EU; the sign-in method changes nothing about how it is stored or shared.</li>
+      <li><b>Security.</b> Linking needs proof of control: the existing password or a code sent to the account email, so linking is never weaker than password reset. Only emails the provider marks as verified are used for matching.</li>
+      <li><b>Hidden Apple emails.</b> Users can hide their email from the app.<sup><a href="#s7">7</a></sup> A relay address never matches an existing account, so Mira asks "Already have a Mira account?" before creating one.</li>
+      <li><b>Transparency.</b> After any new link: an email and an in-app notice with "This wasn't me", which unlinks the method and suggests a password change. After sign-in, the user sees which account they are signed in with.</li>
+      <li><b>Platform rules.</b> On iOS, Apple sign-in ships with Google sign-in, since an app offering third-party login is expected to offer an equivalent private option.<sup><a href="#s9">9</a></sup> Account deletion and token revocation follow each platform's current rules.</li>
+      <li><b>Email delivery.</b> Every system that emails users (app, CRM, shop, support tool) registers its sending domains with Apple's relay; unregistered senders bounce.<sup><a href="#s8">8</a></sup></li>
+      <li><b>Accessibility and parity.</b> Standard platform sign-in buttons, VoiceOver and TalkBack support, same behaviour on iOS and Android.</li>
+    </ul>
   </div></details>
-  <details class="fold"><summary><span>Dependencies, risks and open questions</span></summary><div class="body">
-  <h4>Dependencies</h4>
-  <ul>
-    <li><b>Algorithm / Data:</b> an API with upcoming recommended test days per user and wand type.</li>
-    <li><b>E-commerce:</b> product IDs per market, subscription management deep link, delivery times per market.</li>
-    <li><b>CRM:</b> push infrastructure and frequency caps.</li>
-    <li><b>Regulatory:</b> copy sign-off.</li>
-  </ul>
 
-  <h4>Risks</h4>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
-    <tbody>
-      <tr><td>Users never update the count, so it drifts and prompts lose trust</td><td>S1 auto top-up from orders, one-tap edit, interviews before build to check willingness</td></tr>
-      <tr><td>The feature feels like more selling</td><td>Prompt only on real need, off switch, ad-related review guardrail, A/B against a holdout</td></tr>
-      <tr><td>Shop cannot deep link into subscription management</td><td>Fall back to the account page; confirm with E-commerce during discovery</td></tr>
-      <tr><td>Delivery time unknown for some markets</td><td>Hide the prompt there and show the count only</td></tr>
-    </tbody>
-  </table>
-  </div>
-
-  <h4>Open questions</h4>
-  <ol>
-    <li>Do failed tests sync as results?</li>
-    <li>Can the subscription tool open "ship now" or "change frequency" from a link?</li>
-    <li>Which markets share one shop, and what are their delivery times?</li>
-    <li>Who owns supply prompt copy: Product, CRM or Marketing?</li>
-  </ol>
-
+  <details class="fold"><summary><span>Edge cases <span class="hint">including "not the same person"</span></span></summary><div class="body">
+    <ul>
+      <li>User cancels the Apple or Google sheet: back to sign-up, no error.</li>
+      <li>Network fails mid sign-up: no half-created account.</li>
+      <li>Hidden Apple email: ask about an existing account before creating a new one.</li>
+      <li>Email matches but confirmation fails: nothing linked, no second account with that email, offer reset or Support.</li>
+      <li>Identity already linked to another Mira account (including a partner account): refuse and explain (M9).</li>
+      <li>Shared device with someone else's Apple ID: the system sheet shows the account, and Mira shows it again after sign-in.</li>
+      <li>Someone who knows the user's password links their own Apple ID: cannot be prevented, so it is made visible and reversible with "This wasn't me".</li>
+      <li>An email address passed to a new owner: linking still needs the password or an email code, the same exposure as password reset today.</li>
+      <li>User revokes Mira in Apple or Google settings: signed out, can use any other linked method.</li>
+      <li>User turns off Apple email forwarding: emails bounce, key notices still appear in the app.</li>
+    </ul>
   </div></details>
-  <details class="fold"><summary><span>Rollout and launch criteria</span></summary><div class="body">
-  <h4>Rollout</h4>
-  <ol>
-    <li><b>Discovery.</b> Pull the evidence table, set baselines, run interviews. Go or stop decision with the VP of Product.</li>
-    <li><b>Internal and beta.</b> Feature flag on for staff and beta testers. Check count accuracy against real use.</li>
-    <li><b>Staged release.</b> Phased release on both stores with the flag on for a test group and a holdout without prompts.</li>
-    <li><b>Full launch</b> when: no open bugs on double counting, Regulatory sign-off, guardrails no worse than the holdout over the agreed window <span class="tbd">window TBD with Data</span>.</li>
-    <li><b>Rollback:</b> flag off. The count keeps working without prompts.</li>
-  </ol>
 
+  <details class="fold"><summary><span>Assumptions, dependencies, risks and open questions</span></summary><div class="body">
+    <p><b>Assumption.</b> Email is unique per account, case-insensitive. Data confirms before launch; any legacy duplicates are migrated into one account first (launch blocker).</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Team</th><th>What we need</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Backend</td><td>Auth provider support for Apple, Google, linking, the one-identity rule</td><td>Before build</td></tr>
+        <tr><td>Mobile</td><td>Native sign-in on iOS and Android</td><td>Build</td></tr>
+        <tr><td>CRM, E-commerce, Support</td><td>Sending domains registered with Apple's relay</td><td>Before beta</td></tr>
+        <tr><td>Data</td><td>Funnel events, baseline, email uniqueness check</td><td>Before build</td></tr>
+        <tr><td>Legal</td><td>Updated privacy policy and consent text</td><td>Before beta</td></tr>
+        <tr><td>Support</td><td>Process for "two accounts" and "this wasn't me"</td><td>Before launch</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Risks</h4>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Second empty account after a new sign-in method</td><td>Verified-email matching, explicit question for hidden emails, M9</td></tr>
+        <tr><td>Someone else links their Apple or Google to a user's account</td><td>Proof of control, "This wasn't me", visible linked methods</td></tr>
+        <tr><td>Emails to hidden addresses bounce</td><td>Domain registration as a launch blocker, in-app copies of key notices</td></tr>
+        <tr><td>Users distrust linking fertility data to big-tech accounts</td><td>Email and password stay; copy says no health data goes to Apple or Google</td></tr>
+        <tr><td>Store review rejects the build</td><td>Apple and Google ship together on iOS, current platform rules followed</td></tr>
+      </tbody>
+    </table></div>
+    <h4>Open questions</h4>
+    <ol>
+      <li>Are the app account and the web shop account one account or two? (E-commerce)</li>
+      <li>Which auth provider does the backend use, and does it support linking? (Backend lead)</li>
+      <li>Does password reset send a code or a link? Linking should reuse it. (Backend)</li>
+    </ol>
+  </div></details>
+
+  <details class="fold"><summary><span>Rollout and rollback</span></summary><div class="body">
+    <ol>
+      <li><b>Discovery.</b> Confirm linking support, check email uniqueness, pull the funnel baseline. Go or stop with the VP of Product.</li>
+      <li><b>Prerequisites.</b> Relay domains registered, legacy duplicates migrated, Support process ready, privacy policy updated.</li>
+      <li><b>Internal and beta.</b> Flag on for staff and beta testers; every edge case tested on real devices, including shared devices and hidden emails.</li>
+      <li><b>Phased release</b> on both stores; new cohorts compared with the baseline; guardrails watched daily.</li>
+      <li><b>Full launch</b> when: no data loss or wrong linking in beta, no open security issues, guardrails stable, Support ready.</li>
+    </ol>
+    <p><b>Rollback.</b> The flag hides Apple and Google buttons for new sign-ins only. Accounts already created that way keep working and are asked to add a password or email code as a backup method. Sign-in cannot simply be switched off: people would lose access.</p>
   </div></details>
 
   <h3 id="stories">User stories and acceptance criteria</h3>
-  <p class="muted">Five stories, each linked to scope IDs. Open one to see its Given / When / Then criteria.</p>
+  <p class="muted">Six stories, each linked to scope IDs. Open one to see its Given / When / Then criteria.</p>
 
-  <details class="story"><summary><span><span class="id">US-1 · M1, M5</span> Set my wand count</span></summary><div class="body">
-    <div class="as">As a Mira tester, I want to tell the app how many wands I have, so that it can warn me before I run out.</div>
+  <details class="story"><summary><span><span class="id">US-1 · M1, M2, S1</span> Sign up with Apple or Google</span></summary><div class="body">
+    <div class="as">As a new user, I want to create a Mira account with my Apple or Google account, so that I can start without making up a new password.</div>
     <ul class="ac">
-      <li><b>GIVEN</b> I have a paired monitor and a wand type selected <b>WHEN</b> I open Wand supply <b>THEN</b> I can enter a whole number of wands for that wand type.</li>
-      <li><b>GIVEN</b> I entered a valid number <b>WHEN</b> I tap Save <b>THEN</b> the supply card shows the new count straight away.</li>
-      <li><b>GIVEN</b> I enter a negative number, a decimal or text <b>THEN</b> Save is disabled and a short hint explains why.</li>
-      <li><b>GIVEN</b> I received a new pack <b>WHEN</b> I tap Add a pack <b>THEN</b> I can add the pack size to my current count.</li>
+      <li><b>GIVEN</b> I open the app for the first time <b>WHEN</b> I reach sign-up <b>THEN</b> I see Continue with Apple (iOS), Continue with Google, and Continue with email.</li>
+      <li><b>GIVEN</b> I confirm in the Apple or Google sheet <b>THEN</b> my account is created and I go straight to onboarding, with no password step.</li>
+      <li><b>GIVEN</b> I cancel the sheet <b>THEN</b> I return to sign-up with all options and no error.</li>
+      <li><b>GIVEN</b> the network fails during sign-up <b>THEN</b> no half-created account is left and I can try again.</li>
+      <li><b>GIVEN</b> I sign up this way <b>THEN</b> consent and privacy screens are the same as for email sign-up.</li>
     </ul>
   </div></details>
 
-  <details class="story"><summary><span><span class="id">US-2 · M1</span> Count goes down as I test</span></summary><div class="body">
-    <div class="as">As a Mira tester, I want the count to update by itself, so that I do not have to track wands by hand.</div>
+  <details class="story"><summary><span><span class="id">US-2 · M1, M2, M3</span> Sign in on a new phone</span></summary><div class="body">
+    <div class="as">As a returning user, I want to sign in the same way I signed up, so that I see my history straight away.</div>
     <ul class="ac">
-      <li><b>GIVEN</b> my count is above zero <b>WHEN</b> a test result for that wand type syncs <b>THEN</b> the count goes down by one.</li>
-      <li><b>GIVEN</b> the same result is sent again (retry or late sync) <b>THEN</b> the count does not change a second time.</li>
-      <li><b>GIVEN</b> my count is zero <b>WHEN</b> a result syncs <b>THEN</b> the count stays at zero and I am asked to update it.</li>
-      <li><b>GIVEN</b> I reinstall the app or log in on a new phone <b>THEN</b> I see the same count.</li>
+      <li><b>GIVEN</b> my account uses Apple or Google <b>WHEN</b> I sign in with it on a new device <b>THEN</b> I see all my cycle and test history.</li>
+      <li><b>GIVEN</b> I signed in <b>THEN</b> I see which account I am signed in with (email or "hidden email").</li>
+      <li><b>GIVEN</b> I use a method not linked to my account <b>THEN</b> no new empty account is created; I am offered to sign in another way or to link (US-3).</li>
+      <li><b>GIVEN</b> I revoked Mira in my Apple or Google settings <b>WHEN</b> I open Mira <b>THEN</b> I am signed out and can use any other linked method.</li>
     </ul>
   </div></details>
 
-  <details class="story"><summary><span><span class="id">US-3 · M2</span> See how far my wands go</span></summary><div class="body">
-    <div class="as">As a Mira tester, I want to see how many of my upcoming test days are covered, so that I know when I need more.</div>
+  <details class="story"><summary><span><span class="id">US-3 · M4, M9</span> Link to my existing account</span></summary><div class="body">
+    <div class="as">As an existing email user, I want Apple or Google to open my existing account, so that I never see an empty calendar.</div>
     <ul class="ac">
-      <li><b>GIVEN</b> I have upcoming recommended test days <b>THEN</b> the card shows how many of them my count covers and the date of the first uncovered day.</li>
-      <li><b>GIVEN</b> the recommended test days change <b>WHEN</b> the schedule updates <b>THEN</b> the card recalculates.</li>
-      <li><b>GIVEN</b> I have no upcoming test days <b>THEN</b> the card shows the count only.</li>
+      <li><b>GIVEN</b> the provider returns a verified email that has a Mira account <b>WHEN</b> I continue <b>THEN</b> I confirm with my password or an email code before linking.</li>
+      <li><b>GIVEN</b> Apple returns a hidden relay address <b>WHEN</b> no account matches <b>THEN</b> before creating one I am asked whether I already have a Mira account and can sign in to link it.</li>
+      <li><b>GIVEN</b> I confirm <b>THEN</b> the method is linked and I see my data.</li>
+      <li><b>GIVEN</b> I fail to confirm <b>THEN</b> nothing is linked, no new account is created, and I am offered password reset.</li>
+      <li><b>GIVEN</b> the identity is already linked to another Mira account <b>THEN</b> linking is refused with an explanation.</li>
+      <li><b>GIVEN</b> a method was linked <b>THEN</b> I get an email and an in-app notice with "This wasn't me", which unlinks it and suggests a password change.</li>
     </ul>
   </div></details>
 
-  <details class="story"><summary><span><span class="id">US-4 · M3, S2</span> Get a heads-up only when it matters</span></summary><div class="body">
-    <div class="as">As a Mira tester, I want to hear about supply only when I will actually run short, so that the app does not feel like a shop.</div>
+  <details class="story"><summary><span><span class="id">US-4 · M5, M7</span> Manage my sign-in methods</span></summary><div class="body">
+    <div class="as">As a user, I want to see and change how I sign in, so that I stay in control of access to my health data.</div>
     <ul class="ac">
-      <li><b>GIVEN</b> my count will not cover the next testing window, allowing for delivery time to my market <b>WHEN</b> I open the app <b>THEN</b> I see one supply card on the home screen.</li>
-      <li><b>GIVEN</b> I opted in to push and the same condition is true <b>THEN</b> I get one push, within the frequency cap.</li>
-      <li><b>GIVEN</b> I dismissed the card <b>THEN</b> it does not come back until my supply situation changes.</li>
-      <li><b>GIVEN</b> I turned supply prompts off in Settings <b>THEN</b> I get no card and no push, and the count still works.</li>
+      <li><b>GIVEN</b> I open Settings &gt; Account <b>THEN</b> I see which methods are linked.</li>
+      <li><b>GIVEN</b> I have more than one method <b>WHEN</b> I remove one <b>THEN</b> it is unlinked after I confirm.</li>
+      <li><b>GIVEN</b> I have only one method <b>THEN</b> Remove is not available, with a short explanation.</li>
+      <li><b>GIVEN</b> I delete my account <b>THEN</b> Apple and Google connections are revoked per platform rules.</li>
     </ul>
   </div></details>
 
-  <details class="story"><summary><span><span class="id">US-5 · M4</span> Reorder in one tap</span></summary><div class="body">
-    <div class="as">As a Mira tester, I want to reorder the right wands from the card, so that I do not have to search the shop.</div>
+  <details class="story"><summary><span><span class="id">US-5 · M6</span> Hidden Apple email</span></summary><div class="body">
+    <div class="as">As a user who hides my email from apps, I want Mira to work fully, so that privacy does not cost me features.</div>
     <ul class="ac">
-      <li><b>GIVEN</b> I am not a subscriber <b>WHEN</b> I tap Reorder <b>THEN</b> the shop opens on the wand type I use, in my market.</li>
-      <li><b>GIVEN</b> I am a subscriber <b>WHEN</b> I tap Reorder <b>THEN</b> subscription management opens (fallback: my account page).</li>
-      <li><b>GIVEN</b> the shop does not ship to my market <b>THEN</b> the Reorder button is not shown.</li>
-      <li><b>GIVEN</b> any reorder link <b>THEN</b> it carries no cycle or hormone data.</li>
+      <li><b>GIVEN</b> I chose Hide My Email <b>THEN</b> everything in the app works the same as for other users.</li>
+      <li><b>GIVEN</b> my account has a relay address <b>THEN</b> I can add a contact email for orders and subscriptions, or skip it.</li>
+      <li><b>GIVEN</b> I add a contact email <b>THEN</b> it is verified before use and is not used for sign-in.</li>
+    </ul>
+  </div></details>
+
+  <details class="story"><summary><span><span class="id">US-6 · M8, M9</span> Partner signs up with Apple or Google</span></summary><div class="body">
+    <div class="as">As an invited partner, I want to accept the invitation with Apple or Google, so that joining takes one tap.</div>
+    <ul class="ac">
+      <li><b>GIVEN</b> I open the invitation <b>WHEN</b> I continue with Apple or Google <b>THEN</b> a partner account is created and linked to the invitation.</li>
+      <li><b>GIVEN</b> my Apple or Google email differs from the invited one <b>THEN</b> the invitation still works from the invitation link, and the inviter sees which account accepted it.</li>
+      <li><b>GIVEN</b> my identity is already linked to the inviter's own account <b>THEN</b> the partner account is refused (M9).</li>
     </ul>
   </div></details>
 
   <h3 id="flow">User flow</h3>
   <div class="flow">
-  <svg viewBox="0 0 900 430" role="img" aria-labelledby="flowtitle">
-    <title id="flowtitle">Wand supply user flow: a synced test lowers the count, runway is recalculated, and a prompt with a reorder action appears only when supply will not cover the next testing window.</title>
-    <defs>
-      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#566573"/></marker>
-    </defs>
-    <g font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#13202A">
-      <!-- row 1 -->
-      <rect x="20" y="30" width="170" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
-      <text x="105" y="54" text-anchor="middle">Test result syncs</text>
-      <text x="105" y="72" text-anchor="middle" fill="#566573" font-size="12">from the monitor</text>
-
-      <rect x="240" y="30" width="170" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
-      <text x="325" y="54" text-anchor="middle">Count minus one</text>
-      <text x="325" y="72" text-anchor="middle" fill="#566573" font-size="12">once per result ID</text>
-
-      <rect x="460" y="30" width="190" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
-      <text x="555" y="54" text-anchor="middle">Recalculate runway</text>
-      <text x="555" y="72" text-anchor="middle" fill="#566573" font-size="12">count vs upcoming test days</text>
-
-      <polygon points="790,18 880,58 790,98 700,58" fill="#D6ECEE" stroke="#0B6670"/>
-      <text x="790" y="54" text-anchor="middle" font-size="12">Covers next</text>
-      <text x="790" y="70" text-anchor="middle" font-size="12">window + delivery?</text>
-
-      <line x1="190" y1="58" x2="238" y2="58" stroke="#566573" marker-end="url(#ar)"/>
-      <line x1="410" y1="58" x2="458" y2="58" stroke="#566573" marker-end="url(#ar)"/>
-      <line x1="650" y1="58" x2="698" y2="58" stroke="#566573" marker-end="url(#ar)"/>
-
-      <!-- yes branch -->
-      <line x1="790" y1="98" x2="790" y2="148" stroke="#566573" marker-end="url(#ar)"/>
-      <text x="800" y="126" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1F7A3A">YES</text>
-      <rect x="700" y="150" width="180" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
-      <text x="790" y="174" text-anchor="middle">Card shows count</text>
-      <text x="790" y="192" text-anchor="middle" fill="#566573" font-size="12">no prompt</text>
-
-      <!-- no branch -->
-      <path d="M700,58 L680,58" stroke="none"/>
-      <path d="M745,78 Q600,150 560,150" fill="none" stroke="#566573" marker-end="url(#ar)"/>
-      <text x="640" y="128" font-family="IBM Plex Mono, monospace" font-size="11" fill="#A23B30">NO</text>
-      <rect x="370" y="122" width="190" height="56" rx="8" fill="#fff" stroke="#0B6670"/>
-      <text x="465" y="146" text-anchor="middle">Supply card on home</text>
-      <text x="465" y="164" text-anchor="middle" fill="#566573" font-size="12">+ push if opted in, capped</text>
-
-      <polygon points="465,214 545,248 465,282 385,248" fill="#D6ECEE" stroke="#0B6670"/>
-      <text x="465" y="252" text-anchor="middle" font-size="12">User action</text>
-      <line x1="465" y1="178" x2="465" y2="212" stroke="#566573" marker-end="url(#ar)"/>
-
-      <!-- dismiss -->
-      <line x1="385" y1="248" x2="252" y2="248" stroke="#566573" marker-end="url(#ar)"/>
-      <text x="318" y="240" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#566573">DISMISS</text>
-      <rect x="40" y="220" width="210" height="56" rx="8" fill="#fff" stroke="#CBD5DC"/>
-      <text x="145" y="244" text-anchor="middle">Hidden until supply</text>
-      <text x="145" y="262" text-anchor="middle">situation changes</text>
-
-      <!-- reorder -->
-      <line x1="465" y1="282" x2="465" y2="318" stroke="#566573" marker-end="url(#ar)"/>
-      <text x="475" y="304" font-family="IBM Plex Mono, monospace" font-size="11" fill="#566573">REORDER</text>
-      <polygon points="465,320 545,352 465,384 385,352" fill="#D6ECEE" stroke="#0B6670"/>
-      <text x="465" y="356" text-anchor="middle" font-size="12">Subscriber?</text>
-
-      <line x1="545" y1="352" x2="598" y2="352" stroke="#566573" marker-end="url(#ar)"/>
-      <text x="570" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#1F7A3A">YES</text>
-      <rect x="600" y="326" width="200" height="52" rx="8" fill="#fff" stroke="#CBD5DC"/>
-      <text x="700" y="356" text-anchor="middle">Subscription management</text>
-
-      <line x1="385" y1="352" x2="302" y2="352" stroke="#566573" marker-end="url(#ar)"/>
-      <text x="345" y="344" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#A23B30">NO</text>
-      <rect x="100" y="326" width="200" height="52" rx="8" fill="#fff" stroke="#CBD5DC"/>
-      <text x="200" y="350" text-anchor="middle">Shop: matching wands</text>
-      <text x="200" y="367" text-anchor="middle" fill="#566573" font-size="12">for the user's market</text>
-
-      <text x="450" y="418" text-anchor="middle" fill="#566573" font-size="12">Order delivered: count topped up automatically (S1) or by "Add a pack" (M5)</text>
+  <svg viewBox="0 0 680 590" role="img" aria-labelledby="flowtitle flowdesc">
+    <title id="flowtitle">Sign in with Apple or Google: user flow</title>
+    <desc id="flowdesc">After the Apple or Google sheet, the app checks for a hidden email. Visible emails are matched to existing accounts and need confirmation before linking; hidden emails trigger a question about an existing account. A new account is created only when nothing matches or the user says they have no account.</desc>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C6164"/></marker></defs>
+    <g font-family="Figtree, sans-serif" font-size="13" fill="#213A3E" text-anchor="middle">
+      <g fill="#fff" stroke="#DDE3E4"><rect x="240" y="30" width="200" height="56" rx="8"/><rect x="500" y="30" width="140" height="56" rx="8"/><rect x="240" y="116" width="200" height="56" rx="8"/></g>
+      <g fill="#E6F4E7" stroke="#3E8F45"><rect x="240" y="202" width="200" height="56" rx="8"/><rect x="40" y="300" width="200" height="56" rx="8"/><rect x="440" y="300" width="200" height="56" rx="8"/><rect x="40" y="400" width="190" height="56" rx="8"/><rect x="450" y="400" width="190" height="56" rx="8"/></g>
+      <g fill="#E6F4E7" stroke="#2F7D3A"><rect x="255" y="400" width="170" height="56" rx="8"/><rect x="230" y="500" width="220" height="56" rx="8"/></g>
+      <text x="340" y="54">Sign-up screen</text><text x="340" y="72" fill="#4C6164" font-size="12">Apple, Google or email</text>
+      <text x="570" y="54">Email sign-up</text><text x="570" y="72" fill="#4C6164" font-size="12">Unchanged flow</text>
+      <text x="340" y="140">Apple or Google sheet</text><text x="340" y="158" fill="#4C6164" font-size="12">Cancel returns to start</text>
+      <text x="340" y="226">Hidden email?</text><text x="340" y="244" fill="#4C6164" font-size="12">Apple Hide My Email</text>
+      <text x="140" y="324">Email already in Mira?</text><text x="140" y="342" fill="#4C6164" font-size="12">Match verified email</text>
+      <text x="540" y="324">Have a Mira account?</text><text x="540" y="342" fill="#4C6164" font-size="12">Asked before creating</text>
+      <text x="135" y="424">Confirm it is you</text><text x="135" y="442" fill="#4C6164" font-size="12">Password or email code</text>
+      <text x="340" y="424">New account</text><text x="340" y="442" fill="#4C6164" font-size="12">Then onboarding</text>
+      <text x="545" y="424">Sign in to link</text><text x="545" y="442" fill="#4C6164" font-size="12">Email and password</text>
+      <text x="340" y="524">Linked to old account</text><text x="340" y="542" fill="#4C6164" font-size="12">History kept, alert sent</text>
+      <g font-family="IBM Plex Mono, monospace" font-size="11"><text x="215" y="272" fill="#A23B30">NO</text><text x="465" y="272" fill="#2F7D3A">YES</text><text x="285" y="320" fill="#A23B30">NO</text><text x="395" y="320" fill="#A23B30">NO</text><text x="160" y="382" fill="#2F7D3A">YES</text><text x="562" y="382" fill="#2F7D3A">YES</text></g>
+    </g>
+    <g stroke="#4C6164" fill="none">
+      <line x1="440" y1="58" x2="498" y2="58" marker-end="url(#ar)"/>
+      <line x1="340" y1="86" x2="340" y2="114" marker-end="url(#ar)"/>
+      <line x1="340" y1="172" x2="340" y2="200" marker-end="url(#ar)"/>
+      <path d="M290 258 L290 280 L140 280 L140 298" marker-end="url(#ar)"/>
+      <path d="M390 258 L390 280 L540 280 L540 298" marker-end="url(#ar)"/>
+      <path d="M240 328 L330 328 L330 398" marker-end="url(#ar)"/>
+      <path d="M440 328 L350 328 L350 398" marker-end="url(#ar)"/>
+      <line x1="140" y1="356" x2="140" y2="398" marker-end="url(#ar)"/>
+      <line x1="540" y1="356" x2="540" y2="398" marker-end="url(#ar)"/>
+      <path d="M135 456 L135 528 L228 528" marker-end="url(#ar)"/>
+      <path d="M545 456 L545 528 L452 528" marker-end="url(#ar)"/>
     </g>
   </svg>
+  </div>
+  <p class="muted">Failures are kept out of the drawing and covered in the stories: if confirmation fails, nothing is linked and password reset is offered (US-3).</p>
+
+  <h3 id="designs">Designs</h3>
+  <p class="muted">Concept screens built on the current Mira sign-in screen, same colours and components. In the build, Apple and Google buttons would be the platforms' official components with their logos.</p>
+  <div class="phones">
+
+    <figure class="phone-wrap">
+      <div class="phone">
+        <div class="ph-top"><span class="ph-back">←</span><span class="ph-link-dark">Partner's account</span></div>
+        <div class="ph-h">Create your account</div>
+        <div class="ph-sub">Start tracking your cycle with Mira.</div>
+        <div class="ph-btn ph-apple">Continue with Apple</div>
+        <div class="ph-btn ph-google">Continue with Google</div>
+        <div class="ph-or"><span>or</span></div>
+        <div class="ph-btn ph-email">✉ Continue with email</div>
+        <div class="ph-grow"></div>
+        <div class="ph-info">Mira only receives your name and email. No health data is shared with Apple or Google.</div>
+        <div class="ph-foot">Already have an account? <b>Sign in</b></div>
+      </div>
+      <figcaption><b>1. Sign up</b> Apple, Google and email side by side (M1 to M3). The note answers the main trust question.</figcaption>
+    </figure>
+
+    <figure class="phone-wrap">
+      <div class="phone">
+        <div class="ph-top"><span class="ph-back">←</span><span class="ph-link-dark">Partner's account</span></div>
+        <div class="ph-h">Welcome Back!</div>
+        <div class="ph-sub">Please provide your information below to sign in.</div>
+        <div class="ph-field">✉ a•••@gmail.com</div>
+        <div class="ph-field ph-ph">Password</div>
+        <div class="ph-forgot">Forgot Password?</div>
+        <div class="ph-btn ph-primary">Sign in</div>
+        <div class="ph-or"><span>or sign in with</span></div>
+        <div class="ph-row"><div class="ph-btn ph-apple">Apple</div><div class="ph-btn ph-google">Google</div></div>
+        <div class="ph-grow"></div>
+        <div class="ph-info">Please note: Mira is not a substitute for professional medical advice.</div>
+      </div>
+      <figcaption><b>2. Sign in</b> Today's screen kept as is, with Apple and Google added below (US-2).</figcaption>
+    </figure>
+
+    <figure class="phone-wrap">
+      <div class="phone">
+        <div class="ph-top"><span class="ph-back">←</span></div>
+        <div class="ph-h">Already have a Mira account?</div>
+        <div class="ph-sub">You chose to hide your email, so we can't find your account automatically.</div>
+        <div class="ph-card">
+          <b>Yes, I have one</b>
+          <span>Sign in once with your email and password. Apple will be linked to it and your history stays.</span>
+        </div>
+        <div class="ph-card">
+          <b>No, I'm new to Mira</b>
+          <span>We'll create a new account with Sign in with Apple.</span>
+        </div>
+        <div class="ph-grow"></div>
+        <div class="ph-btn ph-primary">Continue</div>
+      </div>
+      <figcaption><b>3. Hidden Apple email</b> Asked before any account is created, so no second empty profile (US-3).</figcaption>
+    </figure>
+
+    <figure class="phone-wrap">
+      <div class="phone">
+        <div class="ph-top"><span class="ph-back">←</span></div>
+        <div class="ph-h">Confirm it's you</div>
+        <div class="ph-sub">a•••@gmail.com already has a Mira account. Enter its password to link Google and keep your history.</div>
+        <div class="ph-field ph-ph">Password</div>
+        <div class="ph-forgot">Send me a code instead</div>
+        <div class="ph-grow"></div>
+        <div class="ph-note">Not your account? <b>Use another Google account</b></div>
+        <div class="ph-btn ph-primary">Link and sign in</div>
+      </div>
+      <figcaption><b>4. Confirm before linking</b> Proof of control, never a silent merge (M4).</figcaption>
+    </figure>
+
+    <figure class="phone-wrap">
+      <div class="phone">
+        <div class="ph-top"><span class="ph-back">←</span><span class="ph-title">Sign-in methods</span><span></span></div>
+        <div class="ph-list">
+          <div class="ph-li"><div><b>Email</b><span>a•••@gmail.com</span></div><em>Linked</em></div>
+          <div class="ph-li"><div><b>Apple</b><span>Hidden email</span></div><em class="ph-remove">Remove</em></div>
+          <div class="ph-li"><div><b>Google</b><span>Not linked</span></div><em class="ph-add">Add</em></div>
+        </div>
+        <div class="ph-hint">You need at least one way to sign in. The last method can't be removed.</div>
+        <div class="ph-subh">Contact email</div>
+        <div class="ph-hint" style="margin-top:2px">For orders and subscriptions when your Apple email is hidden. Optional.</div>
+        <div class="ph-field ph-ph">Add contact email</div>
+        <div class="ph-grow"></div>
+      </div>
+      <figcaption><b>5. Settings</b> See, add and remove methods; optional contact email for hidden Apple accounts (US-4, US-5).</figcaption>
+    </figure>
+
+    <figure class="phone-wrap">
+      <div class="phone ph-dim">
+        <div class="ph-top"><span class="ph-title" style="margin:0 auto">Today</span></div>
+        <div class="ph-ghost"></div><div class="ph-ghost" style="height:70px"></div><div class="ph-ghost" style="height:110px"></div>
+        <div class="ph-sheet">
+          <b>New sign-in method added</b>
+          <span>Google was linked to your Mira account. If this wasn't you, unlink it now and change your password.</span>
+          <div class="ph-btn ph-primary">OK, it was me</div>
+          <div class="ph-danger">This wasn't me</div>
+        </div>
+      </div>
+      <figcaption><b>6. Linking alert</b> Also sent by email. One tap unlinks the method (US-3).</figcaption>
+    </figure>
+
   </div>
 
   <h3 id="release">Release notes</h3>
@@ -436,39 +555,48 @@ section.block{margin-top:72px}
     <div>
       <h4>App store "What's new" (user-facing)</h4>
       <div class="store">
-        <div class="ttl">Never run short on wands</div>
-        <p style="margin:0">Tell Mira how many wands you have and the app keeps count as you test. You'll see how many of your upcoming test days are covered, and you'll get a heads-up only when you'll need more before your next testing window. Reorder in one tap, or turn these reminders off in Settings.</p>
+        <div class="ttl">Sign in with Apple or Google</div>
+        <p style="margin:0">Create your Mira account or sign in with your Apple or Google account, no new password needed. Already have an account? Add Apple or Google in Settings and keep all your history. Mira shares none of your health data with Apple or Google.</p>
       </div>
     </div>
     <div>
       <h4>Internal note for Support and Marketing</h4>
       <div class="card" style="margin:0;font-size:14px">
-        <p><b>What changed.</b> New Wand supply card. Count goes down by one per synced result. Prompt appears only if supply will not cover the next testing window plus delivery time.</p>
-        <p><b>Who sees it.</b> Users with a paired monitor, in the test group of the staged release.</p>
-        <p><b>Known limits.</b> Failed tests may not reduce the count <span class="tbd">confirm</span>. No reorder button in markets the shop does not ship to.</p>
-        <p style="margin:0"><b>Top expected question.</b> "My count is wrong." Answer: edit it on the card; it is never used for test results.</p>
+        <p><b>What changed.</b> Apple (iOS) and Google sign-up and sign-in. Email and password stay.</p>
+        <p><b>How linking works.</b> A matching email needs password or email code. Hidden Apple emails get "Already have a Mira account?" first.</p>
+        <p><b>Known limits.</b> Two existing accounts with data are not merged automatically: use the Support process. Emails to hidden addresses stop if the user turns off forwarding.</p>
+        <p style="margin:0"><b>Top expected question.</b> "I signed in and my data is gone." Most likely a different method or another Apple ID on the device: ask how they signed up first, then check linked methods.</p>
       </div>
     </div>
   </div>
 
-  <details class="fold"><summary><span>Changelog entry <span class="hint">developer-facing</span></span></summary><div class="body">
+  <h3 id="changelog">Changelog entry</h3>
+  <details class="fold"><summary><span>Changelog <span class="hint">developer-facing</span></span></summary><div class="body">
 <pre>## [<span class="tbd">version</span>] - <span class="tbd">date</span>
 
 ### Added
-- Wand supply card: wand count per wand type, minus one per synced
-  result, idempotent by result ID (US-1, US-2)
-- Runway: covered upcoming test days and first uncovered date (US-3)
-- Low-supply prompt on home and push, behind flag `wand_supply`,
-  frequency-capped (US-4)
-- Reorder links to shop product or subscription management (US-5)
-- Settings: switch to turn supply prompts off (US-4)
+- Sign up and sign in with Apple (iOS) and Google (M1, M2, S1)
+- Account linking by verified email with proof of control (M4, US-3)
+- "Already have a Mira account?" step for hidden Apple emails (US-3)
+- Settings &gt; Account: view, add, remove sign-in methods (M5, US-4)
+- "New sign-in method added" email and in-app notice
+  with "This wasn't me" (US-3)
+- Optional contact email for hidden Apple accounts (M6, US-5)
+- Partner invitation accepts Apple and Google (M8, US-6)
+
+### Changed
+- Sign-up screen shows Apple, Google and email; flag `social_sign_in`
+- Account deletion revokes Apple and Google connections (M7)
+
+### Security
+- One Apple or Google identity per Mira account (M9)
 
 ### Analytics
-- wand_count_set, wand_count_edited, supply_card_shown,
-  supply_prompt_dismissed, reorder_tapped (no hormone values)
+- signup_screen_viewed, signup_method_selected, signup_completed,
+  signin_method_linked, signin_link_failed, this_wasnt_me_tapped
 
 ### Known issues
-- Failed tests may not reduce the count (open question 1)</pre>
+- Two existing accounts with data are not merged automatically</pre>
   </div></details>
 </section>
 
@@ -524,23 +652,21 @@ section.block{margin-top:72px}
     <li><b>Templates are short</b> and each section says what good looks like. A template people skip is worse than no template.</li>
   </ul>
 
-  <details class="fold"><summary><span>Example: which documents the Wand supply feature changes</span></summary><div class="body">
-  <div class="tablewrap">
-  <table>
+  <details class="fold"><summary><span>Example: which documents Apple and Google sign-in changes</span></summary><div class="body">
+  <div class="tablewrap"><table>
     <thead><tr><th>Document</th><th>Change</th></tr></thead>
     <tbody>
       <tr><td>PRD</td><td>New, linked above</td></tr>
-      <tr><td>Feature reference</td><td>New page: counting rules, prompt conditions, flag name, markets without reorder</td></tr>
-      <tr><td>Analytics event dictionary</td><td>Five new events, with the rule that no hormone values are sent</td></tr>
-      <tr><td>Regression suite</td><td>Counting, retry and offline cases from US-2</td></tr>
-      <tr><td>Help centre</td><td>New article on wand supply; the "how many wands per cycle" article links to it</td></tr>
+      <tr><td>Feature reference</td><td>New page: linking rules, hidden email handling, one-identity rule, flag name, rollback behaviour</td></tr>
+      <tr><td>Analytics event dictionary</td><td>Six new sign-up and linking events</td></tr>
+      <tr><td>Regression suite</td><td>Sign-up, sign-in and linking on both platforms, hidden email, shared device, revoked access</td></tr>
+      <tr><td>Help centre</td><td>New article on sign-in methods; account and partner articles updated</td></tr>
+      <tr><td>Support process</td><td>"Two accounts" and "This wasn't me" playbooks</td></tr>
+      <tr><td>Privacy policy and consent</td><td>Apple and Google as sign-in providers, what they receive</td></tr>
       <tr><td>Release notes and changelog</td><td>As above</td></tr>
-      <tr><td>Claims and intended use</td><td>Prompt copy reviewed</td></tr>
     </tbody>
-  </table>
-  </div>
-
-  </div></details>
+  </table></div>
+</div></details>
   <h3 id="templates">Templates</h3>
   <p>The feature pack above is filled in from these.</p>
 
@@ -639,104 +765,71 @@ CHANGELOG (per release, newest first)
 <section class="block" id="prioritisation">
   <div class="sechead"><span class="secnum">03</span><h2>Prioritisation: a backlog for the Mira app</h2></div>
   <div class="tldr"><b>In short</b><ul>
-    <li>No invented scores: qualitative ratings plus a confidence level for each signal.</li>
-    <li><b>Now:</b> check sync reliability, build Wand supply, cut in-app selling.</li>
-    <li><b>Next:</b> FSH charts, accessibility audit, research on schedule control. <b>Later:</b> Oura insights.</li>
+    <li>Improvements from my own use of the app, merged into nine initiatives and checked against Flo and public signals.</li>
+    <li><b>Now:</b> Apple and Google sign-in, a sync and login reliability spike, and a rule to sell less inside the app.</li>
+    <li><b>Next:</b> Health sync, chart reference ranges, the doctor's report, a Europe pack. <b>Later:</b> analysis quality, custom testing schedule.</li>
   </ul></div>
-  <p>Seven candidate initiatives drawn from public signals. Without internal data I do not put numbers on reach or effort, because made-up RICE scores look precise and are not. Instead each item gets a qualitative rating and, most importantly, a confidence level that says how much the evidence is worth. With real data I would turn this into RICE with real reach and engineering estimates.</p>
 
+  <h3>Compared with Flo</h3>
+  <p>Flo is the largest cycle app, so it sets user expectations. Mira's edge is real hormone values from the monitor and the Oura integration; the gaps are mostly in how people get in and how the app fits their wider health setup.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Area</th><th>Flo</th><th>Mira today</th></tr></thead>
+    <tbody>
+      <tr><td>Sign-up</td><td>Email, Google, Apple<sup><a href="#s1">1</a></sup></td><td>Email and password</td></tr>
+      <tr><td>Health platforms</td><td>Google Health sync announced for early next year<sup><a href="#s11">11</a></sup></td><td>Integrations listed: Heads Up, Biocanic EMR, Get Health Platform, Oura<sup><a href="#s10">10</a></sup></td></tr>
+      <tr><td>Doctor report</td><td>Downloadable cycle reports<sup><a href="#s15">15</a></sup></td><td>PDF report after at least 3 months of testing with the monitor<sup><a href="#s16">16</a></sup></td></tr>
+      <tr><td>Partner</td><td>Flo for Partners<sup><a href="#s15">15</a></sup></td><td>Read-only partner account<sup><a href="#s6">6</a></sup></td></tr>
+      <tr><td>Regional features</td><td>Symptom Checker not offered in the UK and EU<sup><a href="#s15">15</a></sup></td><td>Consultations priced in USD, insurance-based<sup><a href="#s14">14</a></sup></td></tr>
+      <tr><td>Languages</td><td>21 locales listed by a store data site<sup><a href="#s20">20</a></sup></td><td>English, German, Simplified Chinese<sup><a href="#s13">13</a></sup></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Backlog</h3>
+  <p>No invented scores: without Mira's data, numbers for reach and effort would look precise and mean nothing. Each item gets a qualitative rating and a confidence level for its evidence. With real data this becomes RICE.</p>
   <div class="tablewrap">
   <table>
     <thead><tr><th>Initiative</th><th>Signal</th><th>User value</th><th>Business value</th><th>Confidence</th><th>Effort (my guess)</th><th>Call</th></tr></thead>
     <tbody>
-      <tr>
-        <td><b>A. Sync reliability</b><br><span class="muted">Results not recorded if the app is not open and synced before testing</span></td>
-        <td>Third-party review describes it<sup><a href="#s10">10</a></sup>; may be outdated</td>
-        <td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill l">Low</span></td><td><span class="pill">Unknown</span></td>
-        <td><span class="pill now">Now</span><br>spike first</td>
-      </tr>
-      <tr>
-        <td><b>B. Wand supply</b><br><span class="muted">This page's feature</span></td>
-        <td>Use varies widely, supply is fixed cadence<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup></td>
-        <td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td>
-        <td><span class="pill now">Now</span></td>
-      </tr>
-      <tr>
-        <td><b>C. Less selling in the app</b><br><span class="muted">One rule: promote only on real need</span></td>
-        <td>Review: "too many ads"<sup><a href="#s7">7</a></sup></td>
-        <td><span class="pill m">Medium</span></td><td><span class="pill m">Mixed</span></td><td><span class="pill l">Low</span></td><td><span class="pill">S</span></td>
-        <td><span class="pill now">Now</span><br>with B</td>
-      </tr>
-      <tr>
-        <td><b>D. Long-term FSH charts</b><br><span class="muted">For the perimenopause segment</span></td>
-        <td>Review asks for FSH charts over time<sup><a href="#s7">7</a></sup>; menopause kit exists<sup><a href="#s11">11</a></sup></td>
-        <td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">M</span></td>
-        <td><span class="pill next">Next</span><br>discovery</td>
-      </tr>
-      <tr>
-        <td><b>E. User control of testing schedule</b></td>
-        <td>Review asks to set schedule and frequency<sup><a href="#s7">7</a></sup></td>
-        <td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">L</span></td>
-        <td><span class="pill next">Next</span><br>research only</td>
-      </tr>
-      <tr>
-        <td><b>F. Accessibility baseline</b></td>
-        <td>App listing does not yet state supported accessibility features<sup><a href="#s12">12</a></sup></td>
-        <td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td>
-        <td><span class="pill next">Next</span><br>audit first</td>
-      </tr>
-      <tr>
-        <td><b>G. Oura insights</b><br><span class="muted">From side-by-side data to patterns</span></td>
-        <td>Integration announced Feb 2026<sup><a href="#s13">13</a></sup></td>
-        <td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">L</span></td>
-        <td><span class="pill later">Later</span></td>
-      </tr>
+      <tr><td><b>A. Sign in with Apple or Google</b><br><span class="muted">This page's PRD</span></td><td>Flo offers it;<sup><a href="#s1">1</a></sup> Mira has email only</td><td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td><td><span class="pill now">Now</span></td></tr>
+      <tr><td><b>B. Sync and login reliability</b></td><td>Reviews about login and sync failures<sup><a href="#s5">5</a>,<a href="#s19">19</a></sup>; may be outdated</td><td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill l">Low</span></td><td><span class="pill">Unknown</span></td><td><span class="pill now">Now</span><br>spike first</td></tr>
+      <tr><td><b>C. Sell less inside the app</b><br><span class="muted">Rule: promote only on real need</span></td><td>Review: too many ads to buy products<sup><a href="#s17">17</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Mixed</span></td><td><span class="pill l">Low</span></td><td><span class="pill">S</span></td><td><span class="pill now">Now</span><br>as a rule</td></tr>
+      <tr><td><b>D. Apple Health and Health Connect sync</b></td><td>Not in Mira's integrations;<sup><a href="#s10">10</a></sup> Flo and Google announced sync<sup><a href="#s11">11</a></sup></td><td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td><td><span class="pill next">Next</span></td></tr>
+      <tr><td><b>E. Reference ranges on charts</b></td><td>Review: chart has no normal range<sup><a href="#s18">18</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">S</span></td><td><span class="pill next">Next</span></td></tr>
+      <tr><td><b>F. Doctor's report earlier and without monitor</b></td><td>Available only after 3 months of monitor testing<sup><a href="#s16">16</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">S</span></td><td><span class="pill next">Next</span></td></tr>
+      <tr><td><b>G. Europe pack: languages and regional features</b></td><td>Three app languages;<sup><a href="#s13">13</a></sup> US-only services shown<sup><a href="#s14">14</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td><td><span class="pill next">Next</span><br>discovery</td></tr>
+      <tr><td><b>H. Analysis that changes with the data</b></td><td>Review: analysis always reads the same<sup><a href="#s17">17</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">L</span></td><td><span class="pill later">Later</span></td></tr>
+      <tr><td><b>I. Custom testing schedule</b></td><td>Review asks to set schedule and frequency<sup><a href="#s17">17</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">L</span></td><td><span class="pill later">Later</span><br>research</td></tr>
     </tbody>
   </table>
   </div>
 
   <h4>How the calls were made</h4>
   <ul>
-    <li><b>Lost data beats new features.</b> If A is real, users lose results they paid a wand for, which hits trust in accuracy, the core of the product. But the only signal is a third-party article, so the first step is a short spike on support tickets and sync logs, not a build.</li>
-    <li><b>B goes now</b> because the mismatch between variable use and fixed delivery is documented in Mira's own help centre, it helps users and repeat revenue at the same time, and v1 reuses the test-day schedule the app already has.</li>
-    <li><b>C rides with B.</b> It is cheap as a rule ("promote only on real need") and it is B's main guardrail. The business value is mixed because fewer promotions may cost some short-term sales; the holdout in B's rollout measures that.</li>
-    <li><b>E is research, not build.</b> Letting users change the schedule touches the algorithm that makes the product accurate. High risk to the core for one review's worth of evidence.</li>
-    <li><b>D and F are next</b> because both have a clear segment and a cheap first step: interviews for D, an audit for F.</li>
-    <li><b>G is later.</b> The integration already delivers value; insights on top need data science work and validation before any claim is shown to users.</li>
+    <li><b>Onboarding first.</b> The app is free and is the way into the product. A and D both fix the start: A makes getting in easy, D fills the empty calendar. A goes first because D builds on a stable account.</li>
+    <li><b>B is a spike, not a build.</b> Lost results or failed logins hit trust in accuracy, the core of Mira, but the signals are old reviews. Support data decides.</li>
+    <li><b>C is cheap and protects trust.</b> One rule for every team that puts offers in the app.</li>
+    <li><b>E and F are small and next.</b> Both make existing data more useful; E needs Regulatory review of range wording.</li>
+    <li><b>G is discovery.</b> Which markets and languages first is a business decision, not a guess.</li>
+    <li><b>H and I wait.</b> Both touch the algorithm that makes the product accurate. Too much risk to the core for the evidence we have.</li>
   </ul>
 
   <details class="fold"><summary><span>What would change my mind</span></summary><div class="body">
-  <ul>
-    <li>The spike shows sync loss is rare: A drops to Later and B gets the capacity.</li>
-    <li>Support data shows running out is rare and surplus is the bigger issue: B shifts to C1 (suggested subscription frequency).</li>
-    <li>Menopause becomes the growth focus in company OKRs: D moves to Now.</li>
-  </ul>
-
+    <ul>
+      <li>The B spike finds real data loss: B moves ahead of A.</li>
+      <li>Flo's Google Health sync launches and comes up in support or reviews: D moves to Now.</li>
+      <li>Europe becomes the growth focus in company goals: G moves to Now.</li>
+    </ul>
   </div></details>
+
   <h3 id="iterations">Iteration plan</h3>
   <p class="muted">Two-week iterations. Capacity is unknown, so this is the order of work, to be re-cut once engineering estimates exist.</p>
   <div class="tablewrap">
   <table>
-    <thead><tr><th style="width:120px">Iteration</th><th>Goal</th><th>Work</th><th>Exit check</th></tr></thead>
+    <thead><tr><th style="width:110px">Iteration</th><th>Goal</th><th>Work</th><th>Exit check</th></tr></thead>
     <tbody>
-      <tr>
-        <td class="mono">1</td>
-        <td>Know if A is real; B ready to build</td>
-        <td>A: spike on tickets and sync logs. B: evidence table, interviews, stories to Ready, API needs agreed with Algorithm team. C: rule agreed with Marketing. Regulatory copy draft.</td>
-        <td>A sized or closed. B stories meet Definition of Ready.</td>
-      </tr>
-      <tr>
-        <td class="mono">2</td>
-        <td>B core built behind a flag</td>
-        <td>B: M1, M2, M5 on iOS, Android and backend; analytics events. A: fix scoped if the spike confirmed it. F: accessibility audit starts.</td>
-        <td>Count and runway correct in QA, including offline and retry cases.</td>
-      </tr>
-      <tr>
-        <td class="mono">3</td>
-        <td>B in users' hands</td>
-        <td>B: M3, M4, S2; beta; staged release with holdout. D: discovery interviews. Release notes and changelog.</td>
-        <td>Beta shows no counting bugs; Regulatory sign-off; staged release started.</td>
-      </tr>
+      <tr><td class="mono">1</td><td>A ready to build; know if B is real</td><td>A: discovery, funnel baseline, email uniqueness check, stories to Ready, relay domains requested. B: spike on tickets and logs. C: rule agreed with Marketing.</td><td>A stories meet Definition of Ready; B sized or closed.</td></tr>
+      <tr><td class="mono">2</td><td>A core behind a flag</td><td>A: M1 to M5 and M9 on iOS, Android and backend; analytics events. E: design and Regulatory wording.</td><td>Linking correct in QA, including hidden email and shared device cases.</td></tr>
+      <tr><td class="mono">3</td><td>A in users' hands</td><td>A: M6 to M8, beta, phased release. F: build. D and G: discovery.</td><td>No wrong linking in beta; Support process live; phased release started.</td></tr>
     </tbody>
   </table>
   </div>
@@ -747,7 +840,7 @@ CHANGELOG (per release, newest first)
   <div class="sechead"><span class="secnum">04</span><h2>Delivery and release</h2></div>
 
   <div class="tldr"><b>In short</b><ul>
-    <li>A live launch board and contingency map from a real hiring case, and a contingency map for the Wand supply launch.</li>
+    <li>A live launch board and contingency map from a real hiring case, and a contingency map for the sign-in launch.</li>
     <li>Proposed workflow with a "Measured" column, rituals, release flow and a one-minute status format.</li>
   </ul></div>
   <h3>Case: 12-week launch plan with a live board</h3>
@@ -757,7 +850,7 @@ CHANGELOG (per release, newest first)
     <li><a href="https://gingervik.github.io/WeaveLayer/">Contingency map</a>: 22 "what if" scenarios, each with the early signal, first moves, owner, gate and options for leadership.</li>
     <li>Weekly status updates posted on the board, including a simulated mid-program week to show how status reads after bad news.</li>
   </ul>
-  <div class="card soft"><p style="margin:0"><b>Applied to this page's feature:</b> <a href="map.html">Wand supply contingency map</a>. Eleven launch scenarios mapped to the four rollout gates, from a late algorithm API to guardrails getting worse in the staged release. Each has the early signal, owner, first moves and a decision with my recommended option.</p></div>
+  <div class="card soft"><p style="margin:0"><b>Applied to this page's feature:</b> <a href="map.html">Sign-in launch contingency map</a>. Launch scenarios mapped to the four rollout gates, from an auth provider without linking to wrong-account reports in beta. Each has the early signal, owner, first moves and a decision with my recommended option.</p></div>
   <p>What carries over to an app team: decisions gated by readiness criteria instead of dates alone, every assumption labelled as one, and one status format that leadership can read in a minute.</p>
 
   <h3>How I would run app delivery</h3>
@@ -806,21 +899,28 @@ CHANGELOG (per release, newest first)
   <p>My background: program and delivery management in two blockchain companies (Flare Network, Beam), where I set up delivery and QA from scratch and owned the roadmap, backlog and go/no-go for one product line at Flare; and co-founder of PetNid, a pet health app with an AI triage feature. <a href="https://www.linkedin.com/in/vika-khadzichenka">LinkedIn</a></p>
   <details class="fold"><summary><span>Sources</span></summary><div class="body">
   <ol class="src">
-    <li id="s1"><a href="https://www.miracare.com/?p=47346">Mira blog: How do I know when to test my hormones?</a></li>
-    <li id="s2"><a href="https://help.miracare.com/en-US/how-many-pdg-wands-should-i-expect-to-use-871705">Mira help: How many PdG wands should I expect to use?</a></li>
-    <li id="s3"><a href="https://help.miracare.com/en-US/how-many-wands-do-i-need-per-cycle-845951">Mira help: How many wands do I need per cycle?</a></li>
-    <li id="s4"><a href="https://shop.miracare.com/products/wands-bundle">Mira shop: Wands bundle</a></li>
-    <li id="s5"><a href="https://help.miracare.com/en-US/how-often-will-i-receive-my-subscribed-products-858374">Mira help: How often will I receive my subscribed products?</a></li>
-    <li id="s6"><a href="https://help.miracare.com/en-US/im-already-subscribed-to-a-wand-but-after-subscribing-to-another-type-of-wand-i-noticed-duplicated-shipping-fees-how-do-i-fix-this-858385">Mira help: Duplicated shipping fees on wand subscriptions</a></li>
-    <li id="s7"><a href="https://ca.trustpilot.com/review/miracare.com">Trustpilot: Mira reviews</a></li>
-    <li id="s8"><a href="https://shop.miracare.com/pages/glp-1">Mira shop: Menopause Transitions Kit page (intended use note)</a></li>
-    <li id="s9"><a href="https://partner.gorgias.help/en-US/articles/testing-314381">Mira help (partner centre): Testing</a></li>
-    <li id="s10"><a href="https://www.healthline.com/health/fertility/mira-fertility-tracker">Healthline: Mira fertility tracker review</a></li>
-    <li id="s11"><a href="https://hitconsultant.net/?p=83102">HIT Consultant: Mira launches Menopause Transitions Kit</a></li>
-    <li id="s12"><a href="https://apps.apple.com/app/id1434970941">App Store: Mira Fertility &amp; Cycle Tracker</a></li>
-    <li id="s13"><a href="https://hlth.com/insights/news/mira-integrates-with-ura-to-combine-hormone-data-with-sleep-and-temperature-trends-2026-02-11">HLTH: Mira integrates with ŌURA (11 Feb 2026)</a></li>
+    <li id="s1"><a href="https://help.flo.health/hc/en-us/articles/4406826484500">Flo help: registration options</a></li>
+    <li id="s2"><a href="https://flo.health/privacy-portal/protecting-your-privacy">Flo privacy portal: creating an account</a></li>
+    <li id="s3"><a href="https://help.flo.health/hc/en-us/articles/360015054351-How-can-I-restore-the-data-">Flo help: how can I restore the data</a></li>
+    <li id="s4"><a href="https://auth0.com/case-studies/flo-health">Auth0 case study: Flo Health social logins</a></li>
+    <li id="s5"><a href="https://www.reviews.io/company-reviews/store/miracare-com/xM">Reviews.io: Mira reviews</a></li>
+    <li id="s6"><a href="https://help.miracare.com/en-US/how-to-invite-a-partner-848116">Mira help: how to invite a partner</a></li>
+    <li id="s7"><a href="https://support.apple.com/102379">Apple support: how to use Sign in with Apple</a></li>
+    <li id="s8"><a href="https://developer.apple.com/help/account/configure-app-capabilities/configure-private-email-relay-service/">Apple developer: configure private email relay service</a></li>
+    <li id="s9"><a href="https://workos.com/blog/apple-app-store-authentication-sign-in-with-apple-2025">WorkOS: Apple App Store rules for Sign in with Apple</a></li>
+    <li id="s10"><a href="https://partner.gorgias.help/en-US/does-mira-integrate-with-other-devicesplatforms-2393572">Mira partner help: integrations</a></li>
+    <li id="s11"><a href="https://blog.google/products-and-platforms/products/google-health/commitment-womens-health-flo-health-partnership/">Google: partnering with Flo Health (12 Oct 2026)</a></li>
+    <li id="s12"><a href="https://developer.android.com/health-and-fitness/guides/health-connect/plan/data-types">Android developers: Health Connect data types</a></li>
+    <li id="s13"><a href="https://apps.apple.com/bg/app/id1434970941">App Store: Mira Fertility &amp; Cycle Tracker</a></li>
+    <li id="s14"><a href="https://usd.miracare.com/products/telemed">Mira shop: telehealth consultations</a></li>
+    <li id="s15"><a href="https://apps.apple.com/app/id1038369065">App Store: Flo</a></li>
+    <li id="s16"><a href="https://help.miracare.com/en-US/how-to-generate-a-doctors-report-848129">Mira help: how to generate a Doctor's Report</a></li>
+    <li id="s17"><a href="https://ca.trustpilot.com/review/miracare.com">Trustpilot: Mira reviews</a></li>
+    <li id="s18"><a href="https://fi.trustpilot.com/review/miracare.com">Trustpilot: Mira reviews (reference range)</a></li>
+    <li id="s19"><a href="https://www.healthline.com/health/fertility/mira-fertility-tracker">Healthline: Mira fertility tracker review</a></li>
+    <li id="s20"><a href="https://mwm.ai/%C9%99:/apps/flo-cycle-period-tracker/1038369065">Store data site: Flo app listing metadata</a></li>
   </ol>
-  </div></details>
+</div></details>
 </section>
 
 <footer>Independent work sample. Not affiliated with or endorsed by Mira. Built from public information, November 2026.</footer>

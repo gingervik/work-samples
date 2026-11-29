@@ -206,7 +206,7 @@ section.block{margin-top:72px}
 <section class="block" id="feature">
   <div class="sechead"><span class="secnum">01</span><h2>Feature pack: Sign in with Apple or Google</h2></div>
   <div class="tldr"><b>In short</b><ul>
-    <li><b>Problem:</b> the first screen asks for a new email and password before the app has shown any value, and a forgotten password locks people out of their history. It hurts most for people who already paid for a monitor.</li>
+    <li><b>Problem:</b> onboarding requires creating an account with a new password, and a forgotten password locks people out of their history. It hurts most for people who already paid for a monitor.</li>
     <li><b>Idea:</b> add Apple and Google sign-in, keep email, and link methods to one account so nobody ends up with a second, empty profile.</li>
     <li><b>The hard part:</b> matching accounts safely, including hidden Apple emails and shared devices.</li>
   </ul></div>
@@ -225,8 +225,9 @@ section.block{margin-top:72px}
   <p>Let people create a Mira account and sign in with their Apple or Google account, in addition to email and password, and link these methods to one account so nobody ends up with two profiles.</p>
 
   <h4>Problem</h4>
-  <p>To start using Mira, a new user has to create an account with an email and a password. This is the first screen of the app, before the user has seen any value. People who already sign in to most apps with Apple or Google have to invent and remember one more password, and when they forget it later, they lose access to their cycle and hormone history until they reset it.</p>
+  <p>To use Mira, a new user has to create an account with an email and a password during onboarding. People who already sign in to most apps with Apple or Google have to invent and remember one more password, and when they forget it later, they lose access to their cycle and hormone history until they reset it.</p>
   <p>It hurts most for people who already bought a monitor. The device has to be linked to the Mira app before the first test,<sup><a href="#s19">19</a></sup> so for a buyer the sign-up screen stands between a paid product and its first use. The same friction returns when someone changes phones and has to remember which email and password they used.</p>
+  <p><b>Why this is a known UX problem.</b> Google's guidance on sign-up forms says to avoid sign-in where possible and to offer third-party login alongside email and password.<sup><a href="#s24">24</a></sup> Baymard's checkout research found that 18% of surveyed US online shoppers had abandoned an order because they did not want to create an account, and that strict password rules can cause up to 19% abandonment among existing users who struggle to sign in.<sup><a href="#s25">25</a></sup> That research is about e-commerce checkout, not health apps, so it shows the direction for Mira, not a forecast.</p>
   <p><b>Why it matters to the user:</b> a slower, more fragile entry into an app that holds very personal data, and a risk of being locked out of years of history.</p>
   <p><b>Why it matters to Mira:</b> two kinds of loss. A monitor buyer stuck at sign-up is a paying customer who cannot start, which can lead to refunds, support load and no repeat wand orders. A free app user who drops off never gets to the monitor at all. Login problems also land in Support.</p>
 
@@ -287,7 +288,7 @@ section.block{margin-top:72px}
     <div class="tablewrap"><table>
       <thead><tr><th>Option</th><th>Why not now</th></tr></thead>
       <tbody>
-        <tr><td>Email code or magic link instead of a password</td><td>Removes the password but still means typing an email and switching to the mail app at the first screen. Good candidate for the email path later; does not remove the main step.</td></tr>
+        <tr><td>Email code or magic link instead of a password</td><td>Removes the password but still means typing an email and switching to the mail app during sign-up. Good candidate for the email path later; does not remove the main step.</td></tr>
         <tr><td>Passkeys</td><td>Strong security, but still a new idea for many people; better as a later option for existing accounts than as the first-screen choice.</td></tr>
         <tr><td>Use the app without an account (guest mode)</td><td>Data would live on one phone and be lost on a new one, the opposite of the goal. Whether the monitor can sync without an account is unknown <span class="tbd">TBD</span>.</td></tr>
         <tr><td>Apple only</td><td>Leaves Android users without the shortcut.</td></tr>
@@ -883,9 +884,10 @@ CHANGELOG (per release, newest first)
       <tr><td>Doctor report</td><td>Downloadable cycle reports<sup><a href="#s15">15</a></sup></td><td>PDF report after at least 3 months of testing with the monitor<sup><a href="#s16">16</a></sup></td></tr>
       <tr><td>Partner</td><td>Flo for Partners<sup><a href="#s15">15</a></sup></td><td>Read-only partner account<sup><a href="#s6">6</a></sup></td></tr>
       <tr><td>Regional features</td><td>Symptom Checker not offered in the UK and EU<sup><a href="#s15">15</a></sup></td><td>Consultations priced in USD, insurance-based<sup><a href="#s14">14</a></sup></td></tr>
-      <tr><td>Languages</td><td>21 locales listed by a store data site<sup><a href="#s20">20</a></sup></td><td>English, German, Simplified Chinese<sup><a href="#s13">13</a></sup></td></tr>
+      <tr><td>Languages (App Store)</td><td>21, including Polish, Portuguese and Spanish<sup><a href="#s15">15</a></sup></td><td>3: English, German, Simplified Chinese<sup><a href="#s13">13</a></sup></td></tr>
     </tbody>
   </table></div>
+  <p class="muted" style="margin-top:8px">Other cycle apps on the US App Store list 27 languages (Clue)<sup><a href="#s20">20</a></sup> and 4 (Natural Cycles).<sup><a href="#s23">23</a></sup></p>
 
   <h3>Backlog</h3>
   <p>No invented scores: without Mira's data, numbers for reach and effort would look precise and mean nothing. Each item gets a qualitative rating and a confidence level for its evidence, and a MoSCoW call for a fixed timebox, the next quarter. <b>Won't</b> means not this quarter, not never. With real data the ratings become RICE.</p>
@@ -1040,16 +1042,19 @@ CHANGELOG (per release, newest first)
     <li id="s10"><a href="https://partner.gorgias.help/en-US/does-mira-integrate-with-other-devicesplatforms-2393572">Mira partner help: integrations</a></li>
     <li id="s11"><a href="https://blog.google/products-and-platforms/products/google-health/commitment-womens-health-flo-health-partnership/">Google: partnering with Flo Health (12 Oct 2026)</a></li>
     <li id="s12"><a href="https://developer.android.com/health-and-fitness/guides/health-connect/plan/data-types">Android developers: Health Connect data types</a></li>
-    <li id="s13"><a href="https://apps.apple.com/bg/app/id1434970941">App Store: Mira Fertility &amp; Cycle Tracker</a></li>
+    <li id="s13"><a href="https://apps.apple.com/us/app/mira-fertility-cycle-tracker/id1434970941">App Store: Mira Fertility &amp; Cycle Tracker</a></li>
     <li id="s14"><a href="https://usd.miracare.com/products/telemed">Mira shop: telehealth consultations</a></li>
-    <li id="s15"><a href="https://apps.apple.com/app/id1038369065">App Store: Flo</a></li>
+    <li id="s15"><a href="https://apps.apple.com/us/app/flo-cycle-period-tracker/id1038369065">App Store: Flo Cycle &amp; Period Tracker</a></li>
     <li id="s16"><a href="https://help.miracare.com/en-US/how-to-generate-a-doctors-report-848129">Mira help: how to generate a Doctor's Report</a></li>
     <li id="s17"><a href="https://ca.trustpilot.com/review/miracare.com">Trustpilot: Mira reviews</a></li>
     <li id="s18"><a href="https://fi.trustpilot.com/review/miracare.com">Trustpilot: Mira reviews (reference range)</a></li>
     <li id="s19"><a href="https://www.healthline.com/health/fertility/mira-fertility-tracker">Healthline: Mira fertility tracker review</a></li>
-    <li id="s20"><a href="https://mwm.ai/%C9%99:/apps/flo-cycle-period-tracker/1038369065">Store data site: Flo app listing metadata</a></li>
+    <li id="s20"><a href="https://apps.apple.com/us/app/clue-period-ovulation-tracker/id657189652">App Store: Clue</a></li>
     <li id="s21"><a href="https://help.miracare.com/en-US/im-already-subscribed-to-a-wand-but-after-subscribing-to-another-type-of-wand-i-noticed-duplicated-shipping-fees-how-do-i-fix-this-858385">Mira help: managing wand subscriptions</a></li>
     <li id="s22"><a href="https://help.miracare.com/en-US/how-often-will-i-receive-my-subscribed-products-858374">Mira help: how often subscribed products arrive</a></li>
+    <li id="s23"><a href="https://apps.apple.com/us/app/natural-cycles-birth-control/id765535549">App Store: Natural Cycles</a></li>
+    <li id="s24"><a href="https://web.dev/articles/sign-up-form-best-practices">web.dev (Google): sign-up form best practices</a></li>
+    <li id="s25"><a href="https://baymard.com/research-articles/current-state-of-checkout-ux">Baymard Institute: current state of checkout UX</a></li>
   </ol>
 </div></details>
 </section>

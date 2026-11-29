@@ -289,7 +289,7 @@ section.block{margin-top:72px}
       <thead><tr><th>Option</th><th>Why not now</th></tr></thead>
       <tbody>
         <tr><td>Email code or magic link instead of a password</td><td>Removes the password but still means typing an email and switching to the mail app during sign-up. Good candidate for the email path later; does not remove the main step.</td></tr>
-        <tr><td>Passkeys</td><td>Strong security, but still a new idea for many people; better as a later option for existing accounts than as the first-screen choice.</td></tr>
+        <tr><td>Passkeys</td><td>Strong security, but still a new idea for many people; better as a later option for existing accounts than as the main sign-up choice.</td></tr>
         <tr><td>Use the app without an account (guest mode)</td><td>Data would live on one phone and be lost on a new one, the opposite of the goal. Whether the monitor can sync without an account is unknown <span class="tbd">TBD</span>.</td></tr>
         <tr><td>Apple only</td><td>Leaves Android users without the shortcut.</td></tr>
       </tbody>
@@ -408,7 +408,7 @@ section.block{margin-top:72px}
         <tr><td>Link only after proof of control (M4)</td><td>An email match alone would let someone into another person's health data</td><td>Automatic merge by email</td></tr>
         <tr><td>Ask "Already have a Mira account?" for hidden Apple emails</td><td>A relay address never matches an existing account</td><td>Create a new account automatically</td></tr>
         <tr><td>Link alerts only to the account email and earlier devices</td><td>The session that just linked may be the intruder</td><td>In-app alert in the current session</td></tr>
-        <tr><td>Partner sign-in with Apple or Google moved to v2</td><td>Adds invitation matching and a data-sharing risk for a Should</td><td>Ship it in v1</td></tr>
+        <tr><td>Partner sign-in with Apple or Google moved to v2</td><td>Adds invitation matching and a data-sharing risk for a nice-to-have</td><td>Ship it in v1</td></tr>
         <tr><td>Cohort comparison in a phased release</td><td>A reinstall can move a person between A/B groups</td><td>Classic A/B test</td></tr>
         <tr><td>Two accounts with data merged by Support, not by the product</td><td>Rare, and a wrong merge mixes two people's health data</td><td>Automatic merge in the app</td></tr>
       </tbody>
@@ -875,7 +875,7 @@ CHANGELOG (per release, newest first)
   </ul></div>
 
   <h3>Compared with Flo</h3>
-  <p>Flo is the largest cycle app, so it sets user expectations. Mira's edge is real hormone values from the monitor and the Oura integration; the gaps are mostly in how people get in and how the app fits their wider health setup.</p>
+  <p>Flo describes itself as the largest women's health app,<sup><a href="#s26">26</a></sup> so it sets user expectations. Mira's edge is real hormone values from the monitor and the Oura integration; the gaps are mostly in how people get in and how the app fits their wider health setup.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Area</th><th>Flo</th><th>Mira today</th></tr></thead>
     <tbody>
@@ -912,7 +912,7 @@ CHANGELOG (per release, newest first)
   <h4>How the calls were made</h4>
   <ul>
     <li><b>Onboarding first.</b> The app is free and is the way into the product. A and D both fix the start: A makes getting in easy, D fills the empty calendar. A goes first because D builds on a stable account.</li>
-    <li><b>Must, all three.</b> A is the PRD; B and C are cheap and protect trust, so they fit the same quarter.</li>
+    <li><b>Must, all three.</b> A is the PRD; B is a time-boxed spike and C is a rule, not a build, so both fit the same quarter and protect trust.</li>
     <li><b>B is a spike, not a build.</b> Lost results or failed logins hit trust in accuracy, the core of Mira, but the signals are old reviews. Support data decides.</li>
     <li><b>C is cheap and protects trust.</b> One rule for every team that puts offers in the app.</li>
     <li><b>D, J and F are Should:</b> clear value and medium confidence, but the quarter still succeeds without them. D waits for A because it builds on a stable account. J connects the app with the shop, so it waits for the answer to "one account or two" from the sign-in discovery.</li>
@@ -1055,6 +1055,7 @@ CHANGELOG (per release, newest first)
     <li id="s23"><a href="https://apps.apple.com/us/app/natural-cycles-birth-control/id765535549">App Store: Natural Cycles</a></li>
     <li id="s24"><a href="https://web.dev/articles/sign-up-form-best-practices">web.dev (Google): sign-up form best practices</a></li>
     <li id="s25"><a href="https://baymard.com/research-articles/current-state-of-checkout-ux">Baymard Institute: current state of checkout UX</a></li>
+    <li id="s26"><a href="https://thenextweb.com/news/flo-health-perimenopause-tools-awareness-gap">The Next Web: Flo Health launches perimenopause tools</a></li>
   </ol>
 </div></details>
 </section>

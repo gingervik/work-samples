@@ -157,6 +157,8 @@ section.block{margin-top:72px}
 .ph-mailhead span{color:var(--muted);font-size:11.5px}
 .ph-danger-btn{background:#fff;color:var(--red);border:1px solid var(--red)}
 .phone::before{content:"DRAFT";position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;color:#A5B0B1}
+.quick{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--mira);border-radius:0;padding:12px 18px;margin:4px 0 14px}
+.quick ol{margin:6px 0 0;padding-left:20px} .quick li{margin:2px 0}
 @media (max-width:900px){.wrap{grid-template-columns:1fr}nav.toc{position:static}}
 @media print{nav.toc{display:none}.wrap{grid-template-columns:1fr}details{break-inside:avoid}details>.body{display:block}}
 </style>
@@ -185,8 +187,17 @@ section.block{margin-top:72px}
   <div class="cards">
     <a class="jump" href="#feature"><span class="n">01</span><b>Feature pack</b><span>PRD, user stories, user flow, design brief with draft screens, release notes, changelog</span></a>
     <a class="jump" href="#docs"><span class="n">02</span><b>Documentation system</b><span>Which documents exist, who owns them, what forces an update</span></a>
-    <a class="jump" href="#prioritisation"><span class="n">03</span><b>Prioritisation</b><span>Nine initiatives, Flo comparison, MoSCoW for the next quarter, iteration plan</span></a>
+    <a class="jump" href="#prioritisation"><span class="n">03</span><b>Prioritisation</b><span>Ten initiatives, Flo comparison, MoSCoW for the next quarter, iteration plan</span></a>
     <a class="jump" href="#delivery"><span class="n">04</span><b>Delivery and release</b><span>Contingency map, workflow, release flow, sample status</span></a>
+  </div>
+
+  <div class="quick"><b>Short on time? Read these four first</b>
+    <ol>
+      <li><a href="#prd">Problem, hypothesis and success criteria</a></li>
+      <li><a href="#decisions">Decision log: the calls that shaped v1</a></li>
+      <li><a href="#designs">Draft screens for Design</a></li>
+      <li><a href="#prioritisation">Backlog with MoSCoW</a></li>
+    </ol>
   </div>
 
   <p class="note">Independent exercise built from public information only. No access to Mira's data, so anything that needs it is marked <span class="tbd">TBD</span> with the source I would use. No invented numbers.</p>
@@ -195,7 +206,7 @@ section.block{margin-top:72px}
 <section class="block" id="feature">
   <div class="sechead"><span class="secnum">01</span><h2>Feature pack: Sign in with Apple or Google</h2></div>
   <div class="tldr"><b>In short</b><ul>
-    <li><b>Problem:</b> the first screen asks for a new email and password before the app has shown any value, and a forgotten password locks people out of their history.</li>
+    <li><b>Problem:</b> the first screen asks for a new email and password before the app has shown any value, and a forgotten password locks people out of their history. It hurts most for people who already paid for a monitor.</li>
     <li><b>Idea:</b> add Apple and Google sign-in, keep email, and link methods to one account so nobody ends up with a second, empty profile.</li>
     <li><b>The hard part:</b> matching accounts safely, including hidden Apple emails and shared devices.</li>
   </ul></div>
@@ -210,14 +221,17 @@ section.block{margin-top:72px}
     </div>
   </div>
 
-  <h4>Feature</h4>
+  <h4>Summary</h4>
   <p>Let people create a Mira account and sign in with their Apple or Google account, in addition to email and password, and link these methods to one account so nobody ends up with two profiles.</p>
 
   <h4>Problem</h4>
   <p>To start using Mira, a new user has to create an account with an email and a password. This is the first screen of the app, before the user has seen any value. People who already sign in to most apps with Apple or Google have to invent and remember one more password, and when they forget it later, they lose access to their cycle and hormone history until they reset it.</p>
-  <p>The same friction repeats elsewhere: an invited partner has to create their own account,<sup><a href="#s6">6</a></sup> and a user who changes phones has to remember which email and password they used.</p>
+  <p>It hurts most for people who already bought a monitor. The device has to be linked to the Mira app before the first test,<sup><a href="#s19">19</a></sup> so for a buyer the sign-up screen stands between a paid product and its first use. The same friction returns when someone changes phones and has to remember which email and password they used.</p>
   <p><b>Why it matters to the user:</b> a slower, more fragile entry into an app that holds very personal data, and a risk of being locked out of years of history.</p>
-  <p><b>Why it matters to Mira:</b> the app is free and is the entry point to the product, so every person who drops off at sign-up never gets to the monitor. Login problems also land in Support.</p>
+  <p><b>Why it matters to Mira:</b> two kinds of loss. A monitor buyer stuck at sign-up is a paying customer who cannot start, which risks refunds, support load and no repeat wand orders. A free app user who drops off never gets to the monitor at all. Login problems also land in Support.</p>
+
+  <h4>Hypothesis</h4>
+  <p>If new users can sign up with Apple or Google, and existing users can link these methods without getting a second account, then more people who open sign-up will finish it and fewer will be locked out, because sign-up becomes one confirmation instead of creating and remembering a password.</p>
 
   <h4>Goal and metrics</h4>
   <div class="two">
@@ -236,6 +250,7 @@ section.block{margin-top:72px}
       </ul>
     </div>
   </div>
+  <div class="card soft"><p style="margin:0"><b>Success:</b> new cohorts finish sign-up more often than the pre-release baseline, and no guardrail gets worse, over a window agreed with Data <span class="tbd">window TBD</span>. <b>Stop at discovery if</b> the baseline shows little drop-off at sign-up and few lock-out tickets: then Health sync (D in the backlog) is the better bet for onboarding.</p></div>
   <p class="muted"><b>How we measure.</b> Funnel events on every sign-up step are agreed with Data before build. Sign-in is hard to A/B test fairly (a reinstall can switch groups), so new cohorts are compared with the pre-release baseline during a phased release.</p>
 
   <h4>Full PRD</h4>
@@ -253,6 +268,29 @@ section.block{margin-top:72px}
         <tr><td>Drop-off on each sign-up step <span class="tbd">baseline TBD</span></td><td>App analytics</td></tr>
         <tr><td>Password reset and login tickets</td><td>Support tool</td></tr>
         <tr><td>iOS and Android split of new users, to order Apple and Google work</td><td>App analytics</td></tr>
+        <tr><td>Sign-up drop-off for people who bought a monitor, and their refunds or tickets</td><td>Shop orders joined with app sign-ups, Support</td></tr>
+      </tbody>
+    </table></div>
+  </div></details>
+
+  <details class="fold"><summary><span>Users <span class="hint">who is in scope</span></span></summary><div class="body">
+    <ul>
+      <li><b>New users who bought a monitor.</b> Highest stake: a paid product waits behind sign-up.</li>
+      <li><b>New users without a monitor.</b> The free app is their first contact with Mira.</li>
+      <li><b>Existing email users.</b> Changing phones or forgetting a password; they need linking, not a second account.</li>
+      <li><b>People who will not link health data to Apple or Google.</b> Keep email and password.</li>
+      <li><b>Out of scope for v1:</b> invited partners. They keep signing up with email (see non-goals).</li>
+    </ul>
+  </div></details>
+
+  <details class="fold"><summary><span>Alternatives considered</span></summary><div class="body">
+    <div class="tablewrap"><table>
+      <thead><tr><th>Option</th><th>Why not now</th></tr></thead>
+      <tbody>
+        <tr><td>Email code or magic link instead of a password</td><td>Removes the password but still means typing an email and switching to the mail app at the first screen. Good candidate for the email path later; does not remove the main step.</td></tr>
+        <tr><td>Passkeys</td><td>Strong security, but still a new idea for many people; better as a later option for existing accounts than as the first-screen choice.</td></tr>
+        <tr><td>Use the app without an account (guest mode)</td><td>Data would live on one phone and be lost on a new one, the opposite of the goal. Whether the monitor can sync without an account is unknown <span class="tbd">TBD</span>.</td></tr>
+        <tr><td>Apple only</td><td>Leaves Android users without the shortcut.</td></tr>
       </tbody>
     </table></div>
   </div></details>
@@ -268,8 +306,7 @@ section.block{margin-top:72px}
         <tr><td class="mono">M5</td><td>Add or remove Apple and Google in Settings; the last method cannot be removed</td><td><span class="pill h">Must</span></td></tr>
         <tr><td class="mono">M6</td><td>Hidden Apple emails work fully; optional verified contact email for orders</td><td><span class="pill h">Must</span></td></tr>
         <tr><td class="mono">M7</td><td>Account deletion also disconnects Apple and Google, following platform rules</td><td><span class="pill h">Must</span></td></tr>
-        <tr><td class="mono">M9</td><td>One Apple or Google identity can be linked to only one Mira account, partner accounts included</td><td><span class="pill h">Must</span></td></tr>
-        <tr><td class="mono">M8</td><td>An invited partner can accept with Apple or Google</td><td><span class="pill m">Should</span></td></tr>
+        <tr><td class="mono">M8</td><td>One Apple or Google identity can be linked to only one Mira account, partner accounts included</td><td><span class="pill h">Must</span></td></tr>
         <tr><td class="mono">S1</td><td>Google sign-in on iOS too</td><td><span class="pill m">Should</span></td></tr>
         <tr><td class="mono">S2</td><td>One-time suggestion to existing email users to add Apple or Google</td><td><span class="pill m">Should</span></td></tr>
         <tr><td class="mono">C1</td><td>The same sign-in for the web shop account</td><td><span class="pill">Could</span></td></tr>
@@ -282,6 +319,7 @@ section.block{margin-top:72px}
       <li><b>One account for app and web shop.</b> Owned by E-commerce, needs its own decision; C1 is the first step.</li>
       <li><b>Removing email and password.</b> Some people will not link fertility data to a big-tech account.</li>
       <li><b>Redesigning onboarding.</b> Only the sign-in step changes.</li>
+      <li><b>Apple and Google sign-in for invited partners.</b> Moved to v2. Partners keep signing up with email from the invitation, which keeps invitation matching simple and avoids a new data-sharing risk in v1.</li>
     </ul>
   </div></details>
 
@@ -295,7 +333,6 @@ section.block{margin-top:72px}
       <li><b>A new method cannot take over the account.</b> Until the owner confirms the link from the email, the new method cannot remove other sign-in methods, change the account or contact email, or delete the account.</li>
       <li><b>Sensitive changes need recent re-authentication.</b> Removing a method, changing the contact email and deleting the account ask for the password or an email code, and the account email is told about the change.</li>
       <li><b>Password change closes every door.</b> It offers to sign out all devices and remove other sign-in methods, otherwise a linked method would outlive the new password.</li>
-      <li><b>Partner access needs the owner's approval.</b> Invitation links are single-use and expire. If the accepting account's email differs from the invited one, the owner approves before the partner sees any data.</li>
       <li><b>No account enumeration.</b> Sign-in errors never say whether an email has a Mira account; using a fertility app is sensitive in itself.</li>
       <li><b>Platform rules.</b> On iOS, Apple sign-in ships with Google sign-in, since an app offering third-party login is expected to offer an equivalent private option.<sup><a href="#s9">9</a></sup> Account deletion and token revocation follow each platform's current rules.</li>
       <li><b>Email delivery.</b> Every system that emails users (app, CRM, shop, support tool) registers its sending domains with Apple's relay; unregistered senders bounce.<sup><a href="#s8">8</a></sup></li>
@@ -309,10 +346,9 @@ section.block{margin-top:72px}
       <li>Network fails mid sign-up: no half-created account.</li>
       <li>Hidden Apple email: ask about an existing account before creating a new one.</li>
       <li>Email matches but confirmation fails: nothing linked, no second account with that email, offer reset or Support.</li>
-      <li>Identity already linked to another Mira account (including a partner account): refuse and explain (M9).</li>
+      <li>Identity already linked to another Mira account (including a partner account): refuse and explain (M8).</li>
       <li>Shared device with someone else's Apple ID: the system sheet shows the account, and Mira shows it again after sign-in.</li>
       <li>Someone who knows the user's password links their own Apple ID: the link itself cannot be prevented, but the owner is alerted on her own email and devices, the new method cannot lock her out, and "This wasn't me" plus a password change removes it everywhere.</li>
-      <li>An invitation link is forwarded to someone else: single-use and expiring; a different email needs the owner's approval.</li>
       <li>An email address passed to a new owner: linking still needs the password or an email code, the same exposure as password reset today.</li>
       <li>User revokes Mira in Apple or Google settings: signed out, can use any other linked method.</li>
       <li>User turns off Apple email forwarding: emails bounce, key notices still appear in the app.</li>
@@ -336,12 +372,12 @@ section.block{margin-top:72px}
     <div class="tablewrap"><table>
       <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
       <tbody>
-        <tr><td>Second empty account after a new sign-in method</td><td>Verified-email matching, explicit question for hidden emails, M9</td></tr>
+        <tr><td>Second empty account after a new sign-in method</td><td>Verified-email matching, explicit question for hidden emails, M8</td></tr>
         <tr><td>Someone else links their Apple or Google to a user's account</td><td>Proof of control; alert only to the owner's email and earlier devices; new method cannot change the account; "This wasn't me" with re-authentication</td></tr>
-        <tr><td>A partner invitation reaches the wrong person</td><td>Single-use, expiring links; owner approval when emails differ</td></tr>
         <tr><td>Emails to hidden addresses bounce</td><td>Domain registration as a launch blocker, in-app copies of key notices</td></tr>
         <tr><td>Users distrust linking fertility data to big-tech accounts</td><td>Email and password stay; copy says no health data goes to Apple or Google</td></tr>
         <tr><td>Store review rejects the build</td><td>Apple and Google ship together on iOS, current platform rules followed</td></tr>
+        <tr><td>App and web shop share one account, so a sign-in change in the app changes or breaks sign-in to the shop</td><td>Answered in discovery (open question 1). If shared, E-commerce co-owns the PRD and shop sign-in is part of beta testing</td></tr>
       </tbody>
     </table></div>
     <h4>Open questions</h4>
@@ -363,10 +399,26 @@ section.block{margin-top:72px}
     <p><b>Rollback.</b> The flag hides Apple and Google buttons for new sign-ins only. Accounts already created that way keep working and are asked to add a password or email code as a backup method. Sign-in cannot simply be switched off: people would lose access.</p>
   </div></details>
 
+  <details class="fold" id="decisions"><summary><span>Decision log <span class="hint">the calls that shaped v1</span></span></summary><div class="body">
+    <div class="tablewrap"><table>
+      <thead><tr><th>Decision</th><th>Why</th><th>Rejected alternative</th></tr></thead>
+      <tbody>
+        <tr><td>Keep email and password (M3)</td><td>Some people will not link fertility data to a big-tech account</td><td>Apple and Google only</td></tr>
+        <tr><td>Link only after proof of control (M4)</td><td>An email match alone would let someone into another person's health data</td><td>Automatic merge by email</td></tr>
+        <tr><td>Ask "Already have a Mira account?" for hidden Apple emails</td><td>A relay address never matches an existing account</td><td>Create a new account automatically</td></tr>
+        <tr><td>Link alerts only to the account email and earlier devices</td><td>The session that just linked may be the intruder</td><td>In-app alert in the current session</td></tr>
+        <tr><td>Partner sign-in with Apple or Google moved to v2</td><td>Adds invitation matching and a data-sharing risk for a Should</td><td>Ship it in v1</td></tr>
+        <tr><td>Cohort comparison in a phased release</td><td>A reinstall can move a person between A/B groups</td><td>Classic A/B test</td></tr>
+        <tr><td>Two accounts with data merged by Support, not by the product</td><td>Rare, and a wrong merge mixes two people's health data</td><td>Automatic merge in the app</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="margin-top:8px">Each line gets a date and the person who decided once the PRD is reviewed.</p>
+  </div></details>
+
   <a class="maplink" href="map.html"><span class="n">Contingency map</span><b>What could go wrong at launch, and what we do then</b><span>Ten scenarios across the rollout gates, each with the early signal, owner, first moves and a recommended decision. Open the map →</span></a>
 
   <h3 id="stories">User stories and acceptance criteria</h3>
-  <p class="muted">Six stories, each linked to scope IDs. Open one to see its Given / When / Then criteria.</p>
+  <p class="muted">Five stories, each linked to scope IDs. Open one to see its Given / When / Then criteria.</p>
 
   <details class="story"><summary><span><span class="id">US-1 · M1, M2, S1</span> Sign up with Apple or Google</span></summary><div class="body">
     <div class="as">As a new user, I want to create a Mira account with my Apple or Google account, so that I can start without making up a new password.</div>
@@ -389,7 +441,7 @@ section.block{margin-top:72px}
     </ul>
   </div></details>
 
-  <details class="story"><summary><span><span class="id">US-3 · M4, M9</span> Link to my existing account</span></summary><div class="body">
+  <details class="story"><summary><span><span class="id">US-3 · M4, M8</span> Link to my existing account</span></summary><div class="body">
     <div class="as">As an existing email user, I want Apple or Google to open my existing account, so that I never see an empty calendar.</div>
     <ul class="ac">
       <li><b>GIVEN</b> the provider returns a verified email that has a Mira account <b>WHEN</b> I continue <b>THEN</b> I confirm with my password or an email code before linking.</li>
@@ -423,15 +475,6 @@ section.block{margin-top:72px}
     </ul>
   </div></details>
 
-  <details class="story"><summary><span><span class="id">US-6 · M8, M9</span> Partner signs up with Apple or Google</span></summary><div class="body">
-    <div class="as">As an invited partner, I want to accept the invitation with Apple or Google, so that joining takes one tap.</div>
-    <ul class="ac">
-      <li><b>GIVEN</b> I open the invitation <b>WHEN</b> I continue with Apple or Google <b>THEN</b> a partner account is created and linked to the invitation.</li>
-      <li><b>GIVEN</b> my Apple or Google email differs from the invited one <b>THEN</b> the inviter is asked to approve my account before I see any data.</li>
-      <li><b>GIVEN</b> the invitation was already used or has expired <b>THEN</b> it does not work and the inviter can send a new one.</li>
-      <li><b>GIVEN</b> my identity is already linked to the inviter's own account <b>THEN</b> the partner account is refused (M9).</li>
-    </ul>
-  </div></details>
 
   <h3 id="flow">User flow</h3>
   <div class="flow">
@@ -480,8 +523,16 @@ section.block{margin-top:72px}
       <ul style="margin:0">
         <li>Sign-up with three equal options without making email look second-class</li>
         <li>The "Already have a Mira account?" question so people answer it correctly</li>
-        <li>The link alert email and the owner's approval screen for partners</li>
+        <li>The link alert email: clear for the owner, useless to an intruder</li>
         <li>Re-authentication prompts that feel safe, not annoying</li>
+      </ul>
+      <h4>States to design for every screen</h4>
+      <ul style="margin:0">
+        <li>Loading while Apple or Google answers</li>
+        <li>No network, and retry</li>
+        <li>Wrong password or expired code when confirming</li>
+        <li>"This Apple or Google account is already linked to another Mira account"</li>
+        <li>Sheet cancelled by the user (no error)</li>
       </ul>
     </div>
     <div class="card" style="margin:6px 0">
@@ -593,22 +644,7 @@ section.block{margin-top:72px}
       <figcaption><b>6. Link alert</b> Sent to the account email and devices signed in before the link, never to the new session. "This wasn't me" asks the original password or code (US-3).</figcaption>
     </figure>
 
-    <figure class="phone-wrap">
-      <div class="phone">
-        <div class="ph-top"><span class="ph-back">←</span><span class="ph-title">Partner access</span><span></span></div>
-        <div class="ph-h" style="font-size:20px">Approve your partner?</div>
-        <div class="ph-sub">Your invitation was accepted with a different email than the one you invited.</div>
-        <div class="ph-list">
-          <div class="ph-li"><div><b>Invited</b><span>m•••@gmail.com</span></div></div>
-          <div class="ph-li"><div><b>Accepted with</b><span>Apple, hidden email</span></div></div>
-        </div>
-        <div class="ph-hint">Once approved, this person can see your cycle and hormone data, but can't change it.</div>
-        <div class="ph-grow"></div>
-        <div class="ph-btn ph-primary">Approve</div>
-        <div class="ph-danger">Decline</div>
-      </div>
-      <figcaption><b>7. Partner approval</b> Shown to the owner when emails differ. Nothing is shared before she approves (US-6).</figcaption>
-    </figure>
+
 
   </div>
 
@@ -645,24 +681,22 @@ section.block{margin-top:72px}
   devices; "This wasn't me" with re-authentication (US-3)
 - Re-authentication for removing methods, contact email changes
   and account deletion (US-4, US-5)
-- Partner invitations: single-use, expiring, owner approval
-  when emails differ (US-6)
 - Optional contact email for hidden Apple accounts (M6, US-5)
-- Partner invitation accepts Apple and Google (M8, US-6)
 
 ### Changed
 - Sign-up screen shows Apple, Google and email; flag `social_sign_in`
 - Account deletion revokes Apple and Google connections (M7)
 
 ### Security
-- One Apple or Google identity per Mira account (M9)
+- One Apple or Google identity per Mira account (M8)
 
 ### Analytics
 - signup_screen_viewed, signup_method_selected, signup_completed,
   signin_method_linked, signin_link_failed, this_wasnt_me_tapped
 
 ### Known issues
-- Two existing accounts with data are not merged automatically</pre>
+- Two existing accounts with data are not merged automatically
+- Invited partners sign up with email only (v2)</pre>
   </div></details>
 </section>
 
@@ -726,7 +760,7 @@ section.block{margin-top:72px}
       <tr><td>Feature reference</td><td>New page: linking rules, hidden email handling, one-identity rule, flag name, rollback behaviour</td></tr>
       <tr><td>Analytics event dictionary</td><td>Six new sign-up and linking events</td></tr>
       <tr><td>Regression suite</td><td>Sign-up, sign-in and linking on both platforms, hidden email, shared device, revoked access</td></tr>
-      <tr><td>Help centre</td><td>New article on sign-in methods; account and partner articles updated</td></tr>
+      <tr><td>Help centre</td><td>New article on sign-in methods; account articles updated</td></tr>
       <tr><td>Support process</td><td>"Two accounts" and "This wasn't me" playbooks</td></tr>
       <tr><td>Privacy policy and consent</td><td>Apple and Google as sign-in providers, what they receive</td></tr>
       <tr><td>Release notes and changelog</td><td>As above</td></tr>
@@ -744,16 +778,19 @@ Status: Draft / In review / Approved / Shipped     Owner:
 Reviewers: Design, Eng (iOS, Android, Backend), QA, Data, Regulatory, Support
 Links: designs, epic, research
 
-## Context        Facts only, each with a source.
+## Summary        One sentence: what we build and for whom.
 ## Problem        Whose pain, in their situation. No solution words.
 ## Hypothesis     If we do X, then Y changes, because Z.
-## Evidence       Signal | source | what it answers. Mark baselines TBD.
-## Goal & metrics One goal, one primary metric, guardrails that must not get worse.
+## Goal & metrics One goal, one primary metric, guardrails,
+                  success and stop criteria.
+## Evidence       Facts with sources; data to collect. Mark baselines TBD.
 ## Users          Segments in scope and out of scope.
+## Alternatives   Options we did not choose, and why.
 ## Scope          MoSCoW table with IDs that stories link to.
 ## Non-goals      Things we would like to do but are not doing now, and why.
 ## Non-functional Privacy (health data), claims review, accessibility, parity.
 ## Edge cases     What breaks the happy path.
+## Assumptions   What we take as true, and how we check it.
 ## Dependencies   Team, what we need, by when.
 ## Risks          Risk and mitigation.
 ## Open questions Numbered, each with an owner.
@@ -831,9 +868,9 @@ CHANGELOG (per release, newest first)
 <section class="block" id="prioritisation">
   <div class="sechead"><span class="secnum">03</span><h2>Prioritisation: a backlog for the Mira app</h2></div>
   <div class="tldr"><b>In short</b><ul>
-    <li>Improvements from my own use of the app, merged into nine initiatives and checked against Flo and public signals.</li>
+    <li>Improvements from my own use of the app plus one D2C item, merged into ten initiatives and checked against Flo and public signals.</li>
     <li><b>Must (next quarter):</b> Apple and Google sign-in, a sync and login reliability spike, a rule to sell less inside the app.</li>
-    <li><b>Should:</b> Health sync, the doctor's report. <b>Could:</b> chart reference ranges, Europe pack discovery. <b>Won't this quarter:</b> analysis quality, custom testing schedule.</li>
+    <li><b>Should:</b> Health sync, subscription management in the app, the doctor's report. <b>Could:</b> chart reference ranges, Europe pack discovery. <b>Won't this quarter:</b> analysis quality, custom testing schedule.</li>
   </ul></div>
 
   <h3>Compared with Flo</h3>
@@ -859,10 +896,11 @@ CHANGELOG (per release, newest first)
       <tr><td><b>A. Sign in with Apple or Google</b><br><span class="muted">This page's PRD</span></td><td>Flo offers it;<sup><a href="#s1">1</a></sup> Mira has email only</td><td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td><td><span class="pill now">Must</span></td></tr>
       <tr><td><b>B. Sync and login reliability</b></td><td>Reviews about login and sync failures<sup><a href="#s5">5</a>,<a href="#s19">19</a></sup>; may be outdated</td><td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill l">Low</span></td><td><span class="pill">Unknown</span></td><td><span class="pill now">Must</span><br>spike only</td></tr>
       <tr><td><b>C. Sell less inside the app</b><br><span class="muted">Rule: promote only on real need</span></td><td>Review: too many ads to buy products<sup><a href="#s17">17</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Mixed</span></td><td><span class="pill l">Low</span></td><td><span class="pill">S</span></td><td><span class="pill now">Must</span><br>as a rule</td></tr>
-      <tr><td><b>D. Apple Health and Health Connect sync</b></td><td>Not in Mira's integrations;<sup><a href="#s10">10</a></sup> Flo and Google announced sync<sup><a href="#s11">11</a></sup></td><td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td><td><span class="pill next">Should</span></td></tr>
+      <tr><td><b>D. Apple Health and Health Connect sync</b></td><td>Not in Mira's integrations;<sup><a href="#s10">10</a></sup> Health Connect has cycle data types;<sup><a href="#s12">12</a></sup> Flo and Google announced sync<sup><a href="#s11">11</a></sup></td><td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td><td><span class="pill next">Should</span></td></tr>
       <tr><td><b>E. Reference ranges on charts</b></td><td>Review: chart has no normal range<sup><a href="#s18">18</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">S</span></td><td><span class="pill later">Could</span></td></tr>
       <tr><td><b>F. Doctor's report earlier and without monitor</b></td><td>Available only after 3 months of monitor testing<sup><a href="#s16">16</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">S</span></td><td><span class="pill next">Should</span></td></tr>
       <tr><td><b>G. Europe pack: languages and regional features</b></td><td>Three app languages;<sup><a href="#s13">13</a></sup> US-only services shown<sup><a href="#s14">14</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td><td><span class="pill later">Could</span><br>discovery only</td></tr>
+      <tr><td><b>J. Manage wand subscription in the app</b><br><span class="muted">D2C: skip, ship now, change frequency</span></td><td>Subscriptions are managed on the website;<sup><a href="#s21">21</a></sup> delivery is monthly or bimonthly<sup><a href="#s22">22</a></sup> while use varies by cycle</td><td><span class="pill h">High</span></td><td><span class="pill h">High</span></td><td><span class="pill m">Medium</span></td><td><span class="pill">M</span></td><td><span class="pill next">Should</span><br>after the shop account question</td></tr>
       <tr><td><b>H. Analysis that changes with the data</b></td><td>Review: analysis always reads the same<sup><a href="#s17">17</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">L</span></td><td><span class="pill wont">Won't</span></td></tr>
       <tr><td><b>I. Custom testing schedule</b></td><td>Review asks to set schedule and frequency<sup><a href="#s17">17</a></sup></td><td><span class="pill m">Medium</span></td><td><span class="pill m">Medium</span></td><td><span class="pill l">Low</span></td><td><span class="pill">L</span></td><td><span class="pill wont">Won't</span></td></tr>
     </tbody>
@@ -875,7 +913,7 @@ CHANGELOG (per release, newest first)
     <li><b>Must, all three.</b> A is the PRD; B and C are cheap and protect trust, so they fit the same quarter.</li>
     <li><b>B is a spike, not a build.</b> Lost results or failed logins hit trust in accuracy, the core of Mira, but the signals are old reviews. Support data decides.</li>
     <li><b>C is cheap and protects trust.</b> One rule for every team that puts offers in the app.</li>
-    <li><b>D and F are Should:</b> clear value and medium confidence, but the quarter still succeeds without them. D waits for A because it builds on a stable account.</li>
+    <li><b>D, J and F are Should:</b> clear value and medium confidence, but the quarter still succeeds without them. D waits for A because it builds on a stable account. J connects the app with the shop, so it waits for the answer to "one account or two" from the sign-in discovery.</li>
     <li><b>E and G are Could:</b> E is small but needs Regulatory review of range wording; G starts as discovery because which markets come first is a business decision.</li>
         <li><b>H and I are Won't this quarter.</b> Both touch the algorithm that makes the product accurate. Too much risk to the core for the evidence we have.</li>
   </ul>
@@ -895,8 +933,8 @@ CHANGELOG (per release, newest first)
     <thead><tr><th style="width:110px">Iteration</th><th>Goal</th><th>Work</th><th>Exit check</th></tr></thead>
     <tbody>
       <tr><td class="mono">1</td><td>A ready to build; know if B is real</td><td>A: discovery, funnel baseline, email uniqueness check, stories to Ready, relay domains requested. B: spike on tickets and logs. C: rule agreed with Marketing.</td><td>A stories meet Definition of Ready; B sized or closed.</td></tr>
-      <tr><td class="mono">2</td><td>A core behind a flag</td><td>A: M1 to M5 and M9 on iOS, Android and backend; analytics events. E: design and Regulatory wording, only if capacity allows (Could).</td><td>Linking correct in QA, including hidden email and shared device cases.</td></tr>
-      <tr><td class="mono">3</td><td>A in users' hands</td><td>A: M6 to M8, beta, phased release. F: build. D and G: discovery.</td><td>No wrong linking in beta; Support process live; phased release started.</td></tr>
+      <tr><td class="mono">2</td><td>A core behind a flag</td><td>A: M1 to M5 and M8 on iOS, Android and backend; analytics events. E: design and Regulatory wording, only if capacity allows (Could).</td><td>Linking correct in QA, including hidden email and shared device cases.</td></tr>
+      <tr><td class="mono">3</td><td>A in users' hands</td><td>A: M6 and M7, beta, phased release. F: build. D and G: discovery.</td><td>No wrong linking in beta; Support process live; phased release started.</td></tr>
     </tbody>
   </table>
   </div>
@@ -973,12 +1011,12 @@ CHANGELOG (per release, newest first)
         <h4>Top risks</h4>
         <ul style="margin:0">
           <li>Hidden-email bounces. Owner: CRM and E-commerce</li>
-          <li>Partner invitations fail when the Apple email differs. Owner: Mobile</li>
+          <li>App and shop may share one account, so shop sign-in must be tested too. Owner: E-commerce</li>
         </ul>
       </div>
       <div>
         <h4>Decision needed</h4>
-        <p style="margin:0"><b>VP Product, before beta exit:</b> if the partner fix is not ready, ship without M8 and follow in the next release? Recommended: yes, M8 is a Should.</p>
+        <p style="margin:0"><b>VP Product, this week:</b> if relay registration is not done by the beta date, move beta, or start it without hidden-email testers? Recommended: move beta. Hidden email is a core case, not an edge.</p>
       </div>
     </div>
   </div>
@@ -1010,6 +1048,8 @@ CHANGELOG (per release, newest first)
     <li id="s18"><a href="https://fi.trustpilot.com/review/miracare.com">Trustpilot: Mira reviews (reference range)</a></li>
     <li id="s19"><a href="https://www.healthline.com/health/fertility/mira-fertility-tracker">Healthline: Mira fertility tracker review</a></li>
     <li id="s20"><a href="https://mwm.ai/%C9%99:/apps/flo-cycle-period-tracker/1038369065">Store data site: Flo app listing metadata</a></li>
+    <li id="s21"><a href="https://help.miracare.com/en-US/im-already-subscribed-to-a-wand-but-after-subscribing-to-another-type-of-wand-i-noticed-duplicated-shipping-fees-how-do-i-fix-this-858385">Mira help: managing wand subscriptions</a></li>
+    <li id="s22"><a href="https://help.miracare.com/en-US/how-often-will-i-receive-my-subscribed-products-858374">Mira help: how often subscribed products arrive</a></li>
   </ol>
 </div></details>
 </section>
